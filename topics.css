@@ -185,27 +185,49 @@
 }
 /* A single link covers the lead story, including the image and title. */
 .blog-feature {
-  margin:clamp(26px,4vw,56px) var(--gutter) 36px; display:grid;
-  grid-template-columns:45% 55%; overflow:hidden; border-radius:20px;
-  text-decoration:none; background:#21180f; color:white;
+  margin:clamp(26px,4vw,56px) var(--gutter) 36px;
+  display:block; container-type:inline-size; isolation:isolate;
+  overflow:hidden; border-radius:clamp(16px,1.25vw,18px);
+  text-decoration:none; background:#181714; color:white;
 }
-.feature-copy { padding:clamp(28px,3.7vw,52px); align-self:center; }
-.feature-copy time { font-size:14px; color:#ddd9d7; }
-.feature-copy h2 { margin:14px 0; font-size:clamp(25px,2.5vw,34px); line-height:1.12; letter-spacing:-.02em; }
-.feature-copy p { margin:0 0 24px; font-size:17px; line-height:1.5; color:#f1ebe7; }
 .feature-image {
-  background:linear-gradient(to right,#21180f,transparent 11%),url(assets/blog-2.webp) 82% 51% / 220% auto no-repeat;
-  background-color:#21180f;
-  transition:scale .45s; transform-origin:left center;
+  position:absolute; inset:0; z-index:-1;
+  --shade:linear-gradient(90deg,rgb(0 0 0 / 50%),transparent 44%);
+  background:var(--shade),url(assets/blog-microcreditos.webp) center / cover no-repeat;
+  transition:scale .45s var(--ease-out);
 }
-.blog-feature:hover .feature-image { scale:1.025; }
-.blog-feature:hover .cta-pill { color:white; background:var(--ala); }
-.blog-feature:hover .cta-icon { color:var(--ala); background:white; }
+/* The 1600 × 630 composition leaves the left side clear for live text. */
+.feature-copy {
+  display:flex; flex-direction:column; justify-content:center; align-items:flex-start;
+  box-sizing:border-box; min-height:39.375cqi; width:39.5%; margin-left:4.375%; padding-block:3cqi;
+  font-size:max(14px,1.25cqi); line-height:1.2;
+}
+.feature-copy time, .feature-copy p { color:rgb(255 255 255 / 85%); text-shadow:0 1px 3px #0005; }
+.feature-copy h2 { margin:1.5cqi 0; font-size:4cqi; line-height:1; }
+.blog-feature .feature-copy h2:lang(zh) {
+  max-width:10.25em; font-size:3.75cqi; line-height:1.13; text-wrap:wrap;
+}
+.feature-copy p { margin:0 0 4cqi; line-height:1.5; text-wrap:balance; }
+@media (hover:hover) and (pointer:fine) {
+  .blog-feature:hover .cta-pill { color:white; background:var(--ala); }
+  .blog-feature:hover .cta-icon { color:var(--ala); background:white; }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .blog-feature:hover .feature-image { scale:1.015; }
+}
+@container (max-width:660px) {
+  .feature-image {
+    --shade:linear-gradient(transparent 62%,#181714);
+    height:51cqi; background-position:center,85% center;
+  }
+  .feature-copy { margin:0; width:auto; padding:44cqi 6cqi 26px; font-size:15px; }
+  .feature-copy time { font-size:13px; }
+  .feature-copy h2 { margin:12px 0; font-size:clamp(23px,7.5cqi,30px); line-height:1.15; text-wrap:balance; }
+  .blog-feature .feature-copy h2:lang(zh) { font-size:clamp(22px,7.5cqi,30px); }
+  .feature-copy p { margin-bottom:22px; }
+}
 @media(max-width:800px) {
-  .blog-feature { grid-template-columns:1fr; margin-bottom:0; }
-  .feature-image { grid-row:1; aspect-ratio:2.1; background:url(assets/blog-2.webp) 82% 51% / 220% auto no-repeat; }
-  .feature-copy { padding:24px; }
-  .feature-copy p { font-size:16px; }
+  .blog-feature { margin-bottom:0; }
   .topic-shortcuts { grid-template-columns:1fr; gap:12px; padding:24px 5%; }
   .shortcut { min-height:0; padding:1.15em; }
   .shortcut small { margin-bottom:.45em; font-size:.85em; }
@@ -227,7 +249,3 @@
 #whatsapp:has(a:is(:hover,:focus-visible)) .chat-mark { transform:translateY(-3px) rotate(-4deg) scale(1.045); }
 .chat-start:hover { background:#097716; transform:translateY(-2px); }
 .chat-start:active { transform:scale(.975); }
-
-@media(min-width:801px) and (max-width:1080px) {
-  .feature-image { background-size:auto, auto 146%; background-position:0 0, 72% 52%; }
-}
