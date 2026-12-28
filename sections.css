@@ -256,7 +256,7 @@
 .slice-story, #urgente { display:grid; grid-template-columns:47% 47%; align-items:center; justify-content:space-between; }
 .slice-story h2, #compromisos h2, #empleos h2 { font-size:var(--section-title); line-height:1.2; margin:0 0 .45em; }
 .slice-story h3, #empleos h3, #urgente h3, #compromisos dt { font-size:clamp(18px,1.5vw,21px); line-height:1.4; margin:0; font-weight:650; }
-.slice-story p, #empleos p, #compromisos dd { font-size:16px; line-height:1.75; color:#575960; margin:.7em 0 0; }
+.slice-story p, #compromisos dd { font-size:16px; line-height:1.75; color:#575960; margin:.7em 0 0; }
 .story-photo { aspect-ratio:4/3; background:url(assets/nosotros-2.webp) 14.286% 78.333% / 240% auto; }
 #mision .story-photo { background-image:url(assets/nosotros-3.webp); background-position-y:82.146%; }
 #mision section:first-child .story-photo { order:1; background-position:85.714% 8%; }
@@ -286,9 +286,70 @@
 #cifras dl div:not(:nth-child(3n+1)) { border-left:1px solid #ffffff55; }
 #cifras dd { margin:12px 0 0; font-size:clamp(27px,2.65vw,36px); }
 #cifras dd.rating::after { content:'★★★★★'; display:block; font-size:16px; color:#ffc000; }
-#empleos { text-align:center; margin-bottom:0; }
-#empleos p { max-width:860px; margin-inline:auto; text-align:left; }
-.career-photo { background:url(assets/nosotros-7.webp) center 39.5% / 120% auto; aspect-ratio:1600/423; margin:32px auto; border-radius:18px; }
+#empleos { text-align:center; margin-bottom:0; container-type:inline-size; }
+.career-banner {
+  --photo-height:37.5cqi;
+  position:relative; isolation:isolate; overflow:hidden;
+  box-sizing:border-box; min-height:var(--photo-height);
+  display:flex; align-items:flex-end;
+  padding:calc(var(--photo-height) * .64) 3cqi 3cqi;
+  margin:32px 0 0; border-radius:max(16px,2cqi);
+  background:#111418; color:#fff; text-align:left;
+}
+/* The 1600 × 600 photo starts at (160, 328) on the 1920 × 1200 sheet. */
+.career-photo {
+  position:absolute; inset:0 0 auto; height:var(--photo-height); z-index:-1;
+  --art:url(assets/nosotros-7.webp) center 54.66667% / auto 200% no-repeat;
+  overflow:hidden;
+}
+/* Suppress the sheet's white lettering under the live copy by blending
+   neighboring pixels. The in-focus layer preserves the rest of the photo. */
+.career-photo::before, .career-photo::after {
+  content:""; position:absolute; inset:0; pointer-events:none;
+}
+.career-photo::before {
+  --offset:calc(var(--photo-height) * .004);
+  background:var(--art),var(--art),var(--art),var(--art),var(--art);
+  background-position:center 54.66667%,
+    calc(50% + var(--offset)) 54.3%, calc(50% - var(--offset)) 54.3%,
+    calc(50% + var(--offset)) 55.1%, calc(50% - var(--offset)) 55.1%;
+  background-blend-mode:darken;
+  filter:blur(max(1.5px,var(--offset))) brightness(.8);
+  transform:scaleX(1.01);
+}
+.career-photo::after {
+  background:linear-gradient(transparent 57%,rgb(0 0 0 / 23%) 73%), var(--art);
+  -webkit-mask-image:var(--focus);
+  mask-image:var(--focus);
+  --focus:linear-gradient(black 63%, transparent 72%);
+}
+.career-banner p {
+  margin:0; width:100%; font-size:max(15px,1.25cqi); line-height:1.5;
+  text-shadow:0 1px 2px #0007; text-wrap:pretty;
+}
+.career-banner:lang(zh) p { font-size:max(14px,1.25cqi); }
+.career-banner:lang(zh) span + span { margin-inline-start:-.25em; }
+@container (min-width:1000px) {
+  .career-banner:lang(es) p { font-size:max(14px,1.25cqi); line-height:1.45; }
+  .career-photo { height:100%; }
+  .career-photo::after { --focus:linear-gradient(black 63%,transparent 72% 92%,black 97%); }
+}
+@container (width < 1000px) {
+  .career-banner { padding-top:calc(var(--photo-height) * .69); }
+  .career-photo {
+    --fade:linear-gradient(black 62%, #000b 73%, transparent 100%);
+    -webkit-mask-image:var(--fade);
+    mask-image:var(--fade);
+  }
+  .career-banner:lang(zh) p { text-wrap:balance; }
+}
+@container (max-width:800px) {
+  .career-banner {
+    --photo-height:clamp(37.5cqi,250px,66cqi);
+    margin-top:22px; padding-inline:max(18px,4cqi); padding-bottom:max(22px,4cqi);
+  }
+  .career-banner p { line-height:1.65; }
+}
 #urgente { align-items:start; grid-template-columns:40% 53%; }
 #urgente h2 { margin-bottom:32px; }
 #urgente p { margin-top:.6em; font-size:16px; line-height:1.6; color:#f1f6ff; }
@@ -309,7 +370,6 @@
   #cifras dl div:nth-child(n) { border:0; padding-inline:8px; }
   #cifras dl div:nth-child(even) { border-left:1px solid #ffffff55; }
   #cifras dt { min-height:2.8em; display:grid; place-items:center; text-wrap:balance; }
-  .career-photo { margin-block:22px; aspect-ratio:2; background-size:226% auto; }
   #urgente li { padding-left:44px; }
   #urgente li::before { width:31px; height:31px; font-size:17px; }
 }
