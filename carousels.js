@@ -23,7 +23,10 @@
     ${rail('medios')}<a class="ac-more cta-pill" aria-label="Ver más noticias" href="${more}">Ver más <span class="cta-icon" aria-hidden="true"></span></a>`
   reviews.innerHTML = `<div class="ac-head">
     <div><h2>Nuestros usuarios</h2><div class="ac-source">Reseñas resumidas de Google Play</div></div>
-    <a href="#descarga" aria-label="Google Play y App Store" class="ac-stars"></a>
+    <a href="#descarga" aria-label="Google Play y App Store" class="ac-stars">
+      <span class="ac-caption" aria-hidden="true">158M opiniones</span>
+      <span class="ac-caption" aria-hidden="true">Google Play · App Store</span>
+    </a>
     </div>${rail('opiniones')}${controls('opiniones','Opinión')}`
 
   function carousel(root, slides, name) {
@@ -34,6 +37,7 @@
     const n = slides.length
     // Buffer both ends of the visible row so the same gesture works at the wrap.
     strip.innerHTML = slides.join('').repeat(3)
+    const labels = [...strip.children].slice(0,n).map(card => card.querySelector('h3, p').textContent)
     const selected = n + (isNews ? 0 : Math.floor(n / 2))
     function update() {
       Array.from(strip.children).forEach((item,i) => {
@@ -43,7 +47,7 @@
         if (link) link.tabIndex = offscreen ? -1 : 0
       })
       const center = strip.children[selected]
-      status.textContent = name + ' ' + center.dataset.card + ' de ' + n + '. ' + center.querySelector('h3, p').textContent
+      status.textContent = name + ' ' + center.dataset.card + ' de ' + n + '. ' + labels[Number(center.dataset.card) - 1]
       root.dataset.activeCard = center.dataset.card
     }
     update()

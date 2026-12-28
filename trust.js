@@ -152,6 +152,11 @@
     <div class="ala-how">
       <button type="button" class="ala-phone" aria-label="Ver el siguiente paso">
         <span class="ala-mobile-frame">
+          <span class="ala-phone-start" aria-hidden="true">
+            <strong>ALA Préstamos</strong>
+            <small>Somos una SOFOM legítima</small>
+            <b>Ver ahora</b>
+          </span>
           <span class="ala-phone-card" hidden></span>
         </span>
       </button>

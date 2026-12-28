@@ -7,18 +7,19 @@
       const archive = new URL('../', location.href)
       if (source.origin === archive.origin && source.pathname === archive.pathname) {
         archive.search = source.search
-        archive.hash = 'articulos'
-        back.href = archive.href
+        archive.searchParams.delete('lang')
+        back.href = '../' + archive.search + '#articulos'
       }
     }
     const status = share.querySelector('[role=status]')
     let reset
     share.querySelector('button').addEventListener('click', async () => {
+      const link = location.origin + location.pathname + (document.documentElement.lang === 'zh-CN' ? '?lang=zh' : '')
       try {
-        await navigator.clipboard.writeText(location.origin + location.pathname)
+        await navigator.clipboard.writeText(link)
         status.textContent = 'Enlace copiado'
       } catch {
-        status.textContent = location.origin + location.pathname
+        status.textContent = link
       }
       clearTimeout(reset)
       reset = setTimeout(() => { status.textContent = '' }, 4000)

@@ -1,0 +1,98 @@
+html[data-translating] body { visibility: hidden; }
+.nav-actions { display:flex; justify-self:end; align-items:center; gap:clamp(14px,1.35vw,22px); }
+.language-switch:not([hidden]) {
+  display:grid; grid-template-columns:repeat(2, 44px); align-items:center;
+  position:relative; isolation:isolate; height:44px; padding:0 3px;
+}
+.language-switch::before,.language-switch::after {
+  content:""; position:absolute; z-index:-1; border-radius:999px; pointer-events:none;
+}
+.language-switch::before { inset:3px 0; background:#0b218f42; border:1px solid #ffffff5c; }
+.language-switch::after { left:3px; width:44px; top:6px; bottom:6px; background:white; }
+html:lang(zh) .language-switch::after { transform:translateX(100%); }
+.language-switch button {
+  padding:0; height:44px; border:0; border-radius:24px; background:none;
+  color:white; font:600 13px/1 Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; cursor:pointer;
+}
+.language-switch button[aria-pressed=true] { color:var(--ala); cursor:default; }
+.language-switch button:focus-visible { outline-offset:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .language-switch::after { transition:transform .22s var(--ease); }
+  .language-switch button { transition:color .2s, transform .18s var(--ease); }
+  .language-switch button[aria-pressed=false]:hover { transform:scale(1.07); }
+  .language-switch button[aria-pressed=false]:active { transform:scale(.96); }
+}
+@media (min-width:861px) {
+  .site-nav { column-gap:clamp(10px,1.25vw,22px); }
+}
+@media (min-width:861px) and (max-width:980px) {
+  .site-nav { width:94%; }
+  .site-nav .nav-link { padding-inline:7px; }
+}
+@media (max-width:860px) {
+  .ala-wordmark { order:-2; }
+  .nav-actions { order:-1; margin-left:auto; margin-right:clamp(18px,5vw,30px); }
+}
+@media (max-width:480px) {
+  .nav-now { display:none; }
+  .nav-toggle { justify-content:center; width:44px; margin-right:-11px; }
+  .nav-actions { margin-right:10px; }
+}
+html:lang(zh) {
+  font-family:Roboto,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  line-break:strict;
+}
+:lang(zh) .cover-copy h1 { line-height:1.18; letter-spacing:0; }
+:lang(zh) .channels h2 br { display:none; }
+:lang(zh) .ed-article #articulo { line-height:1.85; }
+:lang(zh) .ed-article h1, :lang(zh) .ed-article #articulo h2 { line-height:1.35; letter-spacing:0; }
+:lang(zh) .ed-page .ed-date { display:inline-flex; flex-direction:column-reverse; gap:.28em; }
+:lang(zh) .ed-page .ed-date span { margin:0; }
+:lang(zh) .ed-page .ed-date span::after { content:"年"; }
+:lang(zh) #ed-current .ed-date { flex-direction:row-reverse; gap:0; }
+@media(max-width:800px) {
+  :lang(zh) .ed-page .ed-date { flex-direction:row-reverse; gap:0; }
+}
+
+html:lang(zh) :is(h1,h2,h3,.ed-copy strong) { text-wrap:balance; }
+html:lang(zh) :is(.topic-text p,.registry-card p,.ed-extract,.ed-article p) { text-wrap:pretty; }
+html:lang(zh) :is(.topic-text h3,.ed-related h3,.registry-card h3) { line-height:1.45; }
+html:lang(zh) :is(.topic-text p,.registry-card p) { line-height:1.65; }
+/* The longer Spanish metric labels can wrap across multiple lines. */
+html:lang(es) #cifras dt { text-wrap:balance; }
+@media(min-width:861px) { html:lang(es) #cifras dt { padding-inline:12px; } }
+@media(max-width:350px) { html:lang(es) #cifras dd { font-size:24px; } }
+@supports (grid-template-rows:subgrid) {
+  html:lang(es) #cifras dl > div { display:grid; grid-template-rows:subgrid; grid-row:span 2; row-gap:0; }
+  html:lang(es) #cifras dt { align-self:center; }
+}
+html:lang(zh) .ala-place .ala-quote { text-wrap:balance; line-height:1.45; }
+
+/* Captions on the Spanish mockups follow the site language. */
+.ala-phone-start, .registry-caption, .ac-caption { display:none; }
+html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  position:absolute; inset:36% 0 0; padding-top:3.3cqw; background:white; color:#15191e;
+}
+.ala-phone-start strong { font-size:3.35cqw; line-height:1.3; }
+.ala-phone-start small { margin-top:1.1cqw; font-size:1.8cqw; }
+.ala-phone-start b {
+  width:68%; margin-top:4.3cqw; text-align:center; color:white; background:var(--ala);
+  font-size:2.55cqw; line-height:2.5; border-radius:5cqw;
+}
+html:lang(zh) .registry-license { container-type:inline-size; }
+html:lang(zh) .registry-caption {
+  display:block; position:absolute; left:5%; top:64%; width:44%; font-size:3cqw; line-height:1.9;
+  color:#444f61; background:linear-gradient(100deg,#edf2f9,#dfe5f0);
+}
+html:lang(zh) .ac-stars {
+  display:flex; position:relative; flex-direction:column; align-items:center;
+  padding-top:152em; background:none; mask-image:none; color:white;
+}
+html:lang(zh) .ac-stars::before {
+  content:""; position:absolute; inset:0;
+  background:url(assets/index-9.webp) -1498em -80em / 1920em auto;
+  mask-image:linear-gradient(black 57%, transparent 66%);
+}
+html:lang(zh) .ac-stars .ac-caption { display:block; position:relative; font-size:19em; line-height:1.55; }
+html:lang(zh) .ac-stars .ac-caption:last-child { text-decoration:underline; font-size:17em; }

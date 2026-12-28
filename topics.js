@@ -56,6 +56,7 @@
     let alphabetical = !home && current.searchParams.get('orden') === 'az';
     function rememberFilters() {
       if (home) return;
+      const current = new URL(location.href);
       for (const [key,value] of [['tema', category && topics[category]], ['ver', expanded && 'todo'], ['orden', alphabetical && 'az']]) {
         if (value) current.searchParams.set(key,value);
         else current.searchParams.delete(key);
@@ -65,7 +66,12 @@
     }
     function render(focusNew = false) {
       const list = order.filter(post => !category || post[0] === category);
-      if (alphabetical) list.sort((a,b) => a[1].localeCompare(b[1], 'es', {ignorePunctuation:true}));
+      if (alphabetical) {
+        const zh = document.documentElement.lang === 'zh-CN' && typeof ALA_ZH !== 'undefined';
+        const collator = new Intl.Collator(zh ? 'zh-CN' : 'es-MX', {ignorePunctuation:true});
+        const title = post => zh ? ALA_ZH[post[1]] || post[1] : post[1];
+        list.sort((a,b) => collator.compare(title(a), title(b)));
+      }
       const shown = list.slice(0, home ? 3 : expanded ? list.length : 6);
       cards.innerHTML = shown.map(([kind,title,description,url,[file,x,y,w=516],date = '7 SEP 2026'], i) => `
         <a class="topic-post" style="--delay:${i * 40}ms" href="${base}${url}">
@@ -98,6 +104,7 @@
       select.selectedIndex = Number(alphabetical);
       select.addEventListener('change', () => { alphabetical = !!select.selectedIndex; expanded = false; rememberFilters(); render(); });
       toolbar.append(select);
+      document.addEventListener('ala:language', () => { if (alphabetical) render(); });
       more.addEventListener('click', () => { expanded = true; rememberFilters(); render(true); });
     }
     render();
@@ -134,7 +141,11 @@
     <div class="topic-aside">
       <h2>Respuestas a las <span>preguntas frecuentes</span></h2>
       <a class="topic-link cta-pill" href="./ayuda/">Centro de ayuda ${arrow}</a>
-      <a class="topic-contact" aria-label="Hablar por WhatsApp" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer"></a>
+      <a class="topic-contact" aria-label="Hablar por WhatsApp" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">
+        <i aria-hidden="true"></i><strong>¿Te queda alguna duda?</strong>
+        <span>Escríbenos y te ayudamos con tu solicitud o tus pagos.</span>
+        <b>Hablar por WhatsApp</b>
+      </a>
     </div><div class="topic-list"></div>`
     : '<h2>Explora por <span>tema</span></h2><div class="topic-list"></div>';
   const list = helpBox.querySelector('.topic-list');

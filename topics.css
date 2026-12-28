@@ -71,8 +71,17 @@
 .topic-aside { padding-top: 2.75em; max-width: 35em }
 .topic-aside .topic-link { margin: 1.6em 0 3em }
 .topic-contact {
-  display: block; width: 15.2em; height: 13.4em; border-radius: 1.6em;
-  background: url("assets/index-10.webp") -8em -34.3em / 96em auto no-repeat;
+  display:flex; flex-direction:column; align-items:start; gap:.62em;
+  width:15.2em; padding:1.35em; border-radius:1.6em; border:1px solid #dee4ff;
+}
+.topic-contact i {
+  width:2.25em; aspect-ratio:1; border-radius:23%;
+  background:url(assets/ayuda-3.webp) 50% 32.83% / 1200% auto no-repeat;
+}
+.topic-contact > span { color:#535966; line-height:1.5; font-size:.92em; }
+.topic-contact > b {
+  align-self:stretch; text-align:center; padding:.68em .3em; font-size:.88em; font-weight:500;
+  color:var(--ala); border:1px solid currentColor; border-radius:99px;
 }
 .topic-help { padding-block: var(--block-space) }
 .topic-list { display: grid; align-content: start; gap: 1.2em }

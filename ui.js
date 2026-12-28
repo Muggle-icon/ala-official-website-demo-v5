@@ -18,7 +18,7 @@ document.querySelectorAll('button[data-copy]').forEach(button => {
       text.textContent = '¡Copiado!';
     } catch {
       // Keep the original value available even when the browser blocks clipboard access.
-      window.prompt(original, button.dataset.copy);
+      window.prompt(text.textContent, button.dataset.copy);
     }
     timer = setTimeout(() => { text.textContent = original; },1900);
   });
