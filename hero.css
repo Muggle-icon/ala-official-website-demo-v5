@@ -111,11 +111,6 @@
   .cover-copy p { animation-delay: .12s; }
   .cover-download { animation-delay: .17s; }
   @keyframes cover-in { from { opacity: .15; transform: translateY(14px); } }
-  .cover-visual {
-    transform-origin: 50% 100%;
-    transform: perspective(max(1050px, 95vw)) rotateY(var(--yaw,0deg));
-    transition: transform .42s cubic-bezier(.22,.65,.28,1);
-  }
   .revealed { animation: section-in .68s cubic-bezier(.18,.68,.23,1) backwards; }
   @keyframes section-in { from { opacity:.22; transform: translateY(20px); } }
 }
