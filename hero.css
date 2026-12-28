@@ -1,9 +1,7 @@
 /* Size both halves against the space left below the sticky navigation. */
 .cover-ala {
-  --room: calc(100vh - var(--bar));
-  --room: calc(100svh - var(--bar));
-  /* The illustration and copy fit within the viewport, even on short screens. */
-  height: min(44vw, 610px, var(--room));
+  height: calc(100vh - var(--bar));
+  height: calc(100dvh - var(--bar));
   container-type: size;
   display: flex;
   align-items: center;
@@ -14,7 +12,7 @@
   isolation: isolate;
 }
 .cover-copy {
-  margin-left: max(var(--gutter), 50% - 101cqh);
+  margin-left: max(var(--gutter) - var(--balance,0px), 50% - 101cqh);
   position: relative;
   z-index: 1;
   font-size: min(4.2vw,10.4cqh,60px);
@@ -39,16 +37,20 @@
 .cover-download img { width: 1.1em; height: 1.2em; object-fit: contain; transition: transform .26s; }
 .cover-photo {
   width: min(50%,100cqh); aspect-ratio: 1;
-  position: absolute; bottom: 0; right: max(1%,50% - 101cqh);
+  position: absolute; bottom: 0;
+  right: calc(max(1%,50% - 101cqh) + var(--balance,0px));
   user-select: none;
+}
+/* Once the headline reaches its type limit, share the extra portrait width
+   between the two sides so the entire composition stays centered. */
+@media (min-width:1440px) {
+  .cover-ala { --balance: max(0px, min(25vw,50cqh) - 360px); }
+}
+@media (min-width:801px) and (max-width:1320px) and (max-aspect-ratio: 7/5) {
+  .cover-photo { width:54%; }
 }
 .cover-visual {
   position: absolute; inset: 0;
-  transform-origin: 50% 100%;
-  /* Lift from the bottom so the picture and its blue panel stay flush. */
-  --art-bob: 0%;
-  --art-breathe: 1.005;
-  --art-depth: max(1200px,100vw);
 }
 .cover-visual::before {
   content: "";
@@ -81,15 +83,13 @@
   .cover-copy p { margin: .85em 0 1.4em; }
   .cover-download a { font-size: min(2.27vw,14px,5cqh); width: 9.1em; height: 2.86em; }
 }
-@media(max-width:800px) and (max-aspect-ratio: 6/5), (max-width:1024px) and (max-aspect-ratio: 4/5), (max-width:540px) and (min-height:455px) {
+@media(max-width:800px) and (max-aspect-ratio: 6/5), (max-aspect-ratio: 1/1), (max-width:540px) and (min-height:455px) {
   .cover-ala {
-    height: min(var(--room), 163vw, 820px);
     flex-direction: column;
-    justify-content: space-between;
     background: linear-gradient(165deg,#f1f6ff 0%,#d6e5ff 46%,#acccff 100%);
   }
   .cover-copy {
-    margin: min(7cqh,10vw) 0 0; text-align: center;
+    flex: none; margin: auto 0; padding-top: min(7cqh,10vw); text-align: center;
     font-size: min(8.7vw, 7cqh, 46px); transform: none;
   }
   .cover-check { margin:auto; font-size: min(3.65vw, 2.4cqh,18px); }
@@ -99,7 +99,7 @@
   .cover-download a { font-size: min(3.9vw,2.72cqh,17px); width: 9.4em; height: 3.1em; }
   .cover-photo {
     position:relative; right: auto; bottom:auto;
-    width: min(102%,61cqh); aspect-ratio:auto; flex: 1; min-height:0;
+    width: min(102%,61cqh); height: min(102vw,61cqh); aspect-ratio:auto; min-height:0;
     container-type: size;
   }
   .cover-portrait { width: min(95cqh,96cqw); height:auto; aspect-ratio: 1; inset:auto 0 0; }
@@ -111,33 +111,28 @@
   .cover-copy p { animation-delay: .12s; }
   .cover-download { animation-delay: .17s; }
   @keyframes cover-in { from { opacity: .15; transform: translateY(14px); } }
-  @keyframes photo-in { from { opacity: .25; } }
+  .cover-visual {
+    transform: translateX(var(--shift,0px));
+    transition: transform .32s cubic-bezier(.22,.7,.28,1);
+  }
   .revealed { animation: section-in .68s cubic-bezier(.18,.68,.23,1) backwards; }
   @keyframes section-in { from { opacity:.22; transform: translateY(20px); } }
 }
 
-/* Shared by the lead visual and the benefit illustrations, including Soporte ALA.
-   Hover pauses the cycle at its current position, then eases the whole group. */
+/* Only the benefit illustrations float. */
 @media (prefers-reduced-motion:no-preference) {
-  .cover-visual, .benefit-art {
+  .benefit-art {
     transition: transform .55s cubic-bezier(.2,.7,.2,1);
   }
   .benefit.entered .benefit-art {
     animation: art-float 5s ease-in-out infinite;
   }
-  .cover-visual {
-    animation: art-float 5s ease-in-out infinite, photo-in .72s ease-out backwards;
-  }
   @keyframes art-float {
-    0%,3%,97%,100% { translate: 0 0; scale: 1; }
-    47%,53% { translate: 0 var(--art-bob,-1.65%); scale: var(--art-breathe,1); }
+    0%,3%,97%,100% { translate: 0 0; }
+    47%,53% { translate: 0 -1.65%; }
   }
-  .cover-visual[data-following] {
-    transform: perspective(var(--art-depth)) translateX(var(--shift))
-               rotateY(var(--yaw)) rotateX(var(--pitch)) scale(1.004);
-  }
-  .cover-visual:is([data-following],:focus-within), .benefit.entered .benefit-art:focus-visible {
-    animation-play-state: paused, running;
+  .benefit.entered .benefit-art:focus-visible {
+    animation-play-state: paused;
   }
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
