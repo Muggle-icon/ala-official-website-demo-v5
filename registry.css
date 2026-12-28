@@ -4,17 +4,17 @@
               radial-gradient(ellipse at 77% 83%,#58a2ff,transparent 48%),
               radial-gradient(ellipse at -5% 97%,#9668de,transparent 38%),
               linear-gradient(153deg,#08186d,#1331eb 43%,#224aff 76%);
-  color:white; font-size:calc(100vw / 96); padding-top:6em;
+  color:white; font-size:16px; padding-top:var(--block-space);
 }
 .registry *, .install * { box-sizing:border-box; }
 .registry :is(h2,h3,p), .install h2 { margin:0; }
 .registry a { color:inherit; text-decoration:none; }
 .registry :is(a,button):focus-visible,.install a:focus-visible { outline:3px solid #ffbd40; outline-offset:4px; }
-.registry-intro,.registry-list { margin:0 auto; width:83.3333%; display:grid; }
+.registry-intro,.registry-list { margin:0 auto; width:min(83.3333%,var(--page-width)); display:grid; }
 .registry-intro { grid-template-columns:1.25fr 1fr; gap:8.5%; align-items:center; }
-.registry-intro h2 { font-size:4.8em; line-height:1.15; text-wrap:balance; }
+.registry-intro h2 { font-size:var(--section-title); line-height:1.15; text-wrap:balance; }
 .registry h2 span { white-space:nowrap; }
-.registry-intro p { color:#dbe3ff; line-height:1.28; margin:1.4em 0 2.9em; }
+.registry-intro p { color:#dbe3ff; line-height:1.55; margin:1em 0 1.6em; }
 .registry .inline-arrow { width:1.05em; height:1.05em; rotate:-45deg; }
 .registry-intro a,.install-stores a {
   display:inline-flex; align-items:center; justify-content:center; gap:.32em;
@@ -32,7 +32,7 @@
   padding:0; border-radius:8em; background:linear-gradient(100deg,#e5eaf4,#f1f4fc);
   transition:background-color .24s,color .24s;
 }
-.registry-list { grid-template-columns:repeat(5, 1fr); gap:1.2em; margin-block:8em 6em; }
+.registry-list { grid-template-columns:repeat(5, 1fr); gap:1.2em; margin-block:4em; }
 .registry .registry-card {
   display:flex; flex-direction:column; padding:1.4em 1.2em; border-radius:1.2em;
   color:#1c1f2a; background:linear-gradient(white,#f0f4ff); min-height:14.4em;
@@ -47,14 +47,14 @@
 .registry-card:nth-child(4) i { background-position-x:-58.21em; }
 .registry-card:nth-child(5) i { background-position-x:-74.43em; }
 .registry-card h3 { font-size:1em; line-height:1.2; }
-.registry-card p { color:#545761; line-height:1.33; font-size:.71em; margin:.9em 0 1.25em; }
+.registry-card p { color:#545761; line-height:1.33; font-size:14px; margin:.9em 0 1.25em; }
 .registry :is(.registry-card,.registry-help a) > span {
-  display:flex; align-items:center; gap:.32em; font-size:.74em; color:var(--ala); margin-top:auto;
+  display:flex; align-items:center; gap:.32em; font-size:14px; color:var(--ala); margin-top:auto;
   text-decoration:underline; text-underline-offset:.16em; transition:text-underline-offset .2s;
 }
 .registry-help {
   display:grid; grid-template-columns:1fr 1fr;
-  background:#f6f7f9; color:#1e1f22; padding:3.55em 8.3333%;
+  background:#f6f7f9; color:#1e1f22; padding:3em var(--gutter);
 }
 .registry-help a { position:relative; padding-left:3.6em; padding-right:6em; transition:color .2s; }
 .registry-help a+a { border-left:1px solid #dfe2ea; padding:0 0 0 11.6em; }
@@ -67,12 +67,12 @@
 .registry-help a p { font-size:1em; color:#53545b; margin:.7em 0 1.25em; }
 .registry .registry-help a > span { font-size:.91em; }
 .install {
-  text-align:center; padding:7.5em 5% 0; overflow:hidden; font-size:calc(100vw / 96); color:white;
+  text-align:center; padding:var(--block-space) 5% 0; overflow:hidden; font-size:16px; color:white;
   background:radial-gradient(ellipse at 108% 120%,#f8cff2 0,#70a9ff 26%,transparent 68%),
     linear-gradient(147deg,#081976,#173cff 50%,#3569ff);
 }
-.install h2 { font-size:4.8em; line-height:1.2; }
-.install p { font-size:1.3em; color:#ccd8ff; margin:.76em 0 1.88em; }
+.install h2 { font-size:var(--section-title); line-height:1.2; }
+.install p { font-size:18px; color:#e2ebff; margin:.76em 0 1.88em; }
 .install-stores { display:flex; gap:1.2em; justify-content:center; }
 .install-stores a { color:#1e1f22; width:10em; gap:.6em; padding:0; text-decoration:none; }
 .install-stores img { width:1.12em; height:1.2em; object-fit:contain; transition:transform .22s; }
@@ -99,7 +99,7 @@
 .registry-intro a:active,.install-stores a:active,.registry .registry-card:active { transform:scale(.98); }
 @media(max-width:1240px) {
   .registry,.install { font-size:15px; }
-  .registry-intro h2,.install h2 { font-size:5vw; }
+  .registry-intro h2,.install h2 { font-size:var(--section-title); }
   .registry-intro,.registry-list { width:88%; }
   .registry-license button[data-copy] { font-size:1vw; width:29%; }
   .registry-list { gap:.9em; margin-block:5em; }
@@ -115,7 +115,7 @@
 @media(max-width:800px) {
   .registry,.install { font-size:16px; padding-top:4.2em; }
   .registry-intro { grid-template-columns:1fr; gap:2.6em; }
-  .registry-intro h2,.install h2 { font-size:clamp(34px,7.6vw,54px); line-height:1.08; }
+  .registry-intro h2,.install h2 { font-size:var(--section-title); line-height:1.08; }
   .registry-intro p { margin:1.18em 0 1.6em; line-height:1.4; }
   .registry-license { max-width:505px; margin-inline:auto; }
   .registry-license button[data-copy] { font-size:clamp(10.5px,2.6vw,14px); width:33%; min-height:31px; }

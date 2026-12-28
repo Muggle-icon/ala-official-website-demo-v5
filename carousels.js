@@ -4,9 +4,9 @@
   if (!media || !reviews) return
 
   const stories = [
-    ['CNT', 'La fintech mexicana ALA Préstamos redefine la experiencia del microcrédito mediante la automatización tecnológica', 'January 15, 2026', 'www.cntamaulipas.mx', './noticias/'],
-    ['Noticias de ALA', 'ALA suma tres visitas a la UNAM para reclutar talento local', '25 ENE 2026', 'Leer la noticia', './noticias/#novedades'],
-    ['Noticias de ALA', 'Tecnología para ampliar el acceso al crédito', '25 ENE 2026', 'Leer más', './noticias/#novedades']
+    ['CNT', 'La fintech mexicana ALA Préstamos redefine la experiencia del microcrédito mediante la autonomía tecnológica', '15 ENE 2026', 'www.cntamaulipas.mx', 'https://cntamaulipas.mx/2026/01/15/la-fintech-mexicana-ala-prestamos-redefine-la-experiencia-del-microcredito-mediante-la-autonomia-tecnologica/'],
+    ['Noticias de ALA', 'ALA suma tres visitas a la UNAM para reclutar talento local', '25 ENE 2026', 'Leer la noticia', './blog/unam/'],
+    ['Noticias de ALA', 'Tecnología para ampliar el acceso al crédito', '25 ENE 2026', 'Leer más', 'https://elreportero.mx/2026/01/25/ala-prestamos-tecnologia-para-cerrar-la-brecha-de-los-servicios-financieros-tradicionales-en-mexico/']
   ]
   const quotes = [
     ['Ama de casa', 'Le resultó sencillo llenar el formulario y pudo revisar el contrato con calma. Los plazos de pago le parecieron adecuados. Nunca había pedido un préstamo desde una aplicación. Siempre pensé que tendría que presentar muchos documentos o hacer algún trámite en persona.', '5.0'],
@@ -99,7 +99,7 @@
   }
   carousel(media, stories.map(([source,title,date,read,url],i) =>
     `<article class="ac-story" data-card="${i+1}">
-      <a draggable="false" href="${url}">
+      <a draggable="false" href="${url}" ${url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}>
         <div class="ac-copy"><strong>${source}</strong><h3>${title}</h3>
         <div class="ac-meta">${date}<br><span>${read}</span></div></div>
         <div class="ac-cover"></div>

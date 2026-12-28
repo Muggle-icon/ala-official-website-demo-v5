@@ -1,12 +1,12 @@
 :is(#medios,#opiniones)[data-active-card] {
   overflow: hidden;
   font-family: Roboto,sans-serif;
-  font-size: calc(100vw / 1920);
+  font-size: min(calc(100vw / 1920), .725px);
   position: relative;
   --size: max(42px,64em);
 }
 :is(#medios,#opiniones)[data-active-card] * { box-sizing: border-box; }
-#medios[data-active-card] { padding: 166em 0 122em; background: white; }
+#medios[data-active-card] { padding: var(--block-space) 0 64em; background: white; }
 #opiniones[data-active-card] {
   color: white;
   padding: 110em 0 57em;
@@ -15,12 +15,12 @@
               linear-gradient(152deg,#081972 0%,#1233e5 37%,#1744ff 70%,#265aff);
 }
 .ac-head {
-  margin: 0 160em;
+  margin: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
-.ac-head h2 { margin: 0; font: 700 96em/1.2 Roboto,sans-serif; }
+.ac-head h2 { margin: 0; font: 700 var(--section-title)/1.2 Roboto,sans-serif; }
 .ac-head h2::after {
   content: '';
   display: inline-block;
@@ -57,7 +57,7 @@
 .ac-viewport:active, .ac-viewport:active a { cursor: grabbing; }
 .ac-strip { display: flex; width: max-content; position: relative; }
 .ac-strip article { flex: none; padding-right: var(--gap); margin: 0; }
-#medios .ac-viewport { margin: 53em 0 48em 160em; --gap: 29em; }
+#medios .ac-viewport { margin: 53em 0 48em var(--gutter); --gap: 29em; }
 #medios .ac-strip { transform: translateX(calc(-100% / 3)); }
 .ac-story { width: calc(1353em + var(--gap)); }
 .ac-story a {

@@ -1,13 +1,13 @@
 .ala-footer {
   --ft-link:#c2cfff;
-  --ft-large:clamp(14px,.8333vw,18px);
+  --ft-large:15px;
   background:#1e1f22;color:#cccdd0;
-  padding:clamp(52px,5vw,104px) 8.3333% clamp(60px,8.5vw,166px);
-  font:400 clamp(13px,.7292vw,16px)/1.5 Roboto,Arial,sans-serif;
+  padding:64px var(--gutter) 72px;
+  font:400 14px/1.5 Roboto,Arial,sans-serif;
   overflow-wrap:anywhere;
 }
 .ala-footer :is(h2,p,dl,dd) {margin:0;}
-.ala-footer h2 {color:white;font-size:clamp(20px,1.25vw,26px);line-height:1.25;margin-bottom:21px;}
+.ala-footer h2 {color:white;font-size:20px;line-height:1.25;margin-bottom:21px;}
 .ala-footer a {
   color:inherit;text-underline-offset:3px;text-decoration-color:transparent;
   transition:color .18s,text-decoration-color .18s,transform .23s var(--ease-out),filter .2s;
@@ -38,7 +38,7 @@
 }
 .ala-footer .ft-register {
   border-top:1px solid #56575a;margin-top:clamp(44px,3.35vw,66px);
-  padding-top:clamp(44px,3.3vw,64px);font-size:clamp(12px,.625vw,14px);row-gap:min(5.85vw,112px);
+  padding-top:clamp(44px,3.3vw,64px);font-size:13px;row-gap:min(5.85vw,112px);
 }
 .ala-footer .ft-register section {max-width:400px;}
 .ala-footer .ft-register p+p {margin-top:8px;}

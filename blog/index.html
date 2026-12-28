@@ -8,12 +8,12 @@
   <title>Blog · ALA | Vista previa</title>
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="../assets/roboto.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../preview.css?v=compact">
-  <script src="../menu.js" defer></script>
-  <link rel="stylesheet" href="../topics.css">
-  <script defer src="../topics.js"></script>
-  <link rel="stylesheet" href="../ui.css">
-  <script defer src="../ui.js"></script>
+  <link rel="stylesheet" href="../preview.css?v=4ee7f08b47">
+  <script src="../menu.js?v=a76c36a448" defer></script>
+  <link rel="stylesheet" href="../topics.css?v=4ba9a8600c">
+  <script defer src="../topics.js?v=298025717d"></script>
+  <link rel="stylesheet" href="../ui.css?v=d415ea0041">
+  <script defer src="../ui.js?v=73156d3b45"></script>
 </head>
 <body>
 <header class="site-header">
@@ -47,20 +47,32 @@
   </nav>
 </header>
 <main aria-label="Blog · Vista previa del diseño">
-  <div id="inicio" class="panel">
-    <img src="../assets/blog-1.webp" width="1920" height="540" alt="Blog ALA" fetchpriority="high">
+  <div id="inicio" class="panel page-banner banner-blog">
+    <div><h1>Blog ALA</h1><p>Consejos prácticos para cuidar tu dinero y entender mejor el crédito.</p></div>
   </div>
-  <div id="portada" class="panel">
-    <img src="../assets/blog-2.webp" width="1920" height="800" alt="Microcréditos para una inclusión" loading="lazy" decoding="async">
+  <a id="portada" class="panel blog-feature" href="./microcreditos/">
     <div class="feature-copy">
       <time datetime="2026-01-25">25 ENE 2026</time>
-      <h1>Microcréditos para una inclusión</h1>
+      <h2>Microcréditos para una inclusión</h2>
+      <p>¿Cómo se ajusta un microcrédito a las fechas en que recibes tus ingresos?</p>
+      <span class="cta-pill">Leer artículo <span class="cta-icon" aria-hidden="true"></span></span>
     </div>
-    <a class="cta-pill" href="../#descarga">Descarga la app <span class="cta-icon" aria-hidden="true"></span></a>
-  </div>
+    <span class="feature-image" aria-hidden="true"></span>
+  </a>
   <div id="articulos" class="panel">
-    <img src="../assets/blog-3.webp" width="1920" height="1584" alt="Lo más leído" loading="lazy" decoding="async">
-    <a class="tap" href="../blog/quincena/" aria-label="Cómo estirar $700 hasta la quincena" style="left:8.3333333%;top:54.7348485%;width:26.9270833%;height:35.0378788%"></a>
+    <noscript><h2>Blog ALA</h2><ul>
+      <li><a href="./quincena/">Cómo estirar $700 hasta la quincena</a></li>
+      <li><a href="./tasa-y-costo/">¿Por qué dos préstamos con la misma tasa pueden costar diferente?</a></li>
+      <li><a href="./pago-atrasado/">¿Qué hacer si se te pasó la fecha de pago de tu préstamo?</a></li>
+      <li><a href="./prestamo-paso-a-paso/">¿Cómo solicitar un préstamo personal en México paso a paso?</a></li>
+      <li><a href="./datos-al-eliminar-app/">¿Qué pasa con tus datos cuando eliminas una app de préstamos?</a></li>
+      <li><a href="./anticipos/">¿Te piden dinero por adelantado para liberar tu préstamo?</a></li>
+      <li><a href="./unam/">ALA suma tres visitas a la UNAM para reclutar talento local</a></li>
+      <li><a href="./despensa/">La despensa semanal sin gastar de más</a></li>
+      <li><a href="./pasajes/">¿Cuánto gastas en pasajes a la semana?</a></li>
+      <li><a href="./gastos-hormiga/">Cómo detectar tus gastos hormiga</a></li>
+      <li><a href="./microcreditos/">Microcréditos para una inclusión</a></li>
+    </ul></noscript>
   </div>
 </main>
 </body>

@@ -2,10 +2,10 @@
   --copy: #1c1e28;
   overflow: clip;
   margin: 0 auto;
-  padding: 14.9vw 8.3333% 4.4vw;
+  padding: var(--block-space) var(--gutter) 36px;
   color: var(--copy);
 }
-.reasons h2 { margin: 0 auto 6.9vw; font-size: 5vw; text-align: center; line-height: 1.15; color: #1d1e22; }
+.reasons h2 { margin: 0 auto clamp(22px,3vw,42px); font-size: var(--section-title); text-align: center; line-height: 1.15; color: #1d1e22; }
 .reasons h2 span { color: #0748ff; }
 .reasons h2 i {
   display: inline-block;
@@ -15,12 +15,12 @@
   background: linear-gradient(140deg,#ffaa0e 10%,#ff6393 90%);
   border-radius: 50%;
 }
-.benefit { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: 37.5vw; }
+.benefit { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: min(33vw,430px); }
 .reason-copy { padding-inline-start: 10%; }
 .reverse .reason-copy { padding: 0 10% 0 0; }
-.reason-copy h3 { margin: 0; font-size: 2.5vw; line-height: 1.16; }
-.reason-copy p { margin: .69vw 0 1.7vw; font-size: 1.4583vw; line-height: 1.2; color: #76777b; }
-.reason-copy a { font-size: max(13px,1.04167vw); }
+.reason-copy h3 { margin: 0; font-size: clamp(26px,2.25vw,32px); line-height: 1.16; }
+.reason-copy p { margin: 12px 0 22px; font-size: clamp(16px,1.3vw,18px); line-height: 1.55; color: #5c606b; }
+.reason-copy a { font-size: 15px; }
 .benefit-art {
   display: block;
   width: 100%;
@@ -31,7 +31,7 @@
 .clock-art { background-image: url(assets/index-3.webp); background-position: 14.28571% 43.35%; }
 .plan-art { background-image: url(assets/index-4.webp); background-position: 14.28571% 7.3%; }
 .support-art { background-image: url(assets/index-4.webp); background-position: 85.71429% 82.3%; }
-#monto { scroll-margin-top: max(0px, calc(50svh - var(--bar) - 18.75vw)); }
+#monto { scroll-margin-top: max(0px, calc(50svh - var(--bar) - min(16.5vw,215px))); }
 .amount-wrap { min-width: 0; }
 .amount-graphic {
   position: relative;
@@ -101,7 +101,7 @@
 }
 @media(max-width:800px) {
   .reasons { padding: 58px 6% 48px; }
-  .reasons h2 { font-size: clamp(34px,7.6vw,49px); line-height: 1.08; max-width: 10em; margin-bottom: 44px; }
+  .reasons h2 { font-size: var(--section-title); line-height: 1.08; max-width: 10em; margin-bottom: 44px; }
   .reasons h2 span { white-space: nowrap; }
   .benefit { display: flex; flex-direction: column; gap: 14px; max-width: 475px; margin: 0 auto; min-height: unset; }
   .benefit + .benefit { margin-top: 68px; }

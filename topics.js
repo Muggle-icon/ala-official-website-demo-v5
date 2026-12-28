@@ -28,15 +28,19 @@
     const categories = ['Todos', 'Presupuesto diario', 'Educación financiera', 'Seguridad y prevención de fraudes', 'Eventos'];
     // Coordinates refer to the original 1920px artwork. Only the photos are clipped.
     const posts = [
-      [1, '¿Cómo hacer que te rindan $700 hasta la próxima quincena?', 'Ideas prácticas para organizar tus gastos de comida, transporte y otros imprevistos.', 'blog/quincena/', home ? ['index-8', 160, 324] : ['blog-3', 161, 867]],
-      [2, '¿Por qué dos préstamos con la misma tasa pueden costar diferente?', 'Los intereses y las comisiones influyen en el monto total que terminas pagando.', '#pagos', ['index-8', 701, 324]],
-      [2, '¿Qué hacer si se te pasó la fecha de pago de tu préstamo?', 'Revisa tu saldo actualizado y conoce los posibles cargos por atraso.', 'ayuda/?tema=pagos#temas', ['index-8', 1243, 324]],
-      [2, '¿Cómo solicitar un préstamo personal en México paso a paso?', 'Conoce los requisitos y el proceso desde la solicitud hasta recibir tu dinero.', '#solicitud', ['blog-3', 161, 286]],
-      [3, '¿Qué pasa con tus datos cuando eliminas una app de préstamos?', 'Descubre cómo funcionan los permisos y qué puedes hacer para proteger tu privacidad.', 'tecnologia/#privacidad', ['blog-3', 702, 286]],
-      [3, '¿Te piden dinero por adelantado para liberar tu préstamo?', 'Aprende a identificar las señales de fraude antes de realizar cualquier depósito.', 'tecnologia/#fraudes', ['blog-3', 1244, 286]],
-      [4, 'ALA suma tres visitas a la UNAM para reclutar talento local', 'ALA y QUANTUM participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas.', 'noticias/#novedades', ['noticias-3', 344, 229, 400], '25 ENE 2026']
+      [1, 'Cómo estirar $700 hasta la quincena', 'Ideas prácticas para organizar tus gastos de comida, transporte y otros imprevistos.', 'blog/quincena/', ['blog-3', 161, 867]],
+      [2, '¿Por qué dos préstamos con la misma tasa pueden costar diferente?', 'Los intereses y las comisiones influyen en el monto total que terminas pagando.', 'blog/tasa-y-costo/', ['index-8', 701, 324]],
+      [2, '¿Qué hacer si se te pasó la fecha de pago de tu préstamo?', 'Revisa tu saldo actualizado y conoce los posibles cargos por atraso.', 'blog/pago-atrasado/', ['index-8', 1243, 324]],
+      [2, '¿Cómo solicitar un préstamo personal en México paso a paso?', 'Conoce los requisitos y el proceso desde la solicitud hasta recibir tu dinero.', 'blog/prestamo-paso-a-paso/', ['blog-3', 161, 286]],
+      [3, '¿Qué pasa con tus datos cuando eliminas una app de préstamos?', 'Descubre cómo funcionan los permisos y qué puedes hacer para proteger tu privacidad.', 'blog/datos-al-eliminar-app/', ['blog-3', 702, 286]],
+      [3, '¿Te piden dinero por adelantado para liberar tu préstamo?', 'Aprende a identificar las señales de fraude antes de realizar cualquier depósito.', 'blog/anticipos/', ['blog-3', 1244, 286]],
+      [4, 'ALA suma tres visitas a la UNAM para reclutar talento local', 'ALA y QUANTUM participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas.', 'blog/unam/', ['noticias-3', 344, 229, 400], '25 ENE 2026'],
+      [1, 'La despensa semanal sin gastar de más', 'Haz una lista con lo que ya tienes y compara el precio por kilo o por pieza.', 'blog/despensa/', ['quincena-1', 1312, 173, 230]],
+      [1, '¿Cuánto gastas en pasajes a la semana?', 'Anota las idas, las vueltas y los transbordos para calcular el costo de tu semana.', 'blog/pasajes/', ['quincena-1', 1312, 351, 230]],
+      [1, 'Cómo detectar tus gastos hormiga', 'Calcula cuánto suman las pequeñas compras que repites de lunes a viernes.', 'blog/gastos-hormiga/', ['quincena-1', 1312, 529, 230]],
+      [2, 'Microcréditos para una inclusión', '¿Cómo se ajusta un microcrédito a las fechas en que recibes tus ingresos?', 'blog/microcreditos/', ['blog-2', 873, 138, 866], '25 ENE 2026']
     ];
-    const order = home ? posts : [3,4,5,0,1,2,6].map(i => posts[i]);
+    const order = home ? posts : [...posts.slice(3,6), ...posts.slice(0,3), ...posts.slice(6)];
     articleBox.classList.add('topic-panel', home ? 'topic-home-blog' : 'topic-archive');
     articleBox.innerHTML = `
       <h2>${home ? 'Explora el <span>blog de ALA</span>' : 'Lo más <span>leído</span>'}</h2>
@@ -45,10 +49,21 @@
     const cards = articleBox.querySelector('.topic-cards');
     const more = articleBox.querySelector('.topic-link');
     const toolbar = articleBox.querySelector('.topic-tools');
-    let category = 0;
-    let expanded = false;
-    let alphabetical = false;
-    function render() {
+    const topics = ['todos','presupuesto','educacion','seguridad','eventos'];
+    const current = new URL(location.href);
+    let category = home ? 0 : Math.max(0, topics.indexOf(current.searchParams.get('tema')));
+    let expanded = !home && current.searchParams.get('ver') === 'todo';
+    let alphabetical = !home && current.searchParams.get('orden') === 'az';
+    function rememberFilters() {
+      if (home) return;
+      for (const [key,value] of [['tema', category && topics[category]], ['ver', expanded && 'todo'], ['orden', alphabetical && 'az']]) {
+        if (value) current.searchParams.set(key,value);
+        else current.searchParams.delete(key);
+      }
+      current.hash = 'articulos';
+      history.replaceState(history.state, '', current);
+    }
+    function render(focusNew = false) {
       const list = order.filter(post => !category || post[0] === category);
       if (alphabetical) list.sort((a,b) => a[1].localeCompare(b[1], 'es', {ignorePunctuation:true}));
       const shown = list.slice(0, home ? 3 : expanded ? list.length : 6);
@@ -62,23 +77,28 @@
             <div class="topic-meta"><span>Leer más <span class="inline-arrow" aria-hidden="true"></span></span><small>${date}</small></div>
           </div>
         </a>`).join('');
-      if (!home) {
+      if (home) {
+        more.href = category ? './blog/?tema=' + topics[category] + '#articulos' : './blog/';
+      } else {
         more.hidden = shown.length >= list.length;
-        if (expanded && cards.children[6]) cards.children[6].focus();
+        if (focusNew && cards.children[6]) cards.children[6].focus();
       }
     }
     toolbar.append(choices(categories.map((c,i) => c + ' (' + posts.filter(p => !i || p[0]===i).length + ')'), 'Categorías del blog', i => {
       category = i;
       expanded = false;
+      rememberFilters();
       render();
     }));
+    toolbar.querySelectorAll('button').forEach((button,i) => button.setAttribute('aria-pressed',i === category));
     if (!home) {
       const select = document.createElement('select');
       select.setAttribute('aria-label','Ordenar artículos');
       select.innerHTML = '<option>El más relevante</option><option>Título de A a Z</option>';
-      select.addEventListener('change', () => { alphabetical = !!select.selectedIndex; expanded = false; render(); });
+      select.selectedIndex = Number(alphabetical);
+      select.addEventListener('change', () => { alphabetical = !!select.selectedIndex; expanded = false; rememberFilters(); render(); });
       toolbar.append(select);
-      more.addEventListener('click', () => { expanded = true; render(); });
+      more.addEventListener('click', () => { expanded = true; rememberFilters(); render(true); });
     }
     render();
   }

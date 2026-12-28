@@ -1,6 +1,16 @@
 (() => {
   const share = document.querySelector('.ed-share')
   if (share) {
+    const back = document.querySelector('.ed-back')
+    if (document.referrer) {
+      const source = new URL(document.referrer)
+      const archive = new URL('../', location.href)
+      if (source.origin === archive.origin && source.pathname === archive.pathname) {
+        archive.search = source.search
+        archive.hash = 'articulos'
+        back.href = archive.href
+      }
+    }
     const status = share.querySelector('[role=status]')
     let reset
     share.querySelector('button').addEventListener('click', async () => {
@@ -26,7 +36,7 @@
     {
       title: 'ALA suma tres visitas a la UNAM para reclutar talento local',
       summary: 'El 13 de noviembre, ALA y su entidad operadora, QUANTUM (Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.), participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas.',
-      date: '25 ENE', picture: [3, 344, 229], more: '../nosotros/#equipo', label: 'Sobre ALA'
+      date: '25 ENE', picture: [3, 344, 229], href: '../blog/unam/'
     },
     {
       title: 'Tecnología para ampliar el acceso al crédito',
@@ -49,12 +59,12 @@
     {
       title: 'Revisa tus datos antes de enviar la solicitud',
       summary: 'Comprueba tu nombre, celular y correo antes de enviar la solicitud. Si encuentras un error, corrígelo y revisa el resumen actualizado.',
-      date: '24 SEP', picture: [4, 344, 363], href: '../#solicitud'
+      date: '24 SEP', picture: [4, 344, 363], more: '../#solicitud', label: 'Ver los pasos de la solicitud'
     },
     {
       title: 'Así te orienta el equipo de atención',
       summary: 'Al pedir ayuda, explica en qué paso surgió tu duda y ten a la mano el aviso o los datos del pago que necesitas consultar.',
-      date: '27 AGO', picture: [4, 344, 689], href: '../ayuda/#contacto'
+      date: '27 AGO', picture: [4, 344, 689], more: '../ayuda/#contacto', label: 'Ver canales de atención'
     }
   ]
   const photo = ([n, x, y, w = 400, h = n === 3 ? 1170 : 1150]) =>

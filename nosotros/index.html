@@ -8,12 +8,12 @@
   <title>Sobre ALA · ALA | Vista previa</title>
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="../assets/roboto.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../preview.css?v=compact">
-  <link rel="stylesheet" href="../sections.css">
-  <script src="../menu.js" defer></script>
-  <script src="../sections.js" defer></script>
-  <link rel="stylesheet" href="../ui.css">
-  <script defer src="../ui.js"></script>
+  <link rel="stylesheet" href="../preview.css?v=4ee7f08b47">
+  <link rel="stylesheet" href="../sections.css?v=0065475fc6">
+  <script src="../menu.js?v=a76c36a448" defer></script>
+  <script src="../sections.js?v=de829860c4" defer></script>
+  <link rel="stylesheet" href="../ui.css?v=d415ea0041">
+  <script defer src="../ui.js?v=73156d3b45"></script>
 </head>
 <body>
 <header class="site-header">
@@ -47,8 +47,8 @@
   </nav>
 </header>
 <main class="ala-sections" aria-label="Sobre ALA · Vista previa del diseño">
-  <div id="inicio" class="panel" lang="zh-CN">
-    <img src="../assets/nosotros-1.webp" width="1920" height="540" alt="关于我们" fetchpriority="high">
+  <div id="inicio" class="panel page-banner banner-nosotros">
+    <div><h1>关于我们</h1><p>Av. Paseo de la Reforma 295, piso 6, oficina 1503, Col. Cuauhtémoc, C.P. 06500, Ciudad de México.</p></div>
   </div>
   <div id="equipo" class="panel" lang="zh-CN">
     <div class="slice-channel" lang="es-MX">
@@ -57,16 +57,47 @@
       <a href="https://www.alaprestamo.com/" target="_blank" rel="noopener noreferrer"><span>Web oficial<strong>www.alaprestamo.com</strong></span></a>
       <a href="../#descarga"><span>App oficial<strong>Puede descargar ALA a través del sitio web oficial o desde Google Play.</strong></span></a>
     </div>
-    <div class="slice-team"><img src="../assets/nosotros-2.webp" width="1920" height="960" alt="我们是谁" loading="lazy" decoding="async"></div>
+    <div class="slice-team slice-story">
+      <div class="story-photo" role="img" aria-label="ALA 团队"></div>
+      <div><h2>我们是谁</h2>
+        <p>ALA 是一家专注于墨西哥市场的数字信贷品牌，由在墨西哥依法设立并登记的金融机构 <strong>Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.</strong> 运营，致力于通过科技创新，为更多人提供便捷、透明、负责任的金融服务。</p>
+        <p>我们深知，每一笔资金需求背后，都有一个真实的生活故事。无论是应对突发的生活开支、支持个人发展，还是推进家庭计划，我们希望让更多人能够在需要时获得合适的金融支持，拥有从容面对生活的选择。</p>
+        <p>ALA 汇聚金融科技、人工智能、数据分析、风险管理及客户服务等领域的专业人才，运用智能信用评估与数字化技术，持续优化从贷款申请、信用评估到还款及客户服务的全流程体验，让金融服务更加简单、高效、易于理解。</p>
+        <p>我们始终关注用户的长期财务健康，坚持透明沟通、审慎评估与负责任的信贷理念，努力成为墨西哥用户值得信赖、能够长期陪伴的金融伙伴。</p>
+      </div>
+    </div>
   </div>
   <div id="mision" class="panel" lang="zh-CN">
-    <img src="../assets/nosotros-3.webp" width="1920" height="1625" alt="我们的使命和愿景" loading="lazy" decoding="async">
+    <section class="slice-story">
+      <div class="story-photo" role="img" aria-label="ALA 客服人员"></div>
+      <div><h2>我们的使命</h2><h3>让更多人享有简单、透明、负责任的金融服务。</h3>
+      <p>通过科技降低金融服务的门槛，帮助更多人应对生活中的资金需求，做出适合自己的财务选择，逐步建立更加健康的财务生活。</p></div>
+    </section>
+    <section class="slice-story">
+      <div class="story-photo" role="img" aria-label="墨西哥地图"></div>
+      <div><h2>我们的愿景</h2><h3>成为墨西哥最值得信赖的数字金融伙伴之一</h3>
+      <p>我们希望通过持续的技术创新与有温度的服务，让每个人在面对不同人生阶段的财务需求时，都能拥有更多选择与信心。</p></div>
+    </section>
   </div>
-  <div id="compromisos" class="panel" lang="zh-CN">
-    <img src="../assets/nosotros-4.webp" width="1920" height="1800" alt="我们的五项承诺" loading="lazy" decoding="async">
-  </div>
+  <section id="compromisos" class="panel" lang="zh-CN">
+    <h2>我们的<span>五项承诺</span></h2>
+    <dl>
+      <div><dt>透明：没有隐藏</dt><dd>费用、利率、条款在申请前清晰可见，用 AI 技术能力，让信息不对称成为历史</dd></div>
+      <div><dt>公平：看见每一个人</dt><dd>不因没有信用记录而将用户拒之门外，看见被传统金融忽视的人们</dd></div>
+      <div><dt>可及：便捷快速</dt><dd>100% 数字化，无需抵押，AI 驱动的审批能力，让金融服务便捷可及</dd></div>
+      <div><dt>负责任：合理评估</dt><dd>智能还款能力评估，为用户长期金融健康负责，只提供负担得起的合理额度</dd></div>
+      <div><dt>陪伴：不止于贷款</dt><dd>从信贷支持到负责任承诺，陪用户走向长期财务健康</dd></div>
+    </dl>
+  </section>
   <div id="cifras" class="panel" lang="zh-CN">
-    <img src="../assets/nosotros-5.webp" width="1920" height="960" alt="ALA 数据" loading="lazy" decoding="async">
+    <dl>
+      <div><dt>Google Play 五星评分</dt><dd>4.8</dd></div>
+      <div><dt>陪伴墨西哥用户的天数</dt><dd>787天</dd></div>
+      <div><dt>成立以来累计服务用户数</dt><dd>150万+</dd></div>
+      <div><dt>累计五星评分数</dt><dd>12万+</dd></div>
+      <div><dt>客户服务满意度</dt><dd>98%</dd></div>
+      <div><dt>最高贷款额度</dt><dd>50,000</dd></div>
+    </dl>
   </div>
   <section id="vida" class="slice-panel" lang="zh-CN">
     <h2>ALA生活</h2>
@@ -93,7 +124,11 @@
     </div>
   </section>
   <div id="empleos" class="panel" lang="zh-CN">
-    <img src="../assets/nosotros-7.webp" width="1920" height="1200" alt="加入我们" loading="lazy" decoding="async">
+    <h2>加入我们</h2>
+    <h3>和我们一起，让金融服务变得更好</h3>
+    <div class="career-photo" role="img" aria-label="工作中的团队成员"></div>
+    <p>我们正在寻找和我们一样，相信科技能够改善生活、希望为更多人创造积极改变的伙伴。在 ALA，你将有机会与来自不同专业及文化背景的同事一起工作，参与解决真实的金融需求与挑战。从开发更加便捷的数字产品，到探索更负责任的信贷方式，再到为用户提供更有温度的服务，你的每一个想法，都有机会成为改善用户体验的一部分。</p>
+    <p>我们欣赏好奇心、责任感与主动解决问题的能力，鼓励每个人表达观点、探索新的可能，并在实践中不断成长。如果你期待在金融科技领域发挥自己的专业所长，与一群志同道合的人共同成长，欢迎加入 ALA。</p>
   </div>
   <div id="carreras" class="panel" lang="zh-CN">
     <div class="slice-careers">

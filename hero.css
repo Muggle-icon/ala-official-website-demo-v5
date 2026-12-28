@@ -2,8 +2,8 @@
 .cover-ala {
   --room: calc(100vh - var(--bar));
   --room: calc(100svh - var(--bar));
-  /* Keep a 16:9 screen flush after reducing the header height. */
-  height: min(max(51.041667vw, calc(56.25vw - var(--bar))), var(--room));
+  /* The illustration and copy fit within the viewport, even on short screens. */
+  height: min(44vw, 610px, var(--room));
   container-type: size;
   display: flex;
   align-items: center;
@@ -14,32 +14,32 @@
   isolation: isolate;
 }
 .cover-copy {
-  margin-left: max(8.3333%, 50% - 94cqh);
+  margin-left: max(var(--gutter), 50% - 101cqh);
   position: relative;
   z-index: 1;
-  font-size: min(5vw,11.3cqh);
+  font-size: min(4.2vw,10.4cqh,60px);
   transform: translateY(-.1em);
 }
 .cover-ala a { text-decoration: none; color: inherit; }
 .cover-check {
   display: flex; width: fit-content; gap: .4em; align-items: center;
-  font-size: max(13px,.25em); transition: color .2s;
+  font-size: clamp(14px,.255em,16px); transition: color .2s;
 }
 .cover-check svg { width: 1.3em; height: 1.3em; transition: transform .3s; }
-.cover-copy h1 { font-size: 1em; line-height: 1; font-weight: 900; margin: .24em 0 0; white-space: nowrap; letter-spacing: -.015em; }
+.cover-copy h1 { font-size: 1em; line-height: 1.045; font-weight: 840; margin: .24em 0 0; white-space: nowrap; letter-spacing: -.015em; }
 .cover-copy h1 span { display: inline-block; margin-top: .16em; color: var(--ala); }
-.cover-copy p { color:#5f697c; margin: 1.05em 0 3em; font-size:max(13px,.208333em); }
+.cover-copy p { color:#5f697c; margin: 1em 0 1.9em; font-size:clamp(15px,.29em,17px); line-height:1.5; }
 .cover-download { display: flex; gap: .25em; }
 .cover-download a {
   display: inline-flex; justify-content: center; align-items: center; gap: .62em;
-  color: white; background: var(--ala); font-weight: 500; font-size: max(14px,.208333em);
+  color: white; background: var(--ala); font-weight: 500; font-size: clamp(14px,.26em,16px);
   border-radius: 99px; width: max(130px,11em); height: max(44px,3.2em);
   transition: transform .23s, background .23s;
 }
 .cover-download img { width: 1.1em; height: 1.2em; object-fit: contain; transition: transform .26s; }
 .cover-photo {
   width: min(50%,100cqh); aspect-ratio: 1;
-  position: absolute; bottom: 0; right: max(-.45%,50% - 111cqh);
+  position: absolute; bottom: 0; right: max(1%,50% - 101cqh);
   user-select: none;
 }
 .cover-visual {
@@ -83,18 +83,18 @@
 }
 @media(max-width:800px) and (max-aspect-ratio: 6/5), (max-width:1024px) and (max-aspect-ratio: 4/5), (max-width:540px) and (min-height:455px) {
   .cover-ala {
-    height: min(var(--room), 186vw, 1120px);
+    height: min(var(--room), 163vw, 820px);
     flex-direction: column;
     justify-content: space-between;
     background: linear-gradient(165deg,#f1f6ff 0%,#d6e5ff 46%,#acccff 100%);
   }
   .cover-copy {
     margin: min(7cqh,10vw) 0 0; text-align: center;
-    font-size: min(9.6vw, 7cqh, 68px); transform: none;
+    font-size: min(8.7vw, 7cqh, 46px); transform: none;
   }
   .cover-check { margin:auto; font-size: min(3.65vw, 2.4cqh,18px); }
   .cover-copy h1 { margin-top:.34em; letter-spacing:-.024em; }
-  .cover-copy p { font-size: min(3.38vw,2.45cqh,17px); margin: 1.15em 0 1.55em; }
+  .cover-copy p { font-size: min(3.7vw,2.6cqh,16px); margin: 1.15em 0 1.55em; }
   .cover-download { justify-content:center; gap: min(3.2vw,18px); }
   .cover-download a { font-size: min(3.9vw,2.72cqh,17px); width: 9.4em; height: 3.1em; }
   .cover-photo {

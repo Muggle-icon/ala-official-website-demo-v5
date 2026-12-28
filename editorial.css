@@ -123,7 +123,7 @@
 .ed-layout .ed-share button,.ed-related h2 { font-size:1.2em; font-weight:700 }
 .ed-share svg { width:.75em }
 .ed-share small { color:var(--ala); overflow-wrap:anywhere }
-.ed-cover,.ed-thumb i { background:url(assets/quincena-1.webp) no-repeat }
+.ed-cover:not(.ed-crop) { background-image:url(assets/quincena-1.webp); background-repeat:no-repeat; }
 .ed-cover { aspect-ratio:960/584; background-size:200%; background-position:33.33333% 8.36237%; border-radius:1.25vw }
 .ed-article h1 { margin:2.08vw 0 1.25vw; font-size:3.75vw; line-height:1.1667 }
 .ed-meta { margin-bottom:2.6vw; display:flex; align-items:center; gap:.7em; color:#555f75; font-size:max(14px,.8333vw) }
@@ -165,9 +165,6 @@
 .ed-related a { display:grid; grid-template-columns:51.34% 1fr; gap:.625vw; padding:.94vw 0; align-items:center }
 .ed-related a+a { border-top:1px solid #edeff4 }
 .ed-thumb { border-radius:.8333vw; aspect-ratio:230/140 }
-.ed-thumb i { background-size:834.78261%; background-position:77.63314% 9.207%; }
-.ed-related a:nth-of-type(2) i { background-position-y:18.68% }
-.ed-related a:nth-of-type(3) i { background-position-y:28.153% }
 .ed-related h3 { margin:.65em 0; font-size:1em }
 
 @media(max-width:1320px) {
@@ -230,4 +227,55 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .ed-page *, .ed-page *::before { animation:none !important; transition:none !important }
+}
+
+/* Keep supporting content and media in proportion with the main text. */
+.ed-page { font-size:16px; padding-bottom:var(--block-space); }
+.ed-article,.ed-news :is(#portada,#novedades) { max-width:var(--page-width); }
+.ed-page .ed-back { margin:clamp(22px,2.25vw,32px) 0; font-size:16px; }
+.ed-page .ed-related,.ed-page .ed-share { font-size:15px; }
+.ed-related h2 { font-size:20px; }
+.ed-related h3 { margin:.4em 0; line-height:1.32; font-size:16px; }
+.ed-related a { gap:12px; padding:16px 0; grid-template-columns:40% 1fr; }
+.ed-related .ed-go { font-size:14px; }
+.ed-article #articulo { font-size:18px; line-height:1.62; min-width:0; color:#272c38; }
+.ed-article h1 { font-size:clamp(32px,3.2vw,44px); line-height:1.13; letter-spacing:-.022em; margin:28px 0 16px; color:#151924; }
+.ed-article #articulo h2 { font-size:1.33em; margin:1.18em 0 .4em; line-height:1.25; color:#151924; }
+.ed-article .ed-meta { font-size:14px; flex-wrap:wrap; line-height:1.5; margin-bottom:26px; }
+.ed-cover { border-radius:16px; }
+.ed-thumb { border-radius:10px; }
+.ed-crop { overflow:hidden; position:relative; background:#f1f4fc; }
+.ed-crop img { position:absolute; max-width:none; transition:transform .4s; }
+.ed-budget { border-radius:16px; padding:24px; }
+.ed-extract { line-height:1.52; }
+.ed-news #novedades h2 { font-size:var(--section-title); }
+.ed-page .ed-layout .ed-share button { font-size:1em; }
+@media(min-width:1081px) {
+  .ed-article .ed-layout { grid-template-columns: 10% 58% 27.5%; gap:2.25%; }
+  .ed-budget dl { font-size:16px; }
+}
+@media(min-width:801px) {
+  .ed-news .ed-banner { padding-inline:var(--gutter); min-height:clamp(238px,21vw,300px); }
+  .ed-banner h1 { font-size:clamp(40px,4.1vw,56px); letter-spacing:-.025em; }
+  .ed-banner p { font-size:20px; margin-top:14px; }
+  .ed-banner .ed-social { gap:24px; }
+  .ed-banner .ed-social a { width:52px; }
+  .ed-news #portada { margin-block:48px var(--block-space); container-type:inline-size; }
+  .ed-news #novedades h2 { margin-bottom:22px; }
+  .ed-news .ed-card { grid-template-columns:9% 26% 1fr; gap:3%; }
+  .ed-news #novedades .ed-card { padding-block:26px; }
+  .ed-news #portada .ed-card { grid-template-columns:51% 1fr; gap:4%; align-items:center; }
+  .ed-news #ed-current .ed-copy { min-height:0; gap:12px; font-size:16px; }
+  #ed-current .ed-go { margin-top:.55em; }
+  #ed-current strong { font-size:clamp(24px,3cqw,36px); }
+  .ed-dots { top:calc(30.6cqw - 47px); left:14px; }
+  .ed-dots button { width:34px; height:34px; }
+}
+@media(max-width:800px) {
+  .ed-article h1 { font-size:clamp(28px,6vw,36px); margin:21px 0 14px; }
+  .ed-article #articulo { font-size:17px; line-height:1.6; }
+  .ed-article .ed-meta { font-size:13px; gap:8px; }
+  .ed-budget { padding:16px; }
+  .ed-budget dl { font-size:15px; }
+  .ed-news .ed-banner { min-height:172px; }
 }

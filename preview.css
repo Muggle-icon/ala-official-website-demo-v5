@@ -8,6 +8,10 @@
 :root {
   --ala: #173cff;
   --bar: 64px;
+  --page-width: 1160px;
+  --gutter: max(8.33333%, (100% - var(--page-width)) / 2);
+  --section-title: clamp(36px, 3.5vw, 48px);
+  --block-space: clamp(56px, 5.5vw, 80px);
   font-family: Roboto, Arial, sans-serif;
   scroll-padding-top: var(--bar);
 }
@@ -32,7 +36,7 @@ img { display: block; width: 100%; height: auto; }
 }
 .site-header * { box-sizing: border-box; }
 .site-nav {
-  width: 83.333333%; height: var(--bar); margin: 0 auto;
+  width: min(83.333333%,var(--page-width)); height: var(--bar); margin: 0 auto;
   display: grid; grid-template-columns: 1fr auto 1fr;
   align-items: center;
 }
@@ -101,14 +105,15 @@ img { display: block; width: 100%; height: auto; }
   :root { --bar: 72px; }
 }
 @media(max-width:1100px) {
-  .site-nav { width: 92%; }
+  :root { --gutter: 5%; }
+  .site-nav { width: 90%; }
   .site-nav .nav-link { font-size: 14px; padding-inline: 9px; }
   .nav-list { gap: 3px; }
   .nav-stores { gap: 10px; }
   .ala-wordmark { width: 92px; }
 }
 @media(max-width:860px) {
-  :root { --bar: 56px; }
+  :root { --bar: 56px; --section-title:clamp(28px,7.6vw,36px); --block-space:48px; }
   .site-nav { width: auto; padding: 0 5%; display: flex; justify-content: space-between; }
   .ala-wordmark { width: 86px; }
   .nav-stores { display: none; }
@@ -181,4 +186,51 @@ img { display: block; width: 100%; height: auto; }
 }
 @media(prefers-reduced-motion:reduce) {
   .site-header *, .site-header ::before, .site-header ::after { transition: none !important; animation: none !important; }
+}
+
+/* Full-width colour, with the title and artwork anchored to the reading grid. */
+.page-banner {
+  position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden;
+  box-sizing:border-box; padding:32px var(--gutter); min-height:clamp(238px,21vw,300px);
+  color:white; background:linear-gradient(119deg,#1334ed 14%,#1347ff 47%,#82bdff 100%);
+}
+.page-banner::before {
+  content:""; position:absolute; inset:0 0 0 auto; z-index:-1; width:min(54%,575px);
+  right:max(0px,50% - 720px); background:var(--art) no-repeat right center / auto 100%;
+  mask-image:linear-gradient(to right,transparent,black 23%,black 80%,transparent);
+}
+.page-banner>div { width:49%; max-width:515px; }
+.page-banner h1 { font-size:clamp(40px,4.1vw,56px); margin:0; line-height:1.08; letter-spacing:-.025em; }
+.page-banner p { margin:16px 0 0; font-size:clamp(17px,1.4vw,20px); line-height:1.48; max-width:25em; color:#ecf4ff; }
+.banner-tecnologia { --art:url(assets/tecnologia-1.webp); }
+.banner-blog { --art:url(assets/blog-1.webp); }
+.banner-ayuda { --art:url(assets/ayuda-1.webp); background:linear-gradient(123deg,#1042ff,#092876 72%,#131d39); }
+.banner-nosotros { --art:url(assets/nosotros-1.webp); background:linear-gradient(148deg,#0347e9,#1494fa 53%,#9dd6ff); }
+.banner-nosotros p { font-size:16px; text-wrap:pretty; }
+:is(.banner-ayuda,.banner-nosotros)::before {
+  width:min(100%,1440px); background-size:100% auto; mask-image:linear-gradient(to right,transparent 42%,black 55%,black 86%,transparent);
+}
+@media(min-width:861px) { .banner-nosotros::before { background-position:right 13%; } }
+@media(max-width:1440px) {
+  .page-banner::before { mask-image:linear-gradient(to right,transparent,black 23%); }
+  :is(.banner-ayuda,.banner-nosotros)::before { mask-image:linear-gradient(to right,transparent 42%,black 54%); }
+}
+@media(max-width:860px) {
+  .page-banner { min-height:216px; padding-block:28px; }
+  .page-banner h1 { font-size:clamp(30px,5vw,40px); }
+  .page-banner p { font-size:16px; }
+  .page-banner::before { background-size:auto 100%; background-position:93% center; }
+}
+@media(max-width:640px) {
+  .page-banner { min-height:172px; }
+  .page-banner h1 { font-size:clamp(26px,7vw,34px); }
+  .page-banner>div { width:55%; }
+  .page-banner p { font-size:14px; line-height:1.45; margin-top:10px; }
+  .page-banner::before { width:52%; background-size:auto 100%; background-position:91% center; mask-image:linear-gradient(to right,transparent,black 26%); }
+  :is(.banner-ayuda,.banner-nosotros)::before { width:100%; background-size:auto 100%; background-position:76% center; mask-image:linear-gradient(to right,transparent 40%,black 67%); }
+  .banner-nosotros>div { width:62%; }
+  .banner-nosotros::before { mask-image:linear-gradient(to right,transparent 58%,black 80%); }
+  .banner-ayuda::before { mask-image:linear-gradient(to right,transparent 36%,black 58%); }
+  .banner-blog>div { width:52%; }
+  .banner-nosotros p { font-size:13px; }
 }
