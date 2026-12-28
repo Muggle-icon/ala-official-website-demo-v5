@@ -49,11 +49,14 @@
 
 /* Press coverage */
 .ed-banner {
-  background:radial-gradient(100% 260% at 100% 115%,#ffceeb 3%,transparent 24%),
-    radial-gradient(75% 260% at 105% 0,#95dbff 0%,#58b7ff 37%,transparent 92%),
-    linear-gradient(150deg,#033aff,#034bff 46%,#409cff);
+  position:relative; isolation:isolate; background:#173cff;
   color:white; display:flex; align-items:center; justify-content:space-between;
   padding:0 8.3333%; min-height:28.125vw;
+}
+.ed-banner::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:url(assets/news-sky.webp) center / 100% 100% no-repeat;
+  filter:saturate(1.39);
 }
 .ed-banner h1,.ed-news #novedades h2 { font-size:5vw }
 .ed-banner p { margin-top:1.25vw; font-size:1.6667vw }

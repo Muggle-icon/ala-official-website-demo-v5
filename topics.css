@@ -41,7 +41,6 @@
   border-radius: 1.2em; overflow: hidden;
   animation: topic-enter .38s var(--delay) backwards;
 }
-.topic-archive .topic-post { transition: box-shadow .25s,transform .25s }
 @keyframes topic-enter { from { opacity: 0; transform: translateY(.65em) } }
 .topic-photo { position: relative; overflow: hidden; aspect-ratio: 516/313 }
 .topic-photo > span { display: block; position: absolute; inset: 0; transition: transform .45s cubic-bezier(.2,.6,.3,1) }
@@ -56,11 +55,9 @@
 .topic-meta small { color: #626366; font-size: 13px; padding-right: 0 }
 .topic-meta > span { display:inline-flex; align-items:center; gap:.32em; }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .topic-home-blog .topic-photo:hover > span { transform:scale(1.035); }
+  .topic-photo:hover > span { transform:scale(1.035); }
 }
 @media (hover:hover) {
-  .topic-archive .topic-post:hover { transform: translateY(-.25em); box-shadow: 0 .4em 1.75em #17308617 }
-  .topic-archive .topic-post:hover .topic-photo > span { transform: scale(1.045) }
   .topic-panel .topic-question:hover { color: var(--ala) }
 }
 
@@ -168,13 +165,11 @@
 }
 .topic-contact { transition:transform .27s var(--ease-out),box-shadow .27s; }
 .topic-choices button:active,.topic-tools select:active,.topic-vote button:active,.shortcut:active { transform:scale(.976); }
-.topic-archive .topic-post:active { scale:.991; }
 .topic-answer a { text-underline-offset:.15em; transition:text-underline-offset .2s; }
 @media(hover:hover) and (pointer:fine) {
-  .topic-post:hover h3 { color:var(--ala); }
+  .topic-home-blog .topic-post:hover h3 { color:var(--ala); }
   .topic-home-blog .topic-link:hover,
   .topic-home-blog .topic-link:hover .cta-icon { transform:none; }
-  .topic-archive .topic-post:hover .inline-arrow { transform:translateX(.22em); }
   .topic-entry:has(.topic-question:hover) { background:#f5f7ff; border-color:#d5deff; }
   .topic-entry .topic-question:active { color:#1025ac; }
   .topic-answer a:hover { text-underline-offset:.28em; }

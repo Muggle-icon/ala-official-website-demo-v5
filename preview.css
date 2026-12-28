@@ -191,43 +191,66 @@ img { display: block; width: 100%; height: auto; }
 
 /* Full-width colour, with the title and artwork anchored to the reading grid. */
 .page-banner {
+  --banner-height:clamp(238px,21vw,300px);
   position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden;
-  box-sizing:border-box; padding:32px var(--gutter); min-height:clamp(238px,21vw,300px);
-  color:white; background:linear-gradient(119deg,#1334ed 14%,#1347ff 47%,#82bdff 100%);
-}
-.page-banner::before {
-  content:""; position:absolute; inset:0 0 0 auto; z-index:-1; width:min(54%,575px);
-  right:max(0px,50% - 720px); background:var(--art) no-repeat right center / auto 100%;
-  mask-image:linear-gradient(to right,transparent,black 23%,black 80%,transparent);
+  box-sizing:border-box; padding:32px var(--gutter); min-height:var(--banner-height);
+  color:white; background:#173cff;
 }
 .page-banner>div { width:49%; max-width:515px; }
 .page-banner h1 { font-size:var(--page-title); margin:0; line-height:1.08; letter-spacing:-.025em; }
 .page-banner p { margin:16px 0 0; font-size:clamp(16px,1.27vw,18px); line-height:1.48; max-width:25em; color:#ecf4ff; }
-.banner-tecnologia { --art:url(assets/tecnologia-1.webp); }
-.banner-blog { --art:url(assets/blog-1.webp); }
+/* Keep the illustration and its shadow at the original ratio (732 × 540).
+   Only the sky on the edges of the 1920 × 540 artwork stretches. */
+.banner-tecnologia { --art:url(assets/technology-sky.webp); }
+.banner-blog { --art:url(assets/blog-sky.webp); }
+:is(.banner-tecnologia,.banner-blog) {
+  --art-width:calc(var(--banner-height) * 732 / 540);
+  --start:min(57.5%,calc(50% + var(--banner-height) * .26667),calc(98% - var(--art-width)));
+  --end:calc(100% - var(--start) - var(--art-width));
+  --frame:0 84 0 1104 fill / 0 var(--end) 0 var(--start);
+}
+:is(.banner-tecnologia,.banner-blog)::before,
+:is(.banner-tecnologia,.banner-blog)::after, .banner-blog>div::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+}
+:is(.banner-tecnologia,.banner-blog)::before { border-image:var(--art) var(--frame); }
+:is(.banner-tecnologia,.banner-blog)::after {
+  background:radial-gradient(ellipse 50% 163.5% at -28.81% 148.67%,#ed4fb2,transparent);
+}
+/* The notebook's ALA mark only exists in the labelled artwork. */
+.banner-blog>div::before {
+  border-image:url(assets/blog-1.webp) var(--frame);
+  clip-path:inset(0 0 0 var(--start));
+}
 .banner-ayuda { --art:url(assets/ayuda-1.webp); background:linear-gradient(123deg,#1042ff,#092876 72%,#131d39); }
 .banner-nosotros { --art:url(assets/nosotros-1.webp); background:linear-gradient(148deg,#0347e9,#1494fa 53%,#9dd6ff); }
 .banner-nosotros p { font-size:16px; text-wrap:pretty; }
 :is(.banner-ayuda,.banner-nosotros)::before {
-  width:min(100%,1440px); background-size:100% auto; mask-image:linear-gradient(to right,transparent 42%,black 55%,black 86%,transparent);
+  content:""; position:absolute; inset:0 max(0px,50% - 720px) 0 auto; z-index:-1;
+  width:min(100%,1440px); background:var(--art) no-repeat right center / 100% auto;
+  mask-image:linear-gradient(to right,transparent 42%,black 55%,black 86%,transparent);
 }
 @media(min-width:861px) { .banner-nosotros::before { background-position:right 13%; } }
 @media(max-width:1440px) {
-  .page-banner::before { mask-image:linear-gradient(to right,transparent,black 23%); }
   :is(.banner-ayuda,.banner-nosotros)::before { mask-image:linear-gradient(to right,transparent 42%,black 54%); }
 }
 @media(max-width:860px) {
-  .page-banner { min-height:216px; padding-block:28px; }
+  .page-banner { --banner-height:216px; padding-block:28px; }
   .page-banner h1 { font-size:clamp(29px,4.5vw,36px); }
   .page-banner p { font-size:16px; }
-  .page-banner::before { background-size:auto 100%; background-position:93% center; }
+  :is(.banner-ayuda,.banner-nosotros)::before { background-size:auto 100%; background-position:93% center; }
 }
 @media(max-width:640px) {
-  .page-banner { min-height:172px; }
+  .page-banner { --banner-height:172px; }
   .page-banner h1 { font-size:clamp(25px,6.9vw,32px); }
   .page-banner>div { width:55%; }
   .page-banner p { font-size:14px; line-height:1.45; margin-top:10px; }
-  .page-banner::before { width:52%; background-size:auto 100%; background-position:91% center; mask-image:linear-gradient(to right,transparent,black 26%); }
+  /* On narrow screens give the illustration extra sky above it. */
+  :is(.banner-tecnologia,.banner-blog) {
+    --art-height:min(41vw,var(--banner-height));
+    --art-width:calc(var(--art-height) * 624 / 540);
+    --frame:54 192 0 1104 fill / calc(100% - var(--art-height) * .9) var(--end) 0 var(--start);
+  }
   :is(.banner-ayuda,.banner-nosotros)::before { width:100%; background-size:auto 100%; background-position:76% center; mask-image:linear-gradient(to right,transparent 40%,black 67%); }
   .banner-nosotros>div { width:62%; }
   .banner-nosotros::before { mask-image:linear-gradient(to right,transparent 58%,black 80%); }
