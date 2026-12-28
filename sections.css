@@ -132,7 +132,6 @@
 .slice-channel a:active { transform: scale(.98); }
 
 .slice-recruit { padding: 40px 0 var(--block-space); text-align: center; font-size: 16px; color: #595a5e; }
-.slice-recruit div { margin-top: 1.5em; }
 .slice-recruit .slice-link { color: var(--ala); text-decoration: underline; }
 .slice-recruit .slice-link::after { content: ''; display: inline-block; margin: 0 .38em .06em; width: .75em; height: .75em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; transform: rotate(-45deg); transition: translate .2s; }
 @media (hover:hover) {
@@ -286,7 +285,7 @@
 #cifras dl { display:grid; grid-template-columns:repeat(3,1fr); row-gap:44px; margin:0; font-weight:600; }
 #cifras dl div:not(:nth-child(3n+1)) { border-left:1px solid #ffffff55; }
 #cifras dd { margin:12px 0 0; font-size:clamp(27px,2.65vw,36px); }
-#cifras dl div:first-child dd::after { content:'★★★★★'; display:block; font-size:16px; color:#ffc000; }
+#cifras dd.rating::after { content:'★★★★★'; display:block; font-size:16px; color:#ffc000; }
 #empleos { text-align:center; margin-bottom:0; }
 #empleos p { max-width:860px; margin-inline:auto; text-align:left; }
 .career-photo { background:url(assets/nosotros-7.webp) center 39.5% / 120% auto; aspect-ratio:1600/423; margin:32px auto; border-radius:18px; }
@@ -309,8 +308,13 @@
   #cifras dl { grid-template-columns:repeat(2,1fr); row-gap:24px; font-size:14px; }
   #cifras dl div:nth-child(n) { border:0; padding-inline:8px; }
   #cifras dl div:nth-child(even) { border-left:1px solid #ffffff55; }
-  #cifras dt { min-height:2.8em; display:grid; place-items:center; }
+  #cifras dt { min-height:2.8em; display:grid; place-items:center; text-wrap:balance; }
   .career-photo { margin-block:22px; aspect-ratio:2; background-size:226% auto; }
   #urgente li { padding-left:44px; }
   #urgente li::before { width:31px; height:31px; font-size:17px; }
+}
+
+/* Keep 墨西哥 together when the coverage label needs two lines. */
+@media (max-width:420px) {
+  html:lang(zh) #cifras .coverage { max-width:7.5em; margin-inline:auto; text-wrap:wrap; }
 }

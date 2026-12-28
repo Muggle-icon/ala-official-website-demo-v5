@@ -10,15 +10,6 @@ document.querySelectorAll('.slice-list').forEach(group => {
   }));
 });
 
-const recruit = document.querySelector('.slice-recruit button');
-if (recruit) {
-  const note = document.getElementById('recruit-note');
-  recruit.addEventListener('click', () => {
-    note.hidden = !note.hidden;
-    recruit.setAttribute('aria-expanded', String(!note.hidden));
-  });
-}
-
 const sections = document.getElementById('secciones');
 if (sections) {
   const links = [...sections.querySelectorAll('a')];
