@@ -1,71 +1,46 @@
 (() => {
-  const hero = document.querySelector('.cover-ala');
-  const portrait = hero.querySelector('.cover-portrait');
-  const backdrop = hero.querySelector('.cover-plinth');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  // Integrate a damped spring in seconds so high-refresh displays have the same weight.
-  const axes = [{x:0,v:0,goal:0}, {x:0,v:0,goal:0}];
-  let active = false, frame = 0, last = 0, lastScroll = scrollY;
-  function tick(time) {
+  const area = document.querySelector('.cover-photo');
+  const art = area.querySelector('.cover-visual');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = n => Math.max(-1, Math.min(1, n));
+  let frame = 0;
+  let clientX, clientY;
+
+  function tilt() {
     frame = 0;
-    const dt = Math.min(1/30,(time - last) / 1000);
-    last = time;
-    let moving = false;
-    for (const axis of axes) {
-      axis.v += ((axis.goal - axis.x)*123 - axis.v*15) * dt;
-      axis.x += axis.v * dt;
-      if (Math.abs(axis.goal-axis.x)+Math.abs(axis.v) < .002) {
-        axis.x = axis.goal;
-        axis.v = 0;
-      } else moving = true;
-    }
-    const [x,y] = axes.map(axis => Math.max(-1.15, Math.min(1.15, axis.x)));
-    // Scale from the seat. The figure stays grounded as it leans forward.
-    portrait.style.transform = 'translate3d('+x*2.85+'%,0,0) scale('+(1+y*.034)+')';
-    backdrop.style.transform = 'translate3d('+(-x*1.85)+'%,0,0) scaleY('+(1-y*.024)+')';
-    backdrop.style.transformOrigin = '50% 100%';
-    if (moving) frame = requestAnimationFrame(tick);
+    // Measure the stationary wrapper, never the transformed photo.
+    const bounds = area.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const x = clamp(((clientX - bounds.left) / bounds.width - .5) * 2.5);
+    const y = clamp(((clientY - bounds.top) / bounds.height - .5) * 2);
+    art.style.setProperty('--yaw', (x * 1.25).toFixed(3) + 'deg');
+    art.style.setProperty('--pitch', (-y * .7).toFixed(3) + 'deg');
+    art.style.setProperty('--shift', (x * .32).toFixed(3) + '%');
+    art.toggleAttribute('data-following', true);
   }
-  function request() {
-    if (!active || frame || reduced.matches || document.hidden) return;
-    last = performance.now();
-    frame = requestAnimationFrame(tick);
+
+  function follow(event) {
+    if (reduced.matches || !event.isPrimary) return;
+    clientX = event.clientX;
+    clientY = event.clientY;
+    if (!frame) frame = requestAnimationFrame(tilt);
   }
-  function aim(e) {
-    if (!active || reduced.matches || !e.isPrimary) return;
-    const r = hero.getBoundingClientRect();
-    axes[0].goal = (e.clientX-r.left)/r.width*2-1;
-    axes[1].goal = 1-(e.clientY-r.top)/r.height*2;
-    request();
-  }
-  function release() {
-    axes.forEach(axis => axis.goal=0);
-    request();
-  }
+
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
-    axes.forEach(axis => axis.x=axis.goal=axis.v=0);
-    portrait.style.removeProperty('transform');
-    backdrop.style.removeProperty('transform');
-    lastScroll = scrollY;
+    art.removeAttribute('data-following');
+    for (const prop of ['--yaw','--pitch','--shift']) art.style.removeProperty(prop);
   }
-  hero.addEventListener('pointermove',aim,{passive:true});
-  hero.addEventListener('pointerdown',e=>{
-    aim(e);
-    if (e.isPrimary && !reduced.matches && !e.target.closest('.cover-copy')) axes[1].v=-5;
-  },{passive:true});
-  for (const event of ['pointercancel','pointerleave']) hero.addEventListener(event,release);
-  hero.addEventListener('pointerup',e=>{ if(e.pointerType !== 'mouse') release(); });
-  window.addEventListener('blur',release);
-  window.addEventListener('scroll',()=>{
-    const delta = scrollY - lastScroll;
-    lastScroll = scrollY;
-    if (!active || reduced.matches || !delta) return;
-    axes[1].v = Math.max(-6,Math.min(6,axes[1].v+delta*.045));
-    request();
-  },{passive:true});
-  new IntersectionObserver(([entry])=>{ active=entry.isIntersecting; reset(); }).observe(hero);
-  reduced.addEventListener('change',reset);
-  document.addEventListener('visibilitychange',reset);
+
+  for (const type of ['pointerenter','pointermove','pointerdown']) {
+    area.addEventListener(type, follow, {passive:true});
+  }
+  area.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') reset(); });
+  area.addEventListener('pointerleave', reset);
+  area.addEventListener('pointercancel', reset);
+  window.addEventListener('blur', reset);
+  window.addEventListener('resize', reset);
+  document.addEventListener('visibilitychange', reset);
+  reduced.addEventListener('change', reset);
 })();

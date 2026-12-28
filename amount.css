@@ -27,7 +27,6 @@
   aspect-ratio: 800 / 560;
   background-size: 240% auto;
   background-repeat: no-repeat;
-  transition: transform .55s cubic-bezier(.2,.7,.2,1);
 }
 .clock-art { background-image: url(assets/index-3.webp); background-position: 14.28571% 43.35%; }
 .plan-art { background-image: url(assets/index-4.webp); background-position: 14.28571% 7.3%; }
@@ -118,9 +117,6 @@
 @media(prefers-reduced-motion:no-preference) {
   @keyframes nudge { 0%,75%,100% { transform: translate(0,0); } 83% { transform: translate(10px,14px); } 91% { transform: translate(-2px,-3px); } }
   .hint-pointer { animation: nudge 2.9s ease-in-out 2; }
-  .benefit-art:hover { transform: perspective(1200px) translateY(-6px) rotateY(-5deg); }
-  .benefit.entered .benefit-art:not(:hover) { animation: bob 5s ease-in-out infinite; }
-  @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 -1.65%; } }
   .benefit.entered .reason-copy { animation: rise .65s cubic-bezier(.19,.86,.24,1) both; }
   @keyframes rise { from { transform: translateY(20px); opacity: .18; } }
 }

@@ -44,36 +44,26 @@
 .ala-place button {
   display:block;position:relative;width:100%;height:100%;border-radius:100%;
   background-image:url(assets/index-2.webp); background-size:3000% auto;
-  transition:transform .24s cubic-bezier(.18,.75,.35,1.3),box-shadow .18s;
+  transition:box-shadow .18s;
   box-shadow:0 0 0 .1cqw white;
 }
-.ala-place button:focus-visible {transform:scale(1.1);}
-.ala-atlas.ala-paused .ala-chosen button:after {animation-play-state:paused;}
 .ala-place:focus-within {z-index:2;}
 .ala-place button:before {content:"";position:absolute;inset:-.5cqw;}
-.ala-chosen button:after {
-  content:"";position:absolute;inset:-.45cqw;border:1px solid #ff8072;border-radius:50%;
-  animation:ala-pulse 2.2s ease-out infinite;
-}
-@keyframes ala-pulse {0% {opacity:1;transform:scale(.82)}100% {opacity:0;transform:scale(1.5)}}
+.ala-place.ala-chosen button {box-shadow:0 0 0 2px white,0 0 0 3px #ff897e;}
 .ala-place a {
   position:absolute;left:145%;bottom:77%;width:18.4cqw;border-radius:1cqw 1cqw 1cqw .22cqw;
   color:white;background:radial-gradient(ellipse 22% 82% at bottom left,#f86096,transparent),var(--bubble,#183cff);
   text-decoration:none;padding:.86cqw 1.35cqw;font-size:1.04cqw;font-weight:500;line-height:1.2;
-  box-shadow:0 .09cqw #f76688;transform-origin:bottom left;
-  animation:ala-pop .45s var(--delay) backwards;transition:transform .2s,background-color .2s;
+  box-shadow:0 .09cqw #f76688;
 }
-.ala-atlas.ala-paused .ala-place a {animation-play-state:paused;}
 .ala-place.ala-west a {
-  left:auto;right:137%;bottom:56%;border-radius:1cqw 1cqw .22cqw 1cqw;transform-origin:bottom right;
+  left:auto;right:137%;bottom:56%;border-radius:1cqw 1cqw .22cqw 1cqw;
   background:radial-gradient(ellipse 22% 82% at bottom right,#f86096,transparent),var(--bubble,#183cff);
 }
 .ala-place:last-of-type a {bottom:94%;}
-.ala-place.ala-extra a {bottom:65%;left:130%;width:max-content;max-width:18cqw;animation-delay:0s;}
-.ala-place.ala-extra:nth-of-type(3) a {bottom:30%;left:auto;right:135%;transform-origin:bottom right;border-radius:1cqw 1cqw .22cqw 1cqw;}
+.ala-place.ala-extra a {bottom:65%;left:130%;width:max-content;max-width:18cqw;}
+.ala-place.ala-extra:nth-of-type(3) a {bottom:30%;left:auto;right:135%;border-radius:1cqw 1cqw .22cqw 1cqw;}
 .ala-place.ala-extra:not(.ala-chosen) a {display:none;}
-.ala-place.ala-chosen a {transform:scale(1.025);}
-@keyframes ala-pop {from{opacity:0; transform:scale(.8) translateY(6px)}}
 #solicitud .ala-proof-title {margin:6.55cqw auto 8.45cqw;color:#000;}
 .ala-how {display:grid;grid-template-columns:44.48cqw 38cqw;gap:3.8cqw;margin:0 6.93cqw 11.88cqw;align-items:center;}
 #solicitud .ala-phone {
@@ -111,11 +101,10 @@
 @media (hover:hover) and (pointer:fine) {
   .ala-place:hover {z-index:2;}
   .ala-place:hover button {
-    transform:scale(1.13); box-shadow:0 0 0 2px white,0 0 0 4px var(--ala);
+    box-shadow:0 0 0 2px white,0 0 0 4px var(--ala);
   }
   .ala-place:hover a {
     --bubble:#0b2cdc;
-    transform:translateY(-.18cqw) scale(1.035);
   }
   .ala-place a:hover {text-decoration:underline;text-underline-offset:.18em;}
   .ala-stats b {transition:color .2s,transform .2s;}
@@ -133,8 +122,7 @@
   .ala-place.ala-extra:not(.ala-chosen):is(:hover,:focus-within) a {display:block;}
   .ala-place.ala-extra a:before {content:"";position:absolute;inset:0 -2cqw -1cqw;}
 }
-.ala-atlas .ala-place button:active {transform:scale(.96);}
-.ala-atlas .ala-place a:active {transform:scale(.98);}
+.ala-atlas .ala-place a:active {--bubble:#0a239f;}
 #solicitud .ala-phone:active {transform:scale(.986);}
 #solicitud .ala-step-item button:active b {transform:scale(.92);}
 @media(max-width:800px) {
@@ -154,7 +142,7 @@
   #confianza .ala-place a {
     left:50%;top:106%;right:auto;bottom:auto;translate:-50% 0;pointer-events:auto;
     width:80cqw;max-width:80cqw;transform:none;border-radius:3cqw;padding:3cqw;
-    font-size:3.4cqw;line-height:1.3;text-align:center;animation-delay:0s;
+    font-size:3.4cqw;line-height:1.3;text-align:center;
   }
   .ala-how {grid-template-columns:1fr;gap:7cqw;margin:0 6cqw 12cqw;}
   #solicitud .ala-phone {width:68cqw;margin:auto;}

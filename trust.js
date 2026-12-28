@@ -5,7 +5,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
   // Each pair gives the left and right endpoints of a run of dots in the map.
-  function mexico() {
+  function drawMexico(canvas) {
     const rows = [
       '2 5','2 2 4 8','1 2 6 9','1 2 6 21','0 2 6 22','0 2 6 23','1 2 7 24','2 3 7 25',
       '3 4 8 25','0 0 3 4 8 25','3 5 8 26 30 32','1 5 9 33','2 5 11 34','3 6 11 35',
@@ -15,114 +15,39 @@
       '20 41 58 66','21 42 58 65','22 42 58 64','24 42 57 64','25 42 56 64','27 44 55 64',
       '28 46 50 63','29 61','30 60','32 55','34 55','37 56','38 57','41 44 49 56','50 53','51 52','52 52'
     ];
-    const dots = [];
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const dots = new Path2D();
     rows.forEach((row, j) => {
       const spans = row.split(' ').map(Number);
       for (let k = 0; k < spans.length; k += 2) {
         for (let i = spans[k]; i <= spans[k + 1]; i++) {
           const x = i * 18.66 + 5, y = j * 18.66 + 6;
-          dots.push({x, y, radius: 2.35 + (i / 66) ** 1.65 * 4.85,
-            phase: (x + .42 * y) / 127, drift: (x - .85 * y) / 176});
+          const radius = 2.35 + (i / 66) ** 1.65 * 4.85;
+          dots.moveTo(x + radius, y);
+          dots.arc(x, y, radius, 0, 2 * Math.PI);
         }
       }
     });
-    return dots;
-  }
-
-  // Only the dots move. The margin around the 1240 × 946 map accommodates
-  // the crests so the coast stays visible, without moving the hit targets.
-  function animateMap(atlas) {
-    const canvas = atlas.querySelector('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return () => {};
-    const dots = mexico();
-    const tau = 2 * Math.PI;
-    let gradient, frame, lastTime, time = 0, ripple;
-    let visible = !('IntersectionObserver' in window);
-
+    // Fixed dots and gradient. Only repaint when the map changes size.
     function paint() {
-      ctx.clearRect(-20, -27, 1280, 1000);
-      ctx.fillStyle = gradient;
-      ctx.beginPath();
-      const phase = time * 1.5;
-      const age = ripple ? time - ripple.start : 0;
-      if (age > 1.25) ripple = null;
-      for (const dot of dots) {
-        const {x, y, radius} = dot;
-        const wave = reduce.matches ? 0 : Math.cos(dot.phase - phase);
-        const drift = reduce.matches ? 0 : Math.sin(dot.drift - time * .97);
-        let lift = 12 * wave + 5 * drift;
-        let size = radius * (1 + .16 * wave);
-        if (ripple) {
-          const distance = Math.hypot(x - ripple.x, y - ripple.y);
-          const ring = Math.exp(-(((distance - age * 405) / 50) ** 2)) * (1 - age / 1.25);
-          lift += 11 * ring;
-          size *= 1 + .18 * ring;
-        }
-        ctx.moveTo(x + size, y - lift);
-        ctx.arc(x, y - lift, size, 0, tau);
-      }
-      ctx.fill();
-      if (reduce.matches) return;
-
-      // Sweep a soft highlight diagonally through the dots at the wave speed.
-      const wavelength = tau * 127;
-      const start = (phase % tau / tau - 1.5) * wavelength / (1 + .42 ** 2);
-      const end = start + 4 * wavelength / (1 + .42 ** 2);
-      const light = ctx.createLinearGradient(start, .42 * start, end, .42 * end);
-      for (let crest = .125; crest < 1; crest += .25) {
-        light.addColorStop(crest - .058, 'rgba(207,242,255,0)');
-        light.addColorStop(crest, 'rgba(207,242,255,.5)');
-        light.addColorStop(crest + .058, 'rgba(207,242,255,0)');
-      }
-      ctx.globalCompositeOperation = 'source-atop';
-      ctx.fillStyle = light;
-      ctx.fillRect(-20, -27, 1280, 1000);
-      ctx.globalCompositeOperation = 'source-over';
-    }
-
-    function resize() {
       const scale = Math.min(canvas.clientWidth * devicePixelRatio / 1280, 2);
       if (!scale) return;
       canvas.width = Math.round(1280 * scale);
       canvas.height = Math.round(1000 * scale);
       ctx.setTransform(scale, 0, 0, scale, 20 * scale, 27 * scale);
-      gradient = ctx.createLinearGradient(0, 0, 0, 946);
+      const gradient = ctx.createLinearGradient(0, 0, 0, 946);
       gradient.addColorStop(0, '#eaf1ff');
       gradient.addColorStop(.5, '#799eff');
       gradient.addColorStop(1, '#207bfa');
+      ctx.fillStyle = gradient;
+      ctx.fill(dots);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(paint).observe(canvas);
+    else {
       paint();
+      window.addEventListener('resize', paint);
     }
-    function tick(now) {
-      if (lastTime) time += Math.min(.05, (now - lastTime) / 1000);
-      lastTime = now;
-      paint();
-      frame = requestAnimationFrame(tick);
-    }
-    function update() {
-      cancelAnimationFrame(frame);
-      lastTime = 0;
-      const running = visible && !document.hidden && !reduce.matches;
-      atlas.classList.toggle('ala-paused', !running);
-      ripple = null;
-      if (reduce.matches) paint();
-      if (running) frame = requestAnimationFrame(tick);
-    }
-    resize();
-    update();
-    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(atlas);
-    else window.addEventListener('resize', resize);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        update();
-      }).observe(atlas);
-    }
-    document.addEventListener('visibilitychange', update);
-    reduce.addEventListener('change', update);
-    return (x, y) => {
-      if (!reduce.matches) ripple = {x, y, start: time};
-    };
   }
   const voices = [
     [482, 956, 'Me gustó saber desde el principio cuánto iba a pagar en total.', '#pagos'],
@@ -144,13 +69,12 @@
       <canvas width="1280" height="1000" aria-hidden="true"></canvas>
       ${voices.map(([x,y,text,link],i)=>`
         <div class="ala-place ${i>=3?'ala-west':''} ${i===1||i===2?'ala-extra':''} ${i===0?'ala-chosen':''}"
-          style="--mx:${100*(x-341)/1240}%;--my:${100*(y-609)/946}%;--delay:${.14*i}s">
+          style="--mx:${100*(x-341)/1240}%;--my:${100*(y-609)/946}%">
           <button type="button" aria-label="${text}" aria-controls="voz-${i}" aria-pressed="${i===0}" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%"></button>
           <a id="voz-${i}" href="${link}">${text}</a>
         </div>`).join('')}
     </div>`;
-  const atlas = trust.querySelector('.ala-atlas');
-  const rippleAt = animateMap(atlas);
+  drawMexico(trust.querySelector('.ala-atlas canvas'));
   if ('IntersectionObserver' in window) {
     const logos = trust.querySelector('.ala-brand-strip');
     const ticker = new IntersectionObserver(([entry]) => {
@@ -159,19 +83,14 @@
     ticker.observe(logos);
   }
   const places = [...trust.querySelectorAll('.ala-place')];
-  places.forEach((place, index) => {
+  places.forEach(place => {
     const button = place.querySelector('button');
     button.addEventListener('click', () => {
-      rippleAt(voices[index][0] - 341, voices[index][1] - 609);
-      const wasActive = place.classList.contains('ala-chosen');
       places.forEach(p => {
         const active = p === place;
         p.classList.toggle('ala-chosen', active);
         p.querySelector('button').setAttribute('aria-pressed', String(active));
       });
-      if (wasActive && !reduce.matches) place.querySelector('a').animate(
-        [{transform:'scale(.96)'},{transform:'scale(1.055)'},{transform:'scale(1)'}], {duration:340}
-      );
     });
   });
   const stats = trust.querySelector('.ala-stats');

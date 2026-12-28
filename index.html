@@ -7,15 +7,15 @@
   <meta name="theme-color" content="#173cff">
   <title>Inicio · ALA | Vista previa</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./preview.css?v=compact">
   <script src="./menu.js" defer></script>
   <link rel="preload" as="font" href="./assets/roboto.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./hero.css">
-  <script defer src="./hero.js"></script>
-  <link rel="stylesheet" href="./amount.css">
+  <link rel="stylesheet" href="./hero.css?v=tilt">
+  <script defer src="./hero.js?v=tilt"></script>
+  <link rel="stylesheet" href="./amount.css?v=tilt">
   <script defer src="./amount.js"></script>
-  <link rel="stylesheet" href="./trust.css">
-  <script defer src="./trust.js"></script>
+  <link rel="stylesheet" href="./trust.css?v=static-map">
+  <script defer src="./trust.js?v=static-map"></script>
   <link rel="stylesheet" href="./carousels.css">
   <script defer src="./carousels.js"></script>
   <link rel="stylesheet" href="./topics.css">
@@ -64,7 +64,7 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0250ff" d="M16 1L29 7V15C29 22 24 28 16 31C8 28 3 22 3 15V7Z"/><path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="m9 15 5 5 9-10"/></svg>
         Regulado por CONDUSEF
       </a>
-      <h1>Dinero flexible<br>cuando lo necesites<br><a href="#monto" aria-label="Elige un monto de 100 a 50,000 pesos">de $100 a $50,000</a></h1>
+      <h1>Dinero flexible<br>cuando lo necesites<br><span>de $100 a $50,000</span></h1>
       <p>Sin aval, sin comprobantes, sin complicaciones</p>
       <div class="cover-download">
         <a href="#descarga"><img src="assets/play-mark.png" width="22" height="24" alt="">Google Play</a>
@@ -72,10 +72,11 @@
       </div>
     </div>
     <div class="cover-photo">
-      <div class="cover-plinth" aria-hidden="true"></div>
-      <div class="cover-portrait">
-        <img src="./assets/retrato.webp" width="2048" height="2048" alt="Vista de la aplicación ALA" fetchpriority="high" draggable="false">
-      <a href="#monto" aria-label="Ver el selector de monto"></a>
+      <div class="cover-visual">
+        <div class="cover-portrait">
+          <img src="./assets/retrato.webp" width="2048" height="2048" alt="Vista de la aplicación ALA" fetchpriority="high" draggable="false">
+          <a href="#monto" aria-label="Ver el selector de monto"></a>
+        </div>
       </div>
     </div>
   </section>

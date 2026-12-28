@@ -2,7 +2,8 @@
 .cover-ala {
   --room: calc(100vh - var(--bar));
   --room: calc(100svh - var(--bar));
-  height: min(51.041667vw, var(--room));
+  /* Keep a 16:9 screen flush after reducing the header height. */
+  height: min(max(51.041667vw, calc(56.25vw - var(--bar))), var(--room));
   container-type: size;
   display: flex;
   align-items: center;
@@ -26,14 +27,7 @@
 }
 .cover-check svg { width: 1.3em; height: 1.3em; transition: transform .3s; }
 .cover-copy h1 { font-size: 1em; line-height: 1; font-weight: 900; margin: .24em 0 0; white-space: nowrap; letter-spacing: -.015em; }
-.cover-copy h1 a { display: inline-block; margin-top: .16em; color: var(--ala); position: relative; transition: color .2s; }
-.cover-copy h1 a::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: -.09em;
-  height: .036em; border-radius: 2em; transform-origin: left; transform: scaleX(0);
-  background: linear-gradient(90deg,var(--ala) 68%,#fc56a6 91%,#ffb000);
-  transition: transform .35s ease;
-}
-.cover-copy h1 a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
+.cover-copy h1 span { display: inline-block; margin-top: .16em; color: var(--ala); }
 .cover-copy p { color:#5f697c; margin: 1.05em 0 3em; font-size:max(13px,.208333em); }
 .cover-download { display: flex; gap: .25em; }
 .cover-download a {
@@ -45,22 +39,30 @@
 .cover-download img { width: 1.1em; height: 1.2em; object-fit: contain; transition: transform .26s; }
 .cover-photo {
   width: min(50%,100cqh); aspect-ratio: 1;
-  position: absolute; bottom: 0; right: max(-1%,50% - 111cqh);
-  user-select: none; pointer-events: none;
+  position: absolute; bottom: 0; right: max(-.45%,50% - 111cqh);
+  user-select: none;
 }
-.cover-plinth {
+.cover-visual {
+  position: absolute; inset: 0;
+  transform-origin: 50% 100%;
+  /* Lift from the bottom so the picture and its blue panel stay flush. */
+  --art-bob: 0%;
+  --art-breathe: 1.005;
+  --art-depth: max(1200px,100vw);
+}
+.cover-visual::before {
+  content: "";
   position: absolute; inset: 13.5% 20% 0 21%;
   border-radius: 13% 13% 0 0 / 9% 9% 0 0;
   background: linear-gradient(133deg,#76a3ff,#0760ff 48%,#2020fa 98%);
 }
 .cover-portrait {
   position: absolute; inset: 4% 0 0;
-  width: 96%; margin:auto; transform-origin: 50% 100%;
+  width: 96%; margin:auto;
 }
 .cover-portrait a {
   position: absolute; inset: 20% 62% 31% 11%;
   border-radius: 15%; rotate: 5deg;
-  pointer-events: auto;
 }
 .cover-portrait a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .cover-check:is(:hover,:focus-visible) { color: var(--ala); }
@@ -101,16 +103,46 @@
     container-type: size;
   }
   .cover-portrait { width: min(95cqh,96cqw); height:auto; aspect-ratio: 1; inset:auto 0 0; }
-  .cover-plinth { width: min(61cqh,62cqw); height: min(85cqh,86cqw); inset:auto 0 0; margin:auto; }
+  .cover-visual::before { width: min(61cqh,62cqw); height: min(85cqh,86cqw); inset:auto 0 0; margin:auto; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .cover-copy > * { animation: cover-in .68s cubic-bezier(.18,.68,.23,1) backwards; }
   .cover-copy h1 { animation-delay: .055s; }
   .cover-copy p { animation-delay: .12s; }
   .cover-download { animation-delay: .17s; }
-  .cover-photo { animation: photo-in .9s cubic-bezier(.15,.69,.22,1) backwards; transform-origin: center bottom; }
   @keyframes cover-in { from { opacity: .15; transform: translateY(14px); } }
-  @keyframes photo-in { from { opacity: .2; scale: .96; } }
+  @keyframes photo-in { from { opacity: .25; } }
   .revealed { animation: section-in .68s cubic-bezier(.18,.68,.23,1) backwards; }
   @keyframes section-in { from { opacity:.22; transform: translateY(20px); } }
+}
+
+/* Shared by the lead visual and the benefit illustrations, including Soporte ALA.
+   Hover pauses the cycle at its current position, then eases the whole group. */
+@media (prefers-reduced-motion:no-preference) {
+  .cover-visual, .benefit-art {
+    transition: transform .55s cubic-bezier(.2,.7,.2,1);
+  }
+  .benefit.entered .benefit-art {
+    animation: art-float 5s ease-in-out infinite;
+  }
+  .cover-visual {
+    animation: art-float 5s ease-in-out infinite, photo-in .72s ease-out backwards;
+  }
+  @keyframes art-float {
+    0%,3%,97%,100% { translate: 0 0; scale: 1; }
+    47%,53% { translate: 0 var(--art-bob,-1.65%); scale: var(--art-breathe,1); }
+  }
+  .cover-visual[data-following] {
+    transform: perspective(var(--art-depth)) translateX(var(--shift))
+               rotateY(var(--yaw)) rotateX(var(--pitch)) scale(1.004);
+  }
+  .cover-visual:is([data-following],:focus-within), .benefit.entered .benefit-art:focus-visible {
+    animation-play-state: paused, running;
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .benefit.entered .benefit-art:hover {
+    animation-play-state: paused;
+    transform: perspective(1200px) translateY(-6px) rotateY(-5deg);
+  }
 }
