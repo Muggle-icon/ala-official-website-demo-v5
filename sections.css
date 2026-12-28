@@ -72,7 +72,7 @@
 .slice-content > div { min-height: 0; overflow: hidden; }
 .slice-content p, .slice-warnings { font-size: 16px; color: #595a5e; line-height: 1.5; }
 .slice-content p { padding-bottom: var(--space); }
-#vida p { line-height: 1.75; }
+#vida p { line-height: 1.75; text-wrap: pretty; }
 #fraudes { position: relative; min-height: min(56.25vw,783px); color: white; display:flex; align-items:center; padding-block: clamp(44px,4vw,60px); background: radial-gradient(ellipse at 45% 48%, #31405e 0%, #101a31 72%); }
 .slice-rules { width: 44.5%; }
 .slice-rules strong { display: block; font-size: 16px; margin-bottom: 20px; }
