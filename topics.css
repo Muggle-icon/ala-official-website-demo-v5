@@ -208,10 +208,6 @@
   max-width:10.25em; font-size:3.75cqi; line-height:1.13; text-wrap:wrap;
 }
 .feature-copy p { margin:0 0 4cqi; line-height:1.5; text-wrap:balance; }
-@media (hover:hover) and (pointer:fine) {
-  .blog-feature:hover .cta-pill { color:white; background:var(--ala); }
-  .blog-feature:hover .cta-icon { color:var(--ala); background:white; }
-}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   .blog-feature:hover .feature-image { scale:1.015; }
 }
