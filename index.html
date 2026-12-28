@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#173cff">
+  <title>Inicio · ALA | Vista previa</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./preview.css">
+  <script src="./menu.js" defer></script>
+  <link rel="preload" as="font" href="./assets/roboto.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./hero.css">
+  <script defer src="./hero.js"></script>
+  <link rel="stylesheet" href="./amount.css">
+  <script defer src="./amount.js"></script>
+  <link rel="stylesheet" href="./trust.css">
+  <script defer src="./trust.js"></script>
+  <link rel="stylesheet" href="./carousels.css">
+  <script defer src="./carousels.js"></script>
+  <link rel="stylesheet" href="./topics.css">
+  <script defer src="./topics.js"></script>
+  <link rel="stylesheet" href="./registry.css">
+  <link rel="stylesheet" href="./footer.css">
+  <script defer src="./footer.js"></script>
+  <link rel="stylesheet" href="./ui.css">
+  <script defer src="./ui.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <nav class="site-nav" aria-label="Principal">
+    <a class="ala-wordmark" href="./" aria-label="ALA · Inicio">
+      <img src="./assets/brand.png" alt="ALA" width="343" height="120">
+    </a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-panel">
+      <span class="nav-now">Inicio</span>
+      <span class="nav-hamburger" aria-hidden="true"><i></i></span>
+      <span class="nav-sr">Menú de páginas</span>
+    </button>
+    <div class="nav-panel" id="nav-panel">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="./" aria-current="page"><span>Inicio</span></a></li>
+        <li><a class="nav-link" href="./tecnologia/"><span>Tecnología y seguridad</span></a></li>
+        <li><a class="nav-link" href="./blog/"><span>Blog</span></a></li>
+        <li><a class="nav-link" href="./noticias/"><span>Noticias</span></a></li>
+        <li><a class="nav-link" href="./ayuda/"><span>Ayuda</span></a></li>
+        <li><a class="nav-link" href="./nosotros/"><span>Sobre ALA</span></a></li>
+      </ul>
+      <div class="nav-shortcuts">
+        <a href="./#monto">Elige el monto</a>
+        <a href="./blog/quincena/">Cómo estirar $700 hasta la quincena</a>
+      </div>
+    </div>
+    <div class="nav-stores">
+      <a href="./#descarga" aria-label="Google Play · Ver sección de descarga"><img src="./assets/play-mark.png" alt="" width="22" height="22"></a>
+      <a href="./#descarga" aria-label="App Store · Ver sección de descarga"><img src="./assets/apple-white.png" alt="" width="22" height="22"></a>
+    </div>
+  </nav>
+</header>
+<main aria-label="Inicio · Vista previa del diseño">
+  <section id="inicio" class="panel cover-ala">
+    <div class="cover-copy">
+      <a href="#regulacion" class="cover-check">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#0250ff" d="M16 1L29 7V15C29 22 24 28 16 31C8 28 3 22 3 15V7Z"/><path fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="m9 15 5 5 9-10"/></svg>
+        Regulado por CONDUSEF
+      </a>
+      <h1>Dinero flexible<br>cuando lo necesites<br><a href="#monto" aria-label="Elige un monto de 100 a 50,000 pesos">de $100 a $50,000</a></h1>
+      <p>Sin aval, sin comprobantes, sin complicaciones</p>
+      <div class="cover-download">
+        <a href="#descarga"><img src="assets/play-mark.png" width="22" height="24" alt="">Google Play</a>
+        <a href="#descarga"><img src="assets/apple-white.png" width="21" height="24" alt="">App Store</a>
+      </div>
+    </div>
+    <div class="cover-photo">
+      <div class="cover-plinth" aria-hidden="true"></div>
+      <div class="cover-portrait">
+        <img src="./assets/retrato.webp" width="2048" height="2048" alt="Vista de la aplicación ALA" fetchpriority="high" draggable="false">
+      <a href="#monto" aria-label="Ver el selector de monto"></a>
+      </div>
+    </div>
+  </section>
+  <div id="confianza" class="panel">
+    <img src="./assets/index-2.webp" width="1920" height="1650" alt="La confianza en ALA" loading="lazy" decoding="async">
+  </div>
+  <section id="beneficios" class="panel reasons" aria-labelledby="benefits-title">
+    <h2 id="benefits-title">4 razones para <span>elegir ALA</span><i></i></h2>
+    <div class="benefit">
+      <div class="benefit-art clock-art" role="img" aria-label="Depósito recibido en 3 minutos"></div>
+      <div class="reason-copy">
+        <h3>Recibe el dinero en minutos</h3>
+        <p>Una vez aprobado tu préstamo, el dinero puede llegar a tu cuenta en minutos. El tiempo de depósito depende de tu banco.</p>
+        <a class="cta-pill" href="#descarga">Descarga la app <span class="cta-icon" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="benefit reverse" id="monto">
+      <div class="reason-copy">
+        <h3 id="amount-label">Pide solo lo que necesitas</h3>
+        <p>Puedes solicitar de $100 a $50,000 MXN. Una vez que conozcas tu límite, elige cuánto quieres pedir.</p>
+        <a class="cta-pill" href="#descarga">Descarga la app <span class="cta-icon" aria-hidden="true"></span></a>
+      </div>
+      <div class="amount-wrap">
+        <div class="amount-graphic" role="group" aria-labelledby="amount-label">
+          <svg viewBox="0 0 1260 666" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="silver" x2="1" y2=".2">
+                <stop stop-color="#c1c8d8"/><stop offset=".1" stop-color="#f6f8ff"/><stop offset=".27" stop-color="#c7cede"/><stop offset=".51" stop-color="#fafaff"/><stop offset=".68" stop-color="#e2e7f1"/><stop offset=".82" stop-color="#cbd2e0"/><stop offset=".94" stop-color="#f9f9fe"/><stop offset="1" stop-color="#b9c1d3"/>
+              </linearGradient>
+              <linearGradient id="silver-y" x2="0" y2="1">
+                <stop stop-color="#fbfcff"/><stop offset=".045" stop-color="#ebeef7" stop-opacity=".3"/><stop offset=".5" stop-color="#a4acbe" stop-opacity=".04"/><stop offset=".91" stop-color="#fff" stop-opacity=".28"/><stop offset=".97" stop-color="#c1c9d7" stop-opacity=".3"/><stop offset="1" stop-color="#929cb4"/>
+              </linearGradient>
+              <linearGradient id="edge" x2="0" y2="1">
+                <stop stop-color="#c3cbda"/><stop offset=".1" stop-color="#fff"/><stop offset=".42" stop-color="#8992a7"/><stop offset=".7" stop-color="#eef2fa"/><stop offset="1" stop-color="#737c90"/>
+              </linearGradient>
+              <linearGradient id="accent">
+                <stop stop-color="#ffad00"/><stop offset=".38" stop-color="#ff4b14"/><stop offset=".64" stop-color="#ff1479"/><stop offset="1" stop-color="#ec00d5"/>
+              </linearGradient>
+              <linearGradient id="channel" x2="0" y2="1">
+                <stop stop-color="#527494"/><stop offset=".19" stop-color="#7cbbef"/><stop offset="1" stop-color="#9bd5ff"/>
+              </linearGradient>
+              <linearGradient id="progress" x2="0" y2="1">
+                <stop stop-color="#001066"/><stop offset=".24" stop-color="#0030de"/><stop offset="1" stop-color="#054aff"/>
+              </linearGradient>
+              <radialGradient id="enamel" cx=".55" cy=".68" r=".76">
+                <stop stop-color="#0030cf"/><stop offset=".5" stop-color="#0249ff"/><stop offset="1" stop-color="#001aab"/>
+              </radialGradient>
+              <linearGradient id="lip" x2="0" y2="1">
+                <stop stop-color="#010e59"/><stop offset=".4" stop-color="#122073"/><stop offset=".95" stop-color="#fff"/><stop offset="1" stop-color="#fafcff"/>
+              </linearGradient>
+              <linearGradient id="lit-type" x2=".15" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="white"/><stop offset=".35" stop-color="#f4f6ff"/><stop offset=".9" stop-color="#e1e4f0"/><stop offset="1" stop-color="#fff"/>
+              </linearGradient>
+              <linearGradient id="pointer-color" x2=".4" y2="1">
+                <stop stop-color="#40404a"/><stop offset="1" stop-color="#16171b"/>
+              </linearGradient>
+              <pattern id="diagonal" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(-44)">
+                <rect width="1" height="6" fill="#b4e2ff" opacity=".18"/><rect x="2" width="1.8" height="6" fill="#050b6c" opacity=".14"/>
+              </pattern>
+              <pattern id="brush" patternUnits="userSpaceOnUse" width="8" height="7">
+                <rect width="8" height=".7" fill="#fff" opacity=".29"/><rect width="8" height=".6" y="3.1" fill="#919dbc" opacity=".13"/><rect width="8" height=".9" y="5.4" fill="white" opacity=".14"/>
+              </pattern>
+              <filter id="float" x="-45%" y="-40%" width="190%" height="190%">
+                <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#152442" flood-opacity=".19"/>
+              </filter>
+              <filter id="relief" x="-20%" y="-35%" width="145%" height="190%">
+                <feDropShadow dx="2" dy="4" stdDeviation="1" flood-color="#a1a6bb" flood-opacity="1"/>
+                <feDropShadow dx="5" dy="9" stdDeviation="6" flood-color="#020522" flood-opacity=".46"/>
+              </filter>
+              <clipPath id="groove"><rect x="224" y="441" width="792" height="49" rx="24.5"/></clipPath>
+            </defs>
+            <g id="base">
+              <rect x="91" y="390" width="1076" height="174" rx="87" fill="url(#accent)"/>
+              <rect x="91" y="379" width="1076" height="172" rx="86" fill="url(#silver)" stroke="url(#edge)" stroke-width="4"/>
+              <rect x="94" y="381" width="1070" height="166" rx="83" fill="url(#silver-y)"/>
+              <rect x="96" y="384" width="1066" height="160" rx="80" stroke="white" stroke-opacity=".65" stroke-width="2" fill="url(#brush)"/>
+              <rect x="220" y="437" width="800" height="57" rx="28.5" fill="white"/>
+              <rect x="220" y="437" width="800" height="56" rx="28" fill="url(#silver-y)"/>
+              <rect x="223" y="440" width="794" height="51" rx="25.5" fill="url(#channel)"/>
+              <rect id="fill" x="224" y="441" width="132" height="49" fill="url(#progress)" clip-path="url(#groove)"/>
+              <g stroke="#041631" stroke-width="18" stroke-linecap="round">
+                <path class="less-icon" d="M145 464H193"/>
+                <path class="more-icon" d="M1054 464H1117M1085.5 432V496"/>
+              </g>
+            </g>
+            <g id="knob" transform="translate(356 465)">
+              <g class="knob-face">
+                <circle r="82" fill="url(#silver)" stroke="url(#edge)" stroke-width="3" filter="url(#float)"/>
+                <circle r="78" fill="url(#silver-y)" stroke="#fff" stroke-opacity=".58" stroke-width="2"/>
+                <circle r="65" fill="url(#enamel)" stroke="url(#lip)" stroke-width="4"/>
+                <circle r="63" fill="url(#diagonal)"/>
+                <path d="M-27 -18L-45 0L-27 18M27 -18L45 0L27 18" stroke="url(#lit-type)" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#relief)"/>
+              </g>
+            </g>
+            <g id="bubble">
+              <path class="outer" fill="url(#edge)" stroke="#abb3c2" stroke-width="4" stroke-linejoin="round"/>
+              <path class="rim" fill="url(#silver)" stroke="url(#silver-y)" stroke-width="3" stroke-linejoin="round"/>
+              <path class="rim" fill="url(#brush)"/>
+              <path class="inner" fill="url(#enamel)" stroke="url(#lip)" stroke-width="5" stroke-linejoin="round"/>
+              <path class="inner" fill="url(#diagonal)"/>
+              <text id="amount-type" x="0" y="259" text-anchor="middle" fill="url(#lit-type)" filter="url(#relief)" font-family="Roboto, Arial, sans-serif" font-weight="850" font-size="150" style="font-variant-numeric:tabular-nums"><tspan id="amount-digits">$5,000</tspan><tspan dy="-20" dx="24" font-size="90" font-weight="850">MXN</tspan></text>
+            </g>
+            <g id="hint" transform="translate(356 465)">
+              <g class="hint-pointer" filter="url(#float)" stroke-linejoin="round">
+                <path d="M0 40L11 155L35 135L63 181L92 164L65 119L96 112Z" fill="#8d94a3" stroke="#848c9f" stroke-width="7"/>
+                <path d="M1 34L11 145L35 125L63 172L92 155L64 109L94 104Z" fill="url(#pointer-color)" stroke="#f6f7ff" stroke-width="7"/>
+              </g>
+            </g>
+          </svg>
+          <button type="button" class="amount-step down" aria-label="Disminuir el monto en 100 pesos"></button>
+          <input id="amount" name="monto" aria-label="Monto del préstamo en pesos mexicanos" type="range" min="100" max="50000" step="100" value="5000" aria-valuetext="$5,000 MXN">
+          <button type="button" class="amount-step up" aria-label="Aumentar el monto en 100 pesos"></button>
+          <div class="drag-bubble" aria-hidden="true"></div>
+          <output for="amount" class="visually-hidden" aria-live="polite">$5,000 MXN</output>
+        </div>
+      </div>
+    </div>
+    <div class="benefit" id="pagos">
+      <div class="benefit-art plan-art" role="img" aria-label="Ejemplo de un calendario de pagos"></div>
+      <div class="reason-copy">
+        <h3>Elige cómo pagar.</h3>
+        <p>Compara los plazos disponibles y revisa cuánto pagarías en cada fecha. Elige la opción que mejor se ajuste a tu presupuesto.</p>
+        <a class="cta-pill" href="#descarga">Descarga la app <span class="cta-icon" aria-hidden="true"></span></a>
+      </div>
+    </div>
+    <div class="benefit reverse" id="soporte">
+      <div class="reason-copy">
+        <h3>Habla con nosotros, incluso en fin de semana</h3>
+        <p>Si tienes dudas sobre tu solicitud o tus pagos, nuestro equipo te atiende todos los días de 9:00 a 18:00.</p>
+        <a class="cta-pill" href="#descarga">Descarga la app <span class="cta-icon" aria-hidden="true"></span></a>
+      </div>
+      <a class="benefit-art support-art" href="./ayuda/" aria-label="Ver el centro de ayuda de ALA"></a>
+    </div>
+  </section>
+  <div id="solicitud" class="panel">
+    <img src="./assets/index-5.webp" width="1920" height="1522" alt="Solicita tu préstamo en 3 pasos" loading="lazy" decoding="async">
+    <a class="tap" href="#descarga" aria-label="Descargar ALA" style="left:57.8125%;top:43.1011827%;width:12.3958333%;height:5.5190539%"></a>
+    <a class="tap" href="./ayuda/#temas" aria-label="Ver requisitos" style="left:70.46875%;top:43.5611038%;width:6.8229167%;height:4.4021025%"></a>
+  </div>
+  <section id="regulacion" class="registry">
+    <div class="registry-intro">
+      <div>
+        <h2>Verifica el registro de ALA en <span>México</span></h2>
+        <p>Quantum Wealth Solutions opera ALA. Consulta su registro en el SIPRES de la CONDUSEF y verifica el nombre de la empresa y su clave.</p>
+        <a href="https://webapps.condusef.gob.mx/SIPRES/jsp/home_publico.jsp?idins=16852" target="_blank" rel="noopener noreferrer">Consultar el SIPRES <span class="inline-arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="registry-license" role="group" aria-label="Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R. Clave de registro en el SIPRES 696315">
+        <button type="button" data-copy="Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R."><span aria-live="polite">Copiar nombre</span> <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.85"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg></button>
+      </div>
+    </div>
+    <div class="registry-list">
+      <a class="registry-card" href="https://webapps.condusef.gob.mx/SIPRES/jsp/home_publico.jsp?idins=16852" target="_blank" rel="noopener noreferrer">
+        <i aria-hidden="true"></i><h3>CONDUSEF</h3>
+        <p>Quantum Wealth Solutions opera ALA y está inscrita en el SIPRES de la CONDUSEF.</p>
+        <span>Consultar el SIPRES <span class="inline-arrow" aria-hidden="true"></span></span>
+      </a>
+      <a class="registry-card" href="https://webapps.condusef.gob.mx/SIPRES/jsp/home_publico.jsp?idins=16852" target="_blank" rel="noopener noreferrer">
+        <i aria-hidden="true"></i><h3>SIPRES</h3>
+        <p>Sistema de Registro de Prestadores de Servicios Financieros de la CONDUSEF.</p>
+        <span>SIPRES · CONDUSEF <span class="inline-arrow" aria-hidden="true"></span></span>
+      </a>
+      <a class="registry-card" href="https://pes.cnbv.gob.mx/" target="_blank" rel="noopener noreferrer">
+        <i aria-hidden="true"></i><h3>Supervisión de la CNBV</h3>
+        <p>La CNBV solo supervisa la prevención del lavado de dinero y del financiamiento al terrorismo.</p>
+        <span>Más sobre la CNBV <span class="inline-arrow" aria-hidden="true"></span></span>
+      </a>
+      <a class="registry-card" href="https://www.buro.gob.mx/" target="_blank" rel="noopener noreferrer">
+        <i aria-hidden="true"></i><h3>Comisiones y quejas</h3>
+        <p>Compara comisiones, reclamaciones y sanciones en el Buró de Entidades Financieras.</p>
+        <span>Consultar el Buró <span class="inline-arrow" aria-hidden="true"></span></span>
+      </a>
+      <a class="registry-card" href="./nosotros/">
+        <i aria-hidden="true"></i><h3>Hecho en México</h3>
+        <p>En 2026, la Secretaría de Economía de México otorgó a ALA el distintivo «Hecho en México».</p>
+        <span>Conocer ALA <span class="inline-arrow" aria-hidden="true"></span></span>
+      </a>
+    </div>
+    <div class="registry-help">
+      <a href="https://appapi.alaprestamo.com/protocols/ios/privacy_protocol" target="_blank" rel="noopener noreferrer">
+        <h3>¿Te contactó alguien a nombre de ALA?</h3>
+        <p>Usamos tus datos para verificar tu identidad y evaluar tu solicitud. Consulta el aviso de privacidad para tus derechos.</p>
+        <span>Leer el aviso de privacidad <span class="inline-arrow" aria-hidden="true"></span></span>
+      </a>
+      <a href="./ayuda/#contacto">
+        <h3>¿Te contactó alguien a nombre de ALA?</h3>
+        <p>ALA nunca te pedirá que transfieras dinero a una cuenta personal. Si recibes un mensaje sospechoso, contáctanos.</p>
+        <span>Contactar a ALA <span class="inline-arrow" aria-hidden="true"></span></span>
+      </a>
+    </div>
+  </section>
+  <div id="medios" class="panel">
+    <img src="./assets/index-7.webp" width="1920" height="1221" alt="ALA en los medios" loading="lazy" decoding="async">
+    <a class="tap" href="./noticias/" aria-label="Ver más noticias" style="left:46.9791667%;top:83.8656839%;width:9.0625%;height:7.2072072%"></a>
+  </div>
+  <div id="articulos" class="panel">
+    <img src="./assets/index-8.webp" width="1920" height="1122" alt="Explora el blog de ALA" loading="lazy" decoding="async">
+    <a class="tap" href="./blog/quincena/" aria-label="Cómo estirar $700 hasta la quincena" style="left:8.3333333%;top:28.8770053%;width:26.9270833%;height:49.4652406%"></a>
+    <a class="tap" href="./blog/" aria-label="Ver más artículos" style="left:45.46875%;top:81.7290553%;width:9.1145833%;height:7.8431373%"></a>
+  </div>
+  <div id="opiniones" class="panel">
+    <img src="./assets/index-9.webp" width="1920" height="1118" alt="Nuestros usuarios" loading="lazy" decoding="async">
+  </div>
+  <div id="preguntas" class="panel">
+    <img src="./assets/index-10.webp" width="1920" height="1144" alt="Respuestas a las preguntas frecuentes" loading="lazy" decoding="async">
+    <a class="tap" href="./ayuda/" aria-label="Centro de ayuda" style="left:7.7604167%;top:41.4335664%;width:12.7604167%;height:7.3426573%"></a>
+  </div>
+  <section id="descarga" class="install">
+    <h2>Cuando lo necesites, abre ALA.</h2>
+    <p>Descarga la app y consulta las opciones de préstamo disponibles para ti</p>
+    <div class="install-stores">
+      <a href="https://play.google.com/store/apps/details?id=prestamo.dinero.ala&amp;hl=es_MX" target="_blank" rel="noopener noreferrer"><img src="./assets/play-mark.png" width="22" height="24" alt=""> Google Play</a>
+      <a href="https://apps.apple.com/mx/app/ala-pr%C3%A9stamos-de-dinero/id6755587513" target="_blank" rel="noopener noreferrer"><img src="./assets/apple-white.png" width="21" height="24" alt=""> App Store</a>
+    </div>
+    <div class="install-phone" aria-hidden="true"></div>
+  </section>
+  <div id="contacto" class="panel">
+    <img src="./assets/index-12.webp" width="1920" height="1310" alt="Contacto, información de la empresa y documentos legales" loading="lazy" decoding="async">
+    <a class="tap" href="./" aria-label="Inicio" aria-current="page" style="left:7.8645833%;top:5.8778626%;width:7.03125%;height:5.8778626%"></a>
+    <a class="tap" href="./ayuda/#contacto" aria-label="Atención en línea" style="left:8.125%;top:21.3740458%;width:8.2291667%;height:2.6717557%"></a>
+    <a class="tap" href="./nosotros/" aria-label="Sobre ALA" style="left:36.71875%;top:14.0458015%;width:13.8020833%;height:3.3587786%"></a>
+  </div>
+</main>
+</body>
+</html>

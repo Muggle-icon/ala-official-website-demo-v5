@@ -1,0 +1,177 @@
+(() => {
+  const home = !!document.getElementById('preguntas');
+  const base = home ? './' : '../';
+  const arrow = '<span class="cta-icon" aria-hidden="true"></span>';
+  const articleBox = document.getElementById('articulos');
+  const helpBox = document.getElementById(home ? 'preguntas' : 'temas');
+
+  function choices(labels, name, change) {
+    const bar = document.createElement('div');
+    bar.className = 'topic-choices';
+    bar.role = 'group';
+    bar.setAttribute('aria-label', name);
+    labels.forEach((text, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = text;
+      button.setAttribute('aria-pressed', i === 0);
+      button.addEventListener('click', () => {
+        for (const item of bar.children) item.setAttribute('aria-pressed', item === button);
+        change(i);
+      });
+      bar.append(button);
+    });
+    return bar;
+  }
+
+  if (articleBox) {
+    const categories = ['Todos', 'Presupuesto diario', 'Educación financiera', 'Seguridad y prevención de fraudes', 'Eventos'];
+    // Coordinates refer to the original 1920px artwork. Only the photos are clipped.
+    const posts = [
+      [1, '¿Cómo hacer que te rindan $700 hasta la próxima quincena?', 'Ideas prácticas para organizar tus gastos de comida, transporte y otros imprevistos.', 'blog/quincena/', home ? ['index-8', 160, 324] : ['blog-3', 161, 867]],
+      [2, '¿Por qué dos préstamos con la misma tasa pueden costar diferente?', 'Los intereses y las comisiones influyen en el monto total que terminas pagando.', '#pagos', ['index-8', 701, 324]],
+      [2, '¿Qué hacer si se te pasó la fecha de pago de tu préstamo?', 'Revisa tu saldo actualizado y conoce los posibles cargos por atraso.', 'ayuda/?tema=pagos#temas', ['index-8', 1243, 324]],
+      [2, '¿Cómo solicitar un préstamo personal en México paso a paso?', 'Conoce los requisitos y el proceso desde la solicitud hasta recibir tu dinero.', '#solicitud', ['blog-3', 161, 286]],
+      [3, '¿Qué pasa con tus datos cuando eliminas una app de préstamos?', 'Descubre cómo funcionan los permisos y qué puedes hacer para proteger tu privacidad.', 'tecnologia/#privacidad', ['blog-3', 702, 286]],
+      [3, '¿Te piden dinero por adelantado para liberar tu préstamo?', 'Aprende a identificar las señales de fraude antes de realizar cualquier depósito.', 'tecnologia/#fraudes', ['blog-3', 1244, 286]],
+      [4, 'ALA suma tres visitas a la UNAM para reclutar talento local', 'ALA y QUANTUM participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas.', 'noticias/#novedades', ['noticias-3', 344, 229, 400], '25 ENE 2026']
+    ];
+    const order = home ? posts : [3,4,5,0,1,2,6].map(i => posts[i]);
+    articleBox.classList.add('topic-panel', home ? 'topic-home-blog' : 'topic-archive');
+    articleBox.innerHTML = `
+      <h2>${home ? 'Explora el <span>blog de ALA</span>' : 'Lo más <span>leído</span>'}</h2>
+      <div class="topic-tools"></div><div class="topic-cards" aria-live="polite"></div>
+      ${home ? `<a href="./blog/" class="topic-link cta-pill">Ver más ${arrow}</a>` : `<button type="button" class="topic-link cta-pill">Ver más ${arrow}</button>`}`;
+    const cards = articleBox.querySelector('.topic-cards');
+    const more = articleBox.querySelector('.topic-link');
+    const toolbar = articleBox.querySelector('.topic-tools');
+    let category = 0;
+    let expanded = false;
+    let alphabetical = false;
+    function render() {
+      const list = order.filter(post => !category || post[0] === category);
+      if (alphabetical) list.sort((a,b) => a[1].localeCompare(b[1], 'es', {ignorePunctuation:true}));
+      const shown = list.slice(0, home ? 3 : expanded ? list.length : 6);
+      cards.innerHTML = shown.map(([kind,title,description,url,[file,x,y,w=516],date = '7 SEP 2026'], i) => `
+        <a class="topic-post" style="--delay:${i * 40}ms" href="${base}${url}">
+          <div class="topic-photo"><span><img src="${base}assets/${file}.webp" loading="lazy" alt=""
+            style="width:${192000 / w}%;left:${-100 * x / w}%;top:${-100 * y / w * 516/313}%"></span></div>
+          <div class="topic-text">
+            <small>${categories[kind]}</small>
+            <h3>${title}</h3><p>${description}</p>
+            <div class="topic-meta"><span>Leer más <span class="inline-arrow" aria-hidden="true"></span></span><small>${date}</small></div>
+          </div>
+        </a>`).join('');
+      if (!home) {
+        more.hidden = shown.length >= list.length;
+        if (expanded && cards.children[6]) cards.children[6].focus();
+      }
+    }
+    toolbar.append(choices(categories.map((c,i) => c + ' (' + posts.filter(p => !i || p[0]===i).length + ')'), 'Categorías del blog', i => {
+      category = i;
+      expanded = false;
+      render();
+    }));
+    if (!home) {
+      const select = document.createElement('select');
+      select.setAttribute('aria-label','Ordenar artículos');
+      select.innerHTML = '<option>El más relevante</option><option>Título de A a Z</option>';
+      select.addEventListener('change', () => { alphabetical = !!select.selectedIndex; expanded = false; render(); });
+      toolbar.append(select);
+      more.addEventListener('click', () => { expanded = true; render(); });
+    }
+    render();
+  }
+
+  if (!helpBox) return;
+  const sections = [
+    ['Solicitud y depósito', [
+      ['¿Cuánto tiempo tarda la aprobación del préstamo?', 'Revisa el estado de tu solicitud en la pantalla principal de la app de ALA. Una vez aprobada tu solicitud, ALA procesará la transferencia de inmediato. Asegúrate de que la información de tu cuenta bancaria sea correcta para evitar errores en la transferencia.'],
+      ['¿Cuándo llegará el préstamo a mi cuenta bancaria?', 'Después de la aprobación, la transferencia suele reflejarse en tu cuenta bancaria en aproximadamente 5 minutos. El tiempo final depende de tu banco.'],
+      ['¿Puedo solicitar varios préstamos?', 'Puedes solicitar un nuevo préstamo cuando el préstamo actual se haya liquidado y tu cuenta vuelva a mostrar un límite disponible.'],
+      ['¿Cómo obtener un límite más alto de préstamo?', 'Mantén tus datos actualizados y realiza tus pagos puntualmente. ALA evaluará periódicamente tu perfil para ofrecerte un límite adecuado.'],
+      ['¿Qué necesito para solicitar un préstamo?', 'Completa tu registro en la aplicación de ALA y proporciona la información solicitada para que podamos evaluar tu solicitud.'],
+      ['¿Puedo cancelar una solicitud de préstamo?', 'Si la transferencia aún no ha sido procesada, revisa las opciones disponibles en la aplicación o contacta a nuestros canales oficiales.']
+    ]],
+    ['Pagos y nuevos préstamos', [
+      ['Ya pagué, ¿por qué no cambia mi saldo?', 'Conserva tu comprobante y espera el tiempo de procesamiento indicado. Si el estado no cambia, contacta a nuestros canales oficiales.'],
+      ['¿Cuándo se restablece mi límite disponible?', 'Tu límite disponible se actualizará cuando se procese el pago y finalice la evaluación correspondiente de tu cuenta.'],
+      ['¿Dónde consulto el estado de mi préstamo?', 'Puedes revisar el estado y los movimientos de tu préstamo directamente desde la pantalla principal de la aplicación ALA.']
+    ]],
+    ['Uso de la app', [
+      ['¿Qué hago si no recibo el código de acceso?', 'Si no recibes tu código, comunícate con el equipo de atención por los canales oficiales de ALA. No compartas tu código con otras personas.'],
+      ['¿Cómo actualizo mis datos personales?', 'Entra a tu perfil dentro de la aplicación de ALA y revisa las opciones disponibles para mantener tu información actualizada.'],
+      ['¿Cómo consulto mi límite de crédito?', 'Abre la aplicación de ALA. Tu límite aprobado y el monto disponible aparecerán en la pantalla principal de tu cuenta.']
+    ]],
+    ['Seguridad y prevención de fraudes', [
+      ['¿Cómo puedo proteger mi cuenta?', 'No compartas contraseñas ni códigos de verificación y utiliza únicamente los canales oficiales de ALA para realizar consultas.', '../tecnologia/#fraudes', 'Ver la guía de prevención'],
+      ['¿ALA solicita pagos por adelantado?', 'ALA no solicita anticipos ni utiliza agentes externos para realizar el proceso de solicitud.'],
+      ['¿Cómo reporto un cargo que no reconozco?', 'Comunícate de inmediato mediante nuestros canales oficiales para que podamos revisar contigo los movimientos de tu cuenta.', '#contacto', 'Ver canales de atención']
+    ]]
+  ];
+  helpBox.classList.add('topic-panel',home ? 'topic-home-faq' : 'topic-help');
+  helpBox.innerHTML = home ? `
+    <div class="topic-aside">
+      <h2>Respuestas a las <span>preguntas frecuentes</span></h2>
+      <a class="topic-link cta-pill" href="./ayuda/">Centro de ayuda ${arrow}</a>
+      <a class="topic-contact" aria-label="Hablar por WhatsApp" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer"></a>
+    </div><div class="topic-list"></div>`
+    : '<h2>Explora por <span>tema</span></h2><div class="topic-list"></div>';
+  const list = helpBox.querySelector('.topic-list');
+  function toggle(item, open) {
+    item.classList.toggle('is-open',open);
+    item.querySelector('.topic-question').setAttribute('aria-expanded',open);
+    item.querySelector('.topic-answer').inert = !open;
+  }
+  function showQuestions(i, active=0) {
+    list.innerHTML = sections[i][1].map(([question, answer, url, label],n) => `
+      <div class="topic-entry">
+        <h3><button type="button" class="topic-question" aria-controls="topic-answer-${n}">${question}</button></h3>
+        <div class="topic-answer" id="topic-answer-${n}"><div>
+          <p>${answer}${url ? ` <a href="${url}">${label}</a>` : ''}</p>
+          <div class="topic-vote" role="group" aria-label="¿Te fue útil esta respuesta?">
+            <button type="button" aria-pressed="false">✓  útil</button>
+            <button type="button" aria-pressed="false">✕  inútil</button>
+            <span role="status"></span>
+          </div>
+        </div></div>
+      </div>`).join('');
+    Array.from(list.children).forEach((row,n) => toggle(row,n===active));
+  }
+  list.addEventListener('click', event => {
+    const target = event.target.closest('button');
+    if (!target) return;
+    const item = target.closest('.topic-entry');
+    if (target.matches('.topic-question')) {
+      const open = !item.classList.contains('is-open');
+      for (const row of list.children) toggle(row, open && item === row);
+    } else {
+      const group = target.parentElement;
+      for (const button of group.querySelectorAll('button')) button.setAttribute('aria-pressed',button === target);
+      group.querySelector('span').textContent = '¡Gracias!';
+    }
+  });
+  if (home) showQuestions(0);
+  else {
+    const tabs = choices(sections.map(([name]) => name), 'Temas de ayuda', showQuestions);
+    list.before(tabs);
+    if (new URLSearchParams(location.search).get('tema') === 'pagos') tabs.children[1].click();
+    else showQuestions(0);
+    const shortcuts = document.querySelector('#consultas');
+    shortcuts.classList.add('topic-shortcuts');
+    shortcuts.replaceChildren();
+    const labels = ['Pagos y saldo', 'Depósito del préstamo', 'Código de acceso'];
+    const titles = [sections[1][1][0][0], 'Ya aprobaron mi préstamo, ¿por qué no me llega?', sections[2][1][0][0]];
+    [[1,0],[0,1],[2,0]].forEach(([tab,row],i) => {
+      const trigger = document.createElement('a');
+      trigger.href = '#temas';
+      trigger.className = 'shortcut';
+      trigger.innerHTML = `<span><small>${labels[i]}</small>${titles[i]}</span><i aria-hidden="true"></i>`;
+      trigger.addEventListener('click', () => {
+        tabs.children[tab].click();
+        showQuestions(tab,row);
+      });
+      shortcuts.append(trigger);
+    });
+  }
+})();

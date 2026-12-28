@@ -1,0 +1,136 @@
+/* The certificate and logos use the original registration artwork. */
+.registry {
+  background: radial-gradient(ellipse at 102% 88%,#e7ccfa,transparent 27%),
+              radial-gradient(ellipse at 77% 83%,#58a2ff,transparent 48%),
+              radial-gradient(ellipse at -5% 97%,#9668de,transparent 38%),
+              linear-gradient(153deg,#08186d,#1331eb 43%,#224aff 76%);
+  color:white; font-size:calc(100vw / 96); padding-top:6em;
+}
+.registry *, .install * { box-sizing:border-box; }
+.registry :is(h2,h3,p), .install h2 { margin:0; }
+.registry a { color:inherit; text-decoration:none; }
+.registry :is(a,button):focus-visible,.install a:focus-visible { outline:3px solid #ffbd40; outline-offset:4px; }
+.registry-intro,.registry-list { margin:0 auto; width:83.3333%; display:grid; }
+.registry-intro { grid-template-columns:1.25fr 1fr; gap:8.5%; align-items:center; }
+.registry-intro h2 { font-size:4.8em; line-height:1.15; text-wrap:balance; }
+.registry h2 span { white-space:nowrap; }
+.registry-intro p { color:#dbe3ff; line-height:1.28; margin:1.4em 0 2.9em; }
+.registry .inline-arrow { width:1.05em; height:1.05em; rotate:-45deg; }
+.registry-intro a,.install-stores a {
+  display:inline-flex; align-items:center; justify-content:center; gap:.32em;
+  color:var(--ala); background:white; font-weight:500; min-height:3.2em; padding:.5em 1.25em;
+  border-radius:6em; transition:background-color .22s, transform .26s var(--ease-out);
+}
+.registry-license {
+  position:relative; width:100%; aspect-ratio:646/389; border-radius:8% / 13.4%;
+  background:url(assets/index-6.webp) 87.91% 12.7% / 297.214% auto no-repeat;
+  transition:transform .3s var(--ease-out);
+}
+.registry-license button[data-copy] {
+  position:absolute; top:7%; right:4%; width:25%; height:14%;
+  font-size:.8em; color:var(--ala); gap:.2em; justify-content:center;
+  padding:0; border-radius:8em; background:linear-gradient(100deg,#e5eaf4,#f1f4fc);
+  transition:background-color .24s,color .24s;
+}
+.registry-list { grid-template-columns:repeat(5, 1fr); gap:1.2em; margin-block:8em 6em; }
+.registry .registry-card {
+  display:flex; flex-direction:column; padding:1.4em 1.2em; border-radius:1.2em;
+  color:#1c1f2a; background:linear-gradient(white,#f0f4ff); min-height:14.4em;
+  transition:transform .32s var(--ease-out);
+}
+.registry-card i {
+  width:6.45em; height:3.6em; background:url(assets/index-6.webp) -9.15em -34.75em / 96em auto no-repeat;
+  margin-bottom:1.05em; mix-blend-mode:multiply;
+}
+.registry-card:nth-child(2) i { background-position-x:-25.44em; }
+.registry-card:nth-child(3) i { background-position-x:-41.97em; }
+.registry-card:nth-child(4) i { background-position-x:-58.21em; }
+.registry-card:nth-child(5) i { background-position-x:-74.43em; }
+.registry-card h3 { font-size:1em; line-height:1.2; }
+.registry-card p { color:#545761; line-height:1.33; font-size:.71em; margin:.9em 0 1.25em; }
+.registry :is(.registry-card,.registry-help a) > span {
+  display:flex; align-items:center; gap:.32em; font-size:.74em; color:var(--ala); margin-top:auto;
+  text-decoration:underline; text-underline-offset:.16em; transition:text-underline-offset .2s;
+}
+.registry-help {
+  display:grid; grid-template-columns:1fr 1fr;
+  background:#f6f7f9; color:#1e1f22; padding:3.55em 8.3333%;
+}
+.registry-help a { position:relative; padding-left:3.6em; padding-right:6em; transition:color .2s; }
+.registry-help a+a { border-left:1px solid #dfe2ea; padding:0 0 0 11.6em; }
+.registry-help a::before {
+  content:""; position:absolute; width:2.4em; height:2.4em; left:0; top:0; border-radius:50%;
+  background:url(assets/index-6.webp) -8em -57.51em / 96em auto; transition:transform .25s var(--ease-out);
+}
+.registry-help a+a::before { left:8em; background-position-x:-56em; }
+.registry-help h3 { font-size:1.2em; }
+.registry-help a p { font-size:1em; color:#53545b; margin:.7em 0 1.25em; }
+.registry .registry-help a > span { font-size:.91em; }
+.install {
+  text-align:center; padding:7.5em 5% 0; overflow:hidden; font-size:calc(100vw / 96); color:white;
+  background:radial-gradient(ellipse at 108% 120%,#f8cff2 0,#70a9ff 26%,transparent 68%),
+    linear-gradient(147deg,#081976,#173cff 50%,#3569ff);
+}
+.install h2 { font-size:4.8em; line-height:1.2; }
+.install p { font-size:1.3em; color:#ccd8ff; margin:.76em 0 1.88em; }
+.install-stores { display:flex; gap:1.2em; justify-content:center; }
+.install-stores a { color:#1e1f22; width:10em; gap:.6em; padding:0; text-decoration:none; }
+.install-stores img { width:1.12em; height:1.2em; object-fit:contain; transition:transform .22s; }
+.install-stores a+a img { filter:brightness(0); }
+.install-phone {
+  width:32em; height:23em; margin:4em auto 0;
+  background:url(assets/index-11.webp) center bottom / 96em auto no-repeat;
+  clip-path:polygon(13.65% 100%,13.65% 26.5%,14% 22.6%,14.8% 19%,16% 16.3%,17.3% 14.5%,
+    19.2% 12.8%,21.5% 11%,24.4% 9.3%,26.7% 8.95%,29.6% 9.3%,32.4% 10.25%,70.8% 25.86%,
+    73.9% 27.6%,76.14% 29.6%,78.2% 32%,79.6% 34.7%,81% 37.6%,82% 40.9%,82.8% 44.4%,83.4% 50%,83.4% 100%);
+  transition:scale .45s var(--ease-out);
+}
+@media(hover:hover) and (pointer:fine) {
+  .registry-intro a:hover,.install-stores a:hover { background:#e7efff; transform:translateY(-2px); }
+  .registry-license:hover { transform:translateY(-3px); }
+  .registry-license button[data-copy]:hover { background:#173cff; color:white; }
+  .registry a.registry-card:hover { transform:translateY(-.3em); background:white; }
+  .registry-card:hover h3,.registry-help a:hover h3 { color:var(--ala); }
+  .registry :is(.registry-card,.registry-help a):hover > span { text-underline-offset:.3em; }
+  .registry a:hover span .inline-arrow { transform:translateX(.22em); }
+  .registry-help a:hover::before,.install-stores a:hover img { transform:scale(1.12); }
+  .install:has(a:hover) .install-phone { scale:1.035; transform-origin:50% 100%; }
+}
+.registry-intro a:active,.install-stores a:active,.registry .registry-card:active { transform:scale(.98); }
+@media(max-width:1240px) {
+  .registry,.install { font-size:15px; }
+  .registry-intro h2,.install h2 { font-size:5vw; }
+  .registry-intro,.registry-list { width:88%; }
+  .registry-license button[data-copy] { font-size:1vw; width:29%; }
+  .registry-list { gap:.9em; margin-block:5em; }
+  .registry-card p, .registry .registry-card > span { font-size:13px; }
+  .registry-help { padding-inline:6%; }
+  .registry-help a+a { padding-left:6.6em; }
+  .registry-help a+a::before { left:3em; }
+}
+@media(max-width:1080px) {
+  .registry-list { grid-template-columns:repeat(3,1fr); }
+  .registry-license button[data-copy] { font-size:1.15vw; width:33%; }
+}
+@media(max-width:800px) {
+  .registry,.install { font-size:16px; padding-top:4.2em; }
+  .registry-intro { grid-template-columns:1fr; gap:2.6em; }
+  .registry-intro h2,.install h2 { font-size:clamp(34px,7.6vw,54px); line-height:1.08; }
+  .registry-intro p { margin:1.18em 0 1.6em; line-height:1.4; }
+  .registry-license { max-width:505px; margin-inline:auto; }
+  .registry-license button[data-copy] { font-size:clamp(10.5px,2.6vw,14px); width:33%; min-height:31px; }
+  .registry-list { grid-template-columns:1fr 1fr; margin-block:2em 3.5em; gap:.85em; }
+  .registry-card p,.registry .registry-card > span { font-size:14px; }
+  .registry-help { grid-template-columns:1fr; padding-block:2.8em; gap:2em; }
+  .registry-help a,.registry-help a+a { padding:0 0 0 3em; border:0; }
+  .registry-help a+a::before { left:0; }
+  .install p { font-size:1em; max-width:26em; margin:1.4em auto 1.8em; }
+  .install-stores { gap:12px; }
+  .install-stores a { font-size:14px; width:min(10em,40vw); }
+  .install-phone { margin-top:2.2em; font-size:min(3.5vw,16px); position:relative; left:50%; transform:translateX(-50%); }
+}
+@media(max-width:590px) {
+  .registry-list { grid-template-columns:1fr; }
+  .registry .registry-card { min-height:0; }
+  .registry-card i { font-size:13px; }
+}
