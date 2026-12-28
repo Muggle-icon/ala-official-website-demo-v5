@@ -54,33 +54,33 @@
 .ala-place:focus-within {z-index:2;}
 .ala-place button:before {content:"";position:absolute;inset:-.5cqw;}
 .ala-place.ala-chosen button {box-shadow:0 0 0 2px white,0 0 0 3px #ff897e;}
-.ala-place a {
+.ala-place .ala-quote {
   position:absolute;left:145%;bottom:77%;width:18.4cqw;border-radius:1cqw 1cqw 1cqw .22cqw;
   transform-origin:bottom left;
-  color:white;background:radial-gradient(ellipse 22% 82% at bottom left,#f86096,transparent),var(--bubble,#183cff);
-  text-decoration:none;padding:.86cqw 1.35cqw;font-size:clamp(12px,1.04cqw,15px);font-weight:500;line-height:1.34;
+  color:white;background:radial-gradient(ellipse 22% 82% at bottom left,#f86096,transparent),#183cff;
+  cursor:default;padding:.86cqw 1.35cqw;font-size:clamp(12px,1.04cqw,15px);font-weight:500;line-height:1.34;
   box-shadow:0 .09cqw #f76688;
 }
-.ala-place.ala-west a {
+.ala-place.ala-west .ala-quote {
   left:auto;right:137%;bottom:56%;border-radius:1cqw 1cqw .22cqw 1cqw;
-  background:radial-gradient(ellipse 22% 82% at bottom right,#f86096,transparent),var(--bubble,#183cff);
+  background:radial-gradient(ellipse 22% 82% at bottom right,#f86096,transparent),#183cff;
 }
-.ala-place:last-of-type a {bottom:94%;}
-.ala-place.ala-extra a {bottom:65%;left:130%;width:max-content;max-width:18cqw;}
-.ala-place.ala-extra:nth-of-type(3) a {bottom:30%;left:auto;right:135%;border-radius:1cqw 1cqw .22cqw 1cqw;}
-.ala-place.ala-west a,.ala-place.ala-extra:nth-of-type(3) a {transform-origin:bottom right;}
-.ala-place.ala-extra:not(.ala-chosen) a {display:none;}
+.ala-place:last-of-type .ala-quote {bottom:94%;}
+.ala-place.ala-extra .ala-quote {bottom:65%;left:130%;width:max-content;max-width:18cqw;}
+.ala-place.ala-extra:nth-of-type(3) .ala-quote {bottom:30%;left:auto;right:135%;border-radius:1cqw 1cqw .22cqw 1cqw;}
+.ala-place.ala-west .ala-quote,.ala-place.ala-extra:nth-of-type(3) .ala-quote {transform-origin:bottom right;}
+.ala-place.ala-extra:not(.ala-chosen) .ala-quote {display:none;}
 @media (prefers-reduced-motion:no-preference) {
-  #confianza .ala-place.ala-pending :is(button,a),
-  #confianza .ala-place a.ala-pending {opacity:0;pointer-events:none;animation:none;}
+  #confianza .ala-place.ala-pending :is(button,.ala-quote),
+  #confianza .ala-place .ala-quote.ala-pending {opacity:0;pointer-events:none;animation:none;}
   .ala-place:not(.ala-pending) button {animation:ala-portrait-in .26s ease-out;}
   .ala-place:not(.ala-pending) button::after {
     content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #ff8176;
     opacity:0;pointer-events:none;animation:ala-outline 2.35s ease-out;
   }
   .ala-place.ala-chosen button::after {animation-iteration-count:infinite;}
-  .ala-place:not(.ala-pending) a {animation:ala-voice-in .4s .12s cubic-bezier(.2,.75,.3,1) backwards;}
-  .ala-place:is(.ala-extra,:focus-within) a {animation-delay:0s;}
+  .ala-place:not(.ala-pending) .ala-quote {animation:ala-voice-in .4s .12s cubic-bezier(.2,.75,.3,1) backwards;}
+  .ala-place:is(.ala-extra,:focus-within) .ala-quote {animation-delay:0s;}
   @keyframes ala-portrait-in {from {opacity:0;}}
   @keyframes ala-outline {
     0% {opacity:0;transform:scale(1);}
@@ -129,13 +129,9 @@
 }
 @media (hover:hover) and (pointer:fine) {
   .ala-place:hover {z-index:2;}
-  .ala-place:hover button {
+  .ala-place button:hover {
     box-shadow:0 0 0 2px white,0 0 0 4px var(--ala);
   }
-  .ala-place:hover a {
-    --bubble:#0b2cdc;
-  }
-  .ala-place a:hover {text-decoration:underline;text-underline-offset:.18em;}
   #solicitud .ala-phone:hover {transform:translateY(-.25cqw);box-shadow:inset 0 0 0 2px #173cff36;}
   #solicitud .ala-step-item:has(button:hover,p:hover) button {color:var(--ala);}
   .ala-step-item:has(button:hover,p:hover) p {color:#242e50;}
@@ -146,10 +142,9 @@
   .ala-step-links a:last-child:hover {color:#0a228d;text-decoration-thickness:2px;}
 }
 @media (hover:hover) and (pointer:fine) and (min-width:801px) {
-  .ala-place.ala-extra:not(.ala-chosen):is(:hover,:focus-within) a {display:block;}
-  .ala-place.ala-extra a:before {content:"";position:absolute;inset:0 -2cqw -1cqw;}
+  .ala-place.ala-extra:not(.ala-chosen):is(:hover,:focus-within) .ala-quote {display:block;}
+  .ala-place.ala-extra .ala-quote:before {content:"";position:absolute;inset:0 -2cqw -1cqw;}
 }
-.ala-atlas .ala-place a:active {--bubble:#0a239f;}
 #solicitud .ala-phone:active {transform:scale(.986);}
 #solicitud .ala-step-item button:active b {transform:scale(.92);}
 @media(max-width:800px) {
@@ -163,10 +158,10 @@
   .ala-stats i {width:min(13cqw,84px);height:min(2.4cqw,15px);}
   .ala-atlas {width:84cqw;margin:6cqw auto clamp(98px,27cqw,148px);}
   .ala-place button:before {inset:-2cqw;}
-  .ala-place:not(.ala-chosen) a {display:none;}
+  .ala-place:not(.ala-chosen) .ala-quote {display:none;}
   .ala-place {inset:0;width:100%;height:100%;transform:none;pointer-events:none;}
   .ala-place button {position:absolute;left:var(--mx);top:var(--my);width:8.5cqw;height:8.5cqw;translate:-50% -50%;pointer-events:auto;}
-  #confianza .ala-place a {
+  #confianza .ala-place .ala-quote {
     left:50%;top:106%;right:auto;bottom:auto;translate:-50% 0;transform-origin:top center;pointer-events:auto;
     width:80cqw;max-width:80cqw;transform:none;border-radius:3cqw;padding:3cqw;
     font-size:clamp(13px,3.4cqw,16px);line-height:1.35;text-align:center;

@@ -1,3 +1,5 @@
+:root { --heading-scale: 1.15; }
+
 /* Size both halves against the space left below the sticky navigation. */
 .cover-ala {
   height: calc(100vh - var(--bar));
@@ -24,7 +26,7 @@
   font-size: clamp(14px,.255em,16px); transition: color .2s;
 }
 .cover-check svg { width: 1.3em; height: 1.3em; transition: transform .3s; }
-.cover-copy h1 { font-size: 1em; line-height: 1.09; font-weight: 760; margin: .32em 0 0; white-space: nowrap; letter-spacing: -.02em; }
+.cover-copy h1 { font-size: calc(1em * var(--heading-scale)); line-height: 1.09; font-weight: 760; margin: .32em 0 0; white-space: nowrap; letter-spacing: -.02em; }
 .cover-copy h1 span { display: inline-block; margin-top: .16em; color: var(--ala); }
 .cover-copy p { color:#525e73; margin: 1em 0 1.7em; font-size:clamp(15px,.34em,16px); line-height:1.5; }
 .cover-download { display: flex; gap: .25em; }
@@ -78,6 +80,7 @@
   .cover-download a { width: 9.65em; }
 }
 @media(max-height:460px), (max-width:760px) {
+  .cover-photo { width: min(48%,94cqh); right: max(0%,50% - 100cqh); }
   .cover-copy { font-size: min(4.7vw,10.2cqh); }
   .cover-check,.cover-copy p { font-size: min(2vw,13px,4.6cqh); }
   .cover-copy p { margin: .85em 0 1.4em; }

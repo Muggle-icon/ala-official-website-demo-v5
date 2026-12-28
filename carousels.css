@@ -128,7 +128,7 @@
 @media (max-width: 740px) {
   #medios[data-active-card], #opiniones[data-active-card] { padding: 52px 0; }
   .ac-head { margin:0 5vw; }
-  .ac-head h2 { font-size: min(6.45vw,28px); letter-spacing:-.025em; }
+  .ac-head h2 { font-size: calc(min(6.45vw,28px) * var(--heading-scale,1)); letter-spacing:-.025em; }
   .ac-controls { gap: 10px; }
   #medios .ac-viewport { margin: 24px 0 22px 5vw; --gap: 14px; }
   .ac-story { width: calc(83vw + var(--gap)); }
