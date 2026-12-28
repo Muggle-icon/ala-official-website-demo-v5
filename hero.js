@@ -6,26 +6,26 @@
   let frame = 0;
   let clientX;
 
-  function slide() {
+  function tilt() {
     frame = 0;
     // Measure the stationary wrapper, never the transformed photo.
     const bounds = area.getBoundingClientRect();
     if (!bounds.width) return;
     const x = clamp(2 * (clientX - bounds.left) / bounds.width - 1);
-    const distance = Math.min(6, bounds.width * .008);
-    art.style.setProperty('--shift', (x * distance).toFixed(2) + 'px');
+    // Yaw only. Keep the bottom edge anchored and the centre still.
+    art.style.setProperty('--yaw', (x * .7).toFixed(3) + 'deg');
   }
 
   function follow(event) {
     if (reduced.matches || !event.isPrimary) return;
     clientX = event.clientX;
-    if (!frame) frame = requestAnimationFrame(slide);
+    if (!frame) frame = requestAnimationFrame(tilt);
   }
 
   function reset() {
     cancelAnimationFrame(frame);
     frame = 0;
-    art.style.removeProperty('--shift');
+    art.style.removeProperty('--yaw');
   }
 
   for (const type of ['pointerenter','pointermove','pointerdown']) {

@@ -10,8 +10,9 @@
   --bar: 64px;
   --page-width: 1160px;
   --gutter: max(8.33333%, (100% - var(--page-width)) / 2);
-  --section-title: clamp(36px, 3.5vw, 48px);
-  --block-space: clamp(56px, 5.5vw, 80px);
+  --page-title: clamp(34px, 3.5vw, 46px);
+  --section-title: clamp(30px, 2.8vw, 38px);
+  --block-space: clamp(48px, 5vw, 68px);
   font-family: Roboto, Arial, sans-serif;
   scroll-padding-top: var(--bar);
 }
@@ -72,7 +73,7 @@ img { display: block; width: 100%; height: auto; }
   position: relative; display: flex; align-items: center; justify-content: center;
   padding: 0 clamp(12px,.91vw,15px);
   height: 46px; border-radius: 12px;
-  color: #dce4ff; font-size: clamp(15px,1.11vw,17px); font-weight: 410;
+  color: #dce4ff; font-size: 15px; font-weight: 430;
   line-height: 1.25; white-space: nowrap; letter-spacing: .002em;
   transition: color .16s, background-color .16s;
 }
@@ -113,7 +114,7 @@ img { display: block; width: 100%; height: auto; }
   .ala-wordmark { width: 92px; }
 }
 @media(max-width:860px) {
-  :root { --bar: 56px; --section-title:clamp(28px,7.6vw,36px); --block-space:48px; }
+  :root { --bar: 56px; --section-title:clamp(25px,6.9vw,30px); --block-space:44px; }
   .site-nav { width: auto; padding: 0 5%; display: flex; justify-content: space-between; }
   .ala-wordmark { width: 86px; }
   .nav-stores { display: none; }
@@ -200,8 +201,8 @@ img { display: block; width: 100%; height: auto; }
   mask-image:linear-gradient(to right,transparent,black 23%,black 80%,transparent);
 }
 .page-banner>div { width:49%; max-width:515px; }
-.page-banner h1 { font-size:clamp(40px,4.1vw,56px); margin:0; line-height:1.08; letter-spacing:-.025em; }
-.page-banner p { margin:16px 0 0; font-size:clamp(17px,1.4vw,20px); line-height:1.48; max-width:25em; color:#ecf4ff; }
+.page-banner h1 { font-size:var(--page-title); margin:0; line-height:1.08; letter-spacing:-.025em; }
+.page-banner p { margin:16px 0 0; font-size:clamp(16px,1.27vw,18px); line-height:1.48; max-width:25em; color:#ecf4ff; }
 .banner-tecnologia { --art:url(assets/tecnologia-1.webp); }
 .banner-blog { --art:url(assets/blog-1.webp); }
 .banner-ayuda { --art:url(assets/ayuda-1.webp); background:linear-gradient(123deg,#1042ff,#092876 72%,#131d39); }
@@ -217,13 +218,13 @@ img { display: block; width: 100%; height: auto; }
 }
 @media(max-width:860px) {
   .page-banner { min-height:216px; padding-block:28px; }
-  .page-banner h1 { font-size:clamp(30px,5vw,40px); }
+  .page-banner h1 { font-size:clamp(29px,4.5vw,36px); }
   .page-banner p { font-size:16px; }
   .page-banner::before { background-size:auto 100%; background-position:93% center; }
 }
 @media(max-width:640px) {
   .page-banner { min-height:172px; }
-  .page-banner h1 { font-size:clamp(26px,7vw,34px); }
+  .page-banner h1 { font-size:clamp(25px,6.9vw,32px); }
   .page-banner>div { width:55%; }
   .page-banner p { font-size:14px; line-height:1.45; margin-top:10px; }
   .page-banner::before { width:52%; background-size:auto 100%; background-position:91% center; mask-image:linear-gradient(to right,transparent,black 26%); }

@@ -61,9 +61,12 @@
     <div class="ala-brand-strip" aria-hidden="true">${partners}${partners}${partners}</div>
     <h2 class="ala-proof-title">La confianza <span>en ALA</span></h2>
     <div class="ala-stats">
-      <div><b>4.8</b><i aria-label="de 5 estrellas"></i></div>
-      <div><b>1,000,000+</b>Descargas</div>
-      <div><b>96%</b>Satisfacción</div>
+      <div tabindex="0" role="group" aria-label="4.8 de 5 estrellas">
+        <b>4.8</b>
+        <i aria-hidden="true">${'<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0.6 13 6.7 19.7 7.7 14.85 12.4 16 19.1 10 15.94 4 19.1 5.15 12.4 .3 7.7 7 6.7Z"/></svg>'.repeat(5)}</i>
+      </div>
+      <div tabindex="0" role="group" aria-label="Más de un millón de descargas"><b>1,000,000+</b>Descargas</div>
+      <div tabindex="0" role="group" aria-label="96% de satisfacción"><b>96%</b>Satisfacción</div>
     </div>
     <div class="ala-atlas" role="group" aria-label="Voces de México">
       <canvas width="1280" height="1000" aria-hidden="true"></canvas>
@@ -83,9 +86,36 @@
     ticker.observe(logos);
   }
   const places = [...trust.querySelectorAll('.ala-place')];
+  // Watch the actual pins, since the map can be taller than the viewport.
+  // Stagger simultaneous arrivals, including direct visits to #confianza.
+  if (!reduce.matches && 'IntersectionObserver' in window) {
+    const nodes = places.map(place => place.querySelector('button'));
+    // On phones, the active quote is below the whole map, not beside its pin.
+    if (matchMedia('(max-width:800px)').matches) nodes.push(places[0].querySelector('a'));
+    const itemFor = target => target.matches('button') ? target.parentElement : target;
+    let next = 0;
+    const arrivals = new IntersectionObserver(entries => {
+      const now = performance.now();
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        arrivals.unobserve(target);
+        const item = itemFor(target);
+        const start = Math.max(now, next);
+        setTimeout(() => item.classList.remove('ala-pending'), start - now);
+        next = start + (item.classList.contains('ala-west') ? 330 : 160);
+      }
+    });
+    for (const target of nodes) {
+      const item = itemFor(target);
+      item.classList.add('ala-pending');
+      arrivals.observe(target);
+      item.addEventListener('focusin', () => item.classList.remove('ala-pending'), {once:true});
+    }
+  }
   places.forEach(place => {
     const button = place.querySelector('button');
     button.addEventListener('click', () => {
+      place.querySelector('a').classList.remove('ala-pending');
       places.forEach(p => {
         const active = p === place;
         p.classList.toggle('ala-chosen', active);

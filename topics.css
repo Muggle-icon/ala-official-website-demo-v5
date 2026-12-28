@@ -50,11 +50,14 @@
   flex: 1; display: flex; flex-direction: column; padding: 1.2em; gap: .6em; min-height: 12.1em;
 }
 .topic-text > small { color: var(--ala); font-size: .8em; font-weight: 500 }
-.topic-text h3 { font-size: 1.2em; line-height: 1.28; color: #151618 }
+.topic-text h3 { font-size: 1.125em; line-height: 1.32; color: #151618 }
 .topic-text p { color: #575c66; line-height: 1.53 }
 .topic-meta { display: flex; justify-content: space-between; margin-top: auto; align-items: center; color: var(--ala) }
 .topic-meta small { color: #626366; font-size: 13px; padding-right: 0 }
 .topic-meta > span { display:inline-flex; align-items:center; gap:.32em; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .topic-home-blog .topic-photo:hover > span { transform:scale(1.035); }
+}
 @media (hover:hover) {
   .topic-archive .topic-post:hover { transform: translateY(-.25em); box-shadow: 0 .4em 1.75em #17308617 }
   .topic-archive .topic-post:hover .topic-photo > span { transform: scale(1.045) }
@@ -81,7 +84,7 @@
 .topic-entry h3 { font: inherit }
 .topic-entry .topic-question {
   display: flex; justify-content: space-between; align-items: center; gap: .8em; width: 100%;
-  text-align: left; font-weight: 500; line-height: 1.2; font-size: 1.18em;
+  text-align: left; font-weight: 500; line-height: 1.2; font-size: 1.1em;
   min-height: 3.72em; padding-block: .7em; color: #090909; transition: color .22s;
 }
 .topic-question::after {
@@ -110,7 +113,7 @@
   .topic-panel h2 { font-size: var(--section-title) }
   .topic-choices,.topic-home-blog .topic-choices { gap: .65em }
   .topic-home-faq { grid-template-columns: 38% 1fr; gap: 3em }
-  .topic-entry .topic-question { font-size: 1.2em }
+  .topic-entry .topic-question { font-size: 1.075em }
   .topic-answer p { font-size: 1em }
 }
 @media (max-width: 800px) {
@@ -142,7 +145,7 @@
   display:flex; align-items:center; justify-content:space-between;
   box-sizing:border-box; gap:1.1em; background:#f7f7f8; color:#111219;
   padding:1.33em; min-height:6.6667em; border-radius:1em;
-  font-size:clamp(16px,1.3vw,18px); line-height:1.2; font-weight:660; text-decoration:none;
+  font-size:clamp(16px,1.2vw,17px); line-height:1.2; font-weight:660; text-decoration:none;
   transition:color .2s,background-color .24s,transform .24s var(--ease-out);
 }
 .shortcut small { display:block; margin-bottom:.8em; font-size:.75em; font-weight:400; color:#252734; }
@@ -179,7 +182,7 @@
 }
 .feature-copy { padding:clamp(28px,3.7vw,52px); align-self:center; }
 .feature-copy time { font-size:14px; color:#ddd9d7; }
-.feature-copy h2 { margin:14px 0; font-size:clamp(29px,2.8vw,40px); line-height:1.12; letter-spacing:-.02em; }
+.feature-copy h2 { margin:14px 0; font-size:clamp(25px,2.5vw,34px); line-height:1.12; letter-spacing:-.02em; }
 .feature-copy p { margin:0 0 24px; font-size:17px; line-height:1.5; color:#f1ebe7; }
 .feature-image {
   background:linear-gradient(to right,#21180f,transparent 11%),url(assets/blog-2.webp) 82% 51% / 220% auto no-repeat;
@@ -199,7 +202,7 @@
   .shortcut small { margin-bottom:.45em; font-size:.85em; }
 }
 
-#whatsapp { padding:var(--block-space) 5%; text-align:center; background:#f6f8ff; color:#1f2024; font-size:clamp(16px,1.3vw,18px); }
+#whatsapp { padding:var(--block-space) 5%; text-align:center; background:#f6f8ff; color:#1f2024; font-size:clamp(16px,1.2vw,17px); }
 .chat-mark {
   display:block; margin:auto; width:clamp(60px,6vw,80px); aspect-ratio:1; border-radius:23%;
   background:url(assets/ayuda-3.webp) 50% 50% / 1200% auto no-repeat;

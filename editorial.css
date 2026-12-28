@@ -238,8 +238,8 @@
 .ed-related h3 { margin:.4em 0; line-height:1.32; font-size:16px; }
 .ed-related a { gap:12px; padding:16px 0; grid-template-columns:40% 1fr; }
 .ed-related .ed-go { font-size:14px; }
-.ed-article #articulo { font-size:18px; line-height:1.62; min-width:0; color:#272c38; }
-.ed-article h1 { font-size:clamp(32px,3.2vw,44px); line-height:1.13; letter-spacing:-.022em; margin:28px 0 16px; color:#151924; }
+.ed-article #articulo { font-size:17px; line-height:1.65; min-width:0; color:#272c38; }
+.ed-article h1 { font-size:clamp(30px,2.8vw,38px); line-height:1.13; letter-spacing:-.022em; margin:28px 0 16px; color:#151924; }
 .ed-article #articulo h2 { font-size:1.33em; margin:1.18em 0 .4em; line-height:1.25; color:#151924; }
 .ed-article .ed-meta { font-size:14px; flex-wrap:wrap; line-height:1.5; margin-bottom:26px; }
 .ed-cover { border-radius:16px; }
@@ -256,8 +256,8 @@
 }
 @media(min-width:801px) {
   .ed-news .ed-banner { padding-inline:var(--gutter); min-height:clamp(238px,21vw,300px); }
-  .ed-banner h1 { font-size:clamp(40px,4.1vw,56px); letter-spacing:-.025em; }
-  .ed-banner p { font-size:20px; margin-top:14px; }
+  .ed-banner h1 { font-size:var(--page-title); letter-spacing:-.025em; }
+  .ed-banner p { font-size:18px; margin-top:14px; }
   .ed-banner .ed-social { gap:24px; }
   .ed-banner .ed-social a { width:52px; }
   .ed-news #portada { margin-block:48px var(--block-space); container-type:inline-size; }
@@ -267,13 +267,13 @@
   .ed-news #portada .ed-card { grid-template-columns:51% 1fr; gap:4%; align-items:center; }
   .ed-news #ed-current .ed-copy { min-height:0; gap:12px; font-size:16px; }
   #ed-current .ed-go { margin-top:.55em; }
-  #ed-current strong { font-size:clamp(24px,3cqw,36px); }
+  #ed-current strong { font-size:clamp(22px,2.65cqw,30px); }
   .ed-dots { top:calc(30.6cqw - 47px); left:14px; }
   .ed-dots button { width:34px; height:34px; }
 }
 @media(max-width:800px) {
-  .ed-article h1 { font-size:clamp(28px,6vw,36px); margin:21px 0 14px; }
-  .ed-article #articulo { font-size:17px; line-height:1.6; }
+  .ed-article h1 { font-size:clamp(26px,5.6vw,32px); margin:21px 0 14px; }
+  .ed-article #articulo { font-size:16px; line-height:1.65; }
   .ed-article .ed-meta { font-size:13px; gap:8px; }
   .ed-budget { padding:16px; }
   .ed-budget dl { font-size:15px; }

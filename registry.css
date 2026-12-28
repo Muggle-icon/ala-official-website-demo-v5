@@ -72,7 +72,7 @@
     linear-gradient(147deg,#081976,#173cff 50%,#3569ff);
 }
 .install h2 { font-size:var(--section-title); line-height:1.2; }
-.install p { font-size:18px; color:#e2ebff; margin:.76em 0 1.88em; }
+.install p { font-size:16px; color:#e2ebff; margin:.76em 0 1.88em; }
 .install-stores { display:flex; gap:1.2em; justify-content:center; }
 .install-stores a { color:#1e1f22; width:10em; gap:.6em; padding:0; text-decoration:none; }
 .install-stores img { width:1.12em; height:1.2em; object-fit:contain; transition:transform .22s; }
