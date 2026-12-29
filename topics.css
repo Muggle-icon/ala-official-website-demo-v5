@@ -73,9 +73,13 @@
   background:url(assets/ayuda-3.webp) 50% 32.83% / 1200% auto no-repeat;
 }
 .topic-contact > span { color:#535966; line-height:1.5; font-size:.92em; }
-.topic-contact > b {
+.topic-contact > a {
   align-self:stretch; text-align:center; padding:.68em .3em; font-size:.88em; font-weight:500;
-  color:var(--ala); border:1px solid currentColor; border-radius:99px;
+  color:var(--ala); border:1px solid var(--ala); border-radius:99px;
+  transition:color .18s,background-color .18s,border-color .18s;
+}
+.topic-contact > a:focus-visible {
+  color:white; background-color:var(--ala); outline:2px solid var(--ala); outline-offset:3px;
 }
 .topic-help { padding-block: var(--block-space) }
 .topic-list { display: grid; align-content: start; gap: 1.2em }
@@ -161,7 +165,6 @@
   transition:color .21s,background-color .21s,transform .26s var(--ease-out);
 }
 .topic-text h3 { transition:color .2s; }
-.topic-contact { transition:border-color .2s,background-color .2s; }
 .topic-choices button:active,.topic-tools select:active,.topic-vote button:active,.shortcut:active { transform:scale(.976); }
 .topic-answer a { text-underline-offset:.18em; transition:color .2s; }
 @media(hover:hover) and (pointer:fine) {
@@ -173,7 +176,10 @@
   .shortcut:hover { color:var(--ala); background-color:#eef3ff; }
   .shortcut:hover i { border-color:var(--ala); }
   .topic-tools select:hover,.topic-choices button:not([aria-pressed=true]):hover { color:#0b2cdc; background-color:#eaf0ff; }
-  .topic-contact:hover { border-color:#22b353; background-color:#f3fcf6; }
+  .topic-contact > a:hover { color:white; background-color:var(--ala); }
+}
+.topic-contact > a:active {
+  color:white; background-color:#0b27bf; border-color:#0b27bf; transition-duration:0s;
 }
 /* A single link covers the lead story, including the image and title. */
 .blog-feature {

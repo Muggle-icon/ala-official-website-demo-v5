@@ -141,11 +141,11 @@
     <div class="topic-aside">
       <h2>Respuestas a las <span>preguntas frecuentes</span></h2>
       <a class="topic-link cta-pill" href="./ayuda/">Centro de ayuda ${arrow}</a>
-      <a class="topic-contact" aria-label="Hablar por WhatsApp" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">
+      <div class="topic-contact">
         <i aria-hidden="true"></i><strong>¿Te queda alguna duda?</strong>
         <span>Escríbenos y te ayudamos con tu solicitud o tus pagos.</span>
-        <b>Hablar por WhatsApp</b>
-      </a>
+        <a href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+      </div>
     </div><div class="topic-list"></div>`
     : '<h2>Explora por <span>tema</span></h2><div class="topic-list"></div>';
   const list = helpBox.querySelector('.topic-list');
