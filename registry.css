@@ -1,10 +1,9 @@
 /* The certificate and logos use the original registration artwork. */
-.registry {
-  background: radial-gradient(ellipse at 102% 88%,#e7ccfa,transparent 27%),
-              radial-gradient(ellipse at 77% 83%,#58a2ff,transparent 48%),
-              radial-gradient(ellipse at -5% 97%,#9668de,transparent 38%),
-              linear-gradient(153deg,#08186d,#1331eb 43%,#224aff 76%);
-  color:white; font-size:16px; padding-top:var(--block-space);
+.registry { color:white; font-size:16px; }
+.registry-main {
+  display:flow-root;
+  background:#173cff url(assets/bg-registry.webp?v=086a3c390a) center / 100% 100% no-repeat;
+  padding-top:var(--block-space);
 }
 .registry *, .install * { box-sizing:border-box; }
 .registry :is(h2,h3,p), .install h2 { margin:0; }
@@ -68,8 +67,7 @@
 .registry .registry-help a > span { font-size:.91em; }
 .install {
   text-align:center; padding:var(--block-space) 5% 0; overflow:hidden; font-size:16px; color:white;
-  background:radial-gradient(ellipse at 108% 120%,#f8cff2 0,#70a9ff 26%,transparent 68%),
-    linear-gradient(147deg,#081976,#173cff 50%,#3569ff);
+  background:#173cff url(assets/bg-install.webp?v=00b878cdd9) center / 100% 100% no-repeat;
 }
 .install h2 { font-size:var(--section-title); line-height:1.2; }
 .install p { font-size:16px; color:#e2ebff; margin:.76em 0 1.88em; }
@@ -113,7 +111,8 @@
   .registry-license button[data-copy] { font-size:1.15vw; width:33%; }
 }
 @media(max-width:800px) {
-  .registry,.install { font-size:16px; padding-top:4.2em; }
+  .registry,.install { font-size:16px; }
+  .registry-main,.install { padding-top:4.2em; }
   .registry-intro { grid-template-columns:1fr; gap:2.6em; }
   .registry-intro h2,.install h2 { font-size:var(--section-title); line-height:1.08; }
   .registry-intro p { margin:1.18em 0 1.6em; line-height:1.4; }

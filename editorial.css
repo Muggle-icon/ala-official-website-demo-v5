@@ -49,14 +49,9 @@
 
 /* Press coverage */
 .ed-banner {
-  position:relative; isolation:isolate; background:#173cff;
+  background:#173cff url(assets/news-sky.webp?v=42ad2e6489) center / 100% 100% no-repeat;
   color:white; display:flex; align-items:center; justify-content:space-between;
   padding:0 8.3333%; min-height:28.125vw;
-}
-.ed-banner::before {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:url(assets/news-sky.webp) center / 100% 100% no-repeat;
-  filter:saturate(1.39);
 }
 .ed-banner h1,.ed-news #novedades h2 { font-size:5vw }
 .ed-banner p { margin-top:1.25vw; font-size:1.6667vw }

@@ -11,8 +11,7 @@
   color: white;
   padding: 110em 0 57em;
   margin-bottom: 38em;
-  background: radial-gradient(ellipse at 103% 112%, #fbd3f6 0, #4082ff 34%, transparent 64%),
-              linear-gradient(152deg,#081972 0%,#1233e5 37%,#1744ff 70%,#265aff);
+  background: #173cff url(assets/bg-reviews.webp?v=fca5a1012a) center / 100% 100% no-repeat;
 }
 .ac-head {
   margin: 0 var(--gutter);
