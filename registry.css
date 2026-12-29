@@ -23,7 +23,6 @@
 .registry-license {
   position:relative; width:100%; aspect-ratio:646/389; border-radius:8% / 13.4%;
   background:url(assets/index-6.webp) 87.91% 12.7% / 297.214% auto no-repeat;
-  transition:transform .3s var(--ease-out);
 }
 .registry-license button[data-copy] {
   position:absolute; top:7%; right:4%; width:25%; height:14%;
@@ -49,7 +48,7 @@
 .registry-card p { color:#545761; line-height:1.33; font-size:14px; margin:.9em 0 1.25em; }
 .registry :is(.registry-card,.registry-help a) > span {
   display:flex; align-items:center; gap:.32em; font-size:14px; color:var(--ala); margin-top:auto;
-  text-decoration:underline; text-underline-offset:.16em; transition:text-underline-offset .2s;
+  width:fit-content; max-width:100%; transition:color .2s;
 }
 .registry-help {
   display:grid; grid-template-columns:1fr 1fr;
@@ -59,7 +58,7 @@
 .registry-help a+a { border-left:1px solid #dfe2ea; padding:0 0 0 11.6em; }
 .registry-help a::before {
   content:""; position:absolute; width:2.4em; height:2.4em; left:0; top:0; border-radius:50%;
-  background:url(assets/index-6.webp) -8em -57.51em / 96em auto; transition:transform .25s var(--ease-out);
+  background:url(assets/index-6.webp) -8em -57.51em / 96em auto;
 }
 .registry-help a+a::before { left:8em; background-position-x:-56em; }
 .registry-help h3 { font-size:1.2em; }
@@ -73,7 +72,7 @@
 .install p { font-size:16px; color:#e2ebff; margin:.76em 0 1.88em; }
 .install-stores { display:flex; gap:1.2em; justify-content:center; }
 .install-stores a { color:#1e1f22; width:10em; gap:.6em; padding:0; text-decoration:none; }
-.install-stores img { width:1.12em; height:1.2em; object-fit:contain; transition:transform .22s; }
+.install-stores img { width:1.12em; height:1.2em; object-fit:contain; }
 .install-stores a+a img { filter:brightness(0); }
 .install-phone {
   width:32em; height:23em; margin:4em auto 0;
@@ -81,18 +80,12 @@
   clip-path:polygon(13.65% 100%,13.65% 26.5%,14% 22.6%,14.8% 19%,16% 16.3%,17.3% 14.5%,
     19.2% 12.8%,21.5% 11%,24.4% 9.3%,26.7% 8.95%,29.6% 9.3%,32.4% 10.25%,70.8% 25.86%,
     73.9% 27.6%,76.14% 29.6%,78.2% 32%,79.6% 34.7%,81% 37.6%,82% 40.9%,82.8% 44.4%,83.4% 50%,83.4% 100%);
-  transition:scale .45s var(--ease-out);
 }
 @media(hover:hover) and (pointer:fine) {
-  .registry-intro a:hover,.install-stores a:hover { background:#e7efff; transform:translateY(-2px); }
-  .registry-license:hover { transform:translateY(-3px); }
-  .registry-license button[data-copy]:hover { background:#173cff; color:white; }
-  .registry a.registry-card:hover { transform:translateY(-.3em); background:white; }
+  .registry-intro a:hover,.install-stores a:hover { background-color:#e7efff; }
+  .registry-license button[data-copy]:hover { background-color:#173cff; background-image:none; color:white; }
   .registry-card:hover h3,.registry-help a:hover h3 { color:var(--ala); }
-  .registry :is(.registry-card,.registry-help a):hover > span { text-underline-offset:.3em; }
-  .registry a:hover span .inline-arrow { transform:translateX(.22em); }
-  .registry-help a:hover::before,.install-stores a:hover img { transform:scale(1.12); }
-  .install:has(a:hover) .install-phone { scale:1.035; transform-origin:50% 100%; }
+  .registry :is(.registry-card,.registry-help a) > span:hover { color:#0b27bf; }
 }
 .registry-intro a:active,.install-stores a:active,.registry .registry-card:active { transform:scale(.98); }
 @media(max-width:1240px) {

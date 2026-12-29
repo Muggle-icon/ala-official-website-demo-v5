@@ -34,7 +34,7 @@
 .ala-footer .ft-legal a::after {
   content:"";display:inline-block;width:.4em;height:.4em;
   border-top:1px solid;border-right:1px solid;margin-left:.78em;vertical-align:.11em;
-  transform:rotate(45deg);transition:transform .23s var(--ease-out);
+  transform:rotate(45deg);
 }
 .ala-footer .ft-register {
   border-top:1px solid #56575a;margin-top:clamp(44px,3.35vw,66px);
@@ -61,9 +61,8 @@
 .ala-footer .ft-mexico {background-position:-716px -949px;}
 @media(hover:hover) and (pointer:fine) {
   .ala-footer a:hover {color:#9dc2ff;text-decoration-color:currentColor;}
-  .ala-footer :is(.ft-register p a,.ft-support,.ft-user a):hover {color:white;text-decoration-color:#86aeff;text-decoration-thickness:2px;}
-  .ala-footer .ft-legal a:hover::after {transform:translateX(4px) rotate(45deg);}
-  .ala-footer :is(.ft-home,.ft-mark):hover {transform:translateY(-3px) scale(1.05);}
+  .ala-footer :is(.ft-register p a,.ft-support,.ft-user a):hover {color:white;text-decoration-color:#86aeff;}
+  .ala-footer :is(.ft-home,.ft-mark):hover {filter:brightness(1.15);}
   .ala-footer .ft-social a:hover {filter:brightness(1.55);}
 }
 .ala-footer a:active {color:#7e9fff;}

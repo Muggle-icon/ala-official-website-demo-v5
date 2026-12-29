@@ -86,17 +86,17 @@
   transition: stroke .15s, transform .15s;
 }
 .amount-graphic:has(.down:not(:disabled):hover) .less-icon,
-.amount-graphic:has(.up:not(:disabled):hover) .more-icon { stroke: var(--ala); transform: scale(1.11); }
+.amount-graphic:has(.up:not(:disabled):hover) .more-icon { stroke: var(--ala); }
 .amount-graphic:has(.down:active) .less-icon,
 .amount-graphic:has(.up:active) .more-icon { transform: scale(.86); }
 .amount-graphic:has(.down:disabled) .less-icon,
 .amount-graphic:has(.up:disabled) .more-icon { opacity: .32; }
 .amount-graphic button:disabled { cursor: default; }
 .knob-face { transition: transform .2s; }
-.amount-graphic:not([data-moving]):has(:is(input,.drag-bubble):hover) .knob-face { transform: scale(1.025); }
+.amount-graphic:has(:is(input,.drag-bubble):hover) .knob-face circle:first-child { stroke: var(--ala); }
 .amount-graphic[data-moving] .knob-face { transform: scale(.955); }
 .amount-graphic #hint { transition: opacity .22s; }
-.amount-graphic:is(:hover,:focus-within,[data-used]) #hint { opacity: 0; }
+.amount-graphic:is(:focus-within,[data-used]) #hint { opacity: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media(min-width:801px) and (max-width:1140px) {
   .reason-copy { padding-inline: 4%; }

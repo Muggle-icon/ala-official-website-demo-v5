@@ -48,7 +48,7 @@
 .ala-place button {
   display:block;position:relative;width:100%;height:100%;border-radius:100%;
   background-image:url(assets/index-2.webp); background-size:3000% auto;
-  transition:box-shadow .18s;
+  transition:filter .18s;
   box-shadow:0 0 0 .1cqw white;
 }
 .ala-place:focus-within {z-index:2;}
@@ -98,7 +98,7 @@
 #solicitud .ala-phone {
   position:relative; width:100%;aspect-ratio:854/900;background-image:url(assets/index-5.webp);border-radius:5%;
   background-position:12.4765% 63.344%;background-size:224.8244% auto;background-repeat:no-repeat;
-  container-type:inline-size;transition:transform .3s, box-shadow .25s;
+  container-type:inline-size;transition:transform .3s, filter .2s;
 }
 .ala-mobile-frame {display:block;position:absolute;inset:14% 29.6% 12%;overflow:hidden;}
 .ala-mobile-frame:has(.ala-phone-card:not([hidden])) {background:linear-gradient(transparent,white 15%);}
@@ -128,22 +128,17 @@
   transition:color .2s,text-decoration-color .2s;
 }
 @media (hover:hover) and (pointer:fine) {
-  .ala-place:hover {z-index:2;}
-  .ala-place button:hover {
-    box-shadow:0 0 0 2px white,0 0 0 4px var(--ala);
-  }
-  #solicitud .ala-phone:hover {transform:translateY(-.25cqw);box-shadow:inset 0 0 0 2px #173cff36;}
+  .ala-place button:hover {filter:brightness(1.1);}
+  #solicitud .ala-phone:hover {filter:brightness(.97);}
   #solicitud .ala-step-item:has(button:hover,p:hover) button {color:var(--ala);}
   .ala-step-item:has(button:hover,p:hover) p {color:#242e50;}
-  .ala-step-item:has(button:hover,p:hover) button b {transform:scale(1.1);}
   .ala-step-item:has(button:hover,p:hover) button[aria-pressed=false] b {
-    background:#dee6ff;color:var(--ala);
+    background-color:#dee6ff;color:var(--ala);
   }
-  .ala-step-links a:last-child:hover {color:#0a228d;text-decoration-thickness:2px;}
+  .ala-step-links a:last-child:hover {color:#0a228d;text-decoration:underline;}
 }
-@media (hover:hover) and (pointer:fine) and (min-width:801px) {
-  .ala-place.ala-extra:not(.ala-chosen):is(:hover,:focus-within) .ala-quote {display:block;}
-  .ala-place.ala-extra .ala-quote:before {content:"";position:absolute;inset:0 -2cqw -1cqw;}
+@media (min-width:801px) {
+  .ala-place.ala-extra:has(button:focus-visible) .ala-quote {display:block;}
 }
 #solicitud .ala-phone:active {transform:scale(.986);}
 #solicitud .ala-step-item button:active b {transform:scale(.92);}

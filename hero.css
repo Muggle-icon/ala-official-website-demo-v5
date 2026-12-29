@@ -25,7 +25,7 @@
   display: flex; width: fit-content; gap: .4em; align-items: center;
   font-size: clamp(14px,.255em,16px); transition: color .2s;
 }
-.cover-check svg { width: 1.3em; height: 1.3em; transition: transform .3s; }
+.cover-check svg { width: 1.3em; height: 1.3em; }
 .cover-copy h1 { font-size: calc(1em * var(--heading-scale)); line-height: 1.09; font-weight: 760; margin: .32em 0 0; white-space: nowrap; letter-spacing: -.02em; }
 .cover-copy h1 span { display: inline-block; margin-top: .16em; color: var(--ala); }
 .cover-copy p { color:#525e73; margin: 1em 0 1.7em; font-size:clamp(15px,.34em,16px); line-height:1.5; }
@@ -36,7 +36,7 @@
   border-radius: 99px; width: max(130px,11em); height: max(44px,3.2em);
   transition: transform .23s, background .23s;
 }
-.cover-download img { width: 1.1em; height: 1.2em; object-fit: contain; transition: transform .26s; }
+.cover-download img { width: 1.1em; height: 1.2em; object-fit: contain; }
 .cover-photo {
   width: min(50%,94cqh); aspect-ratio: 1;
   position: absolute; bottom: 0;
@@ -70,9 +70,7 @@
 }
 .cover-portrait a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .cover-check:is(:hover,:focus-visible) { color: var(--ala); }
-.cover-check:is(:hover,:focus-visible) svg { transform: scale(1.12) rotate(-8deg); }
-.cover-download a:is(:hover,:focus-visible) { transform: translateY(-2px); background: #0926c8; }
-.cover-download a:is(:hover,:focus-visible) img { transform: scale(1.1); }
+.cover-download a:is(:hover,:focus-visible) { background-color: #0926c8; }
 .cover-ala a:active { transform: scale(.975); }
 @media(max-height:600px), (max-width:960px) {
   .cover-copy { margin-left: max(5%,50% - 95cqh); }
@@ -120,9 +118,6 @@
 
 /* Only the benefit illustrations float. */
 @media (prefers-reduced-motion:no-preference) {
-  .benefit-art {
-    transition: transform .55s cubic-bezier(.2,.7,.2,1);
-  }
   .benefit.entered .benefit-art {
     animation: art-float 5s ease-in-out infinite;
   }
@@ -130,13 +125,7 @@
     0%,3%,97%,100% { translate: 0 0; }
     47%,53% { translate: 0 -1.65%; }
   }
-  .benefit.entered .benefit-art:focus-visible {
+  .benefit.entered .benefit-art:is(:hover,:focus-visible) {
     animation-play-state: paused;
-  }
-}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .benefit.entered .benefit-art:hover {
-    animation-play-state: paused;
-    transform: perspective(1200px) translateY(-6px) rotateY(-5deg);
   }
 }

@@ -78,7 +78,7 @@
 }
 .ac-copy h3 { font: 400 max(18px,32em)/1.35 Roboto,sans-serif; margin: 1.35em 0 0; }
 .ac-meta { margin-top: auto; font-size: max(12px,20em); color: #ffffffcf; line-height: 1.8; }
-.ac-meta span { text-decoration: underline; }
+.ac-meta span { transition:color .2s; }
 .ac-cover { width: 577em; height: 100%; border-radius: 24em; background: url(assets/index-7.webp) -906em -368em / 1920em auto; }
 .ac-story[data-card="2"] .ac-cover,
 .ac-story[data-card="3"] .ac-cover { background: url(assets/noticias-3.webp) 26.667% 24.624% / auto 487.5%; }
@@ -113,8 +113,8 @@
 .ac-status { position:absolute; clip-path:inset(50%); height:1px; width:1px; overflow:hidden; }
 :is(#medios,#opiniones) :focus-visible { outline: 3px solid #ffbc35; outline-offset: -3px; }
 @media (hover:hover) {
-  #opiniones .ac-controls button:hover { background:#ffffff65; }
-  .ac-controls button:hover { transform:scale(1.07); background:#173cff; }
+  #opiniones .ac-controls button:hover { background-color:#ffffff65; }
+  .ac-controls button:hover { background-color:#173cff; }
 
 }
 .ac-controls button:active { transform:scale(.94); }
@@ -147,14 +147,12 @@
   .ac-controls button, .ac-more, .ac-more span { transition: none; }
 }
 
-/* The photograph and the source link respond without shifting the rail. */
-.ac-cover,.ac-stars,.ac-avatar { transition: transform .42s var(--ease-out); }
-.ac-meta span { text-underline-offset:.16em; transition:color .2s,text-underline-offset .25s; }
-.ac-story a { transition: filter .22s; }
+.ac-stars { transition:transform .2s,filter .2s; }
+.ac-story a { transition:filter .22s; }
+.ac-story a:focus-visible .ac-meta span { color:#fff; }
 @media(hover:hover) and (pointer:fine) {
-  .ac-story a:is(:hover,:focus-visible) .ac-cover { transform: scale(1.025); }
-  .ac-story a:is(:hover,:focus-visible) .ac-meta span { color:#fff; text-underline-offset:.28em; }
-  .ac-stars:hover,.ac-review:hover .ac-avatar { transform:scale(1.055); }
+  .ac-meta span:hover { color:#fff; }
+  .ac-stars:hover { filter:brightness(1.08); }
 }
 .ac-story a:active { filter:brightness(.93); }
 .ac-stars:active { transform:scale(.97); }

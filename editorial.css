@@ -22,26 +22,18 @@
 .ed-social .ed-tiktok { background-position-x:91.2281% }
 .ed-page .ed-go, .ed-page .ed-back, .ed-page .ed-guide {
   display:inline-flex; align-items:center; gap:.35em; color:var(--ala); width:fit-content;
-  background:linear-gradient(currentColor,currentColor) left bottom/0% 1px no-repeat;
-  transition:background-size .3s var(--ed-ease),color .18s;
+  transition:color .18s;
 }
-.ed-page .inline-arrow { transition:translate .25s var(--ed-ease) }
-.ed-page a:hover > .inline-arrow { transform:none }
 .ed-page .ed-back .inline-arrow { rotate:180deg }
 .ed-guide .inline-arrow { rotate:-45deg }
 .ed-thumb,.ed-photo { display:block; overflow:hidden; isolation:isolate }
-.ed-thumb i,.ed-photo i { display:block; width:100%; height:100%; transition:transform .5s var(--ed-ease) }
+.ed-thumb i,.ed-photo i { display:block; width:100%; height:100% }
 .ed-related h3,.ed-copy strong { transition:color .2s }
 .ed-card, .ed-related a, .ed-share button { transition:transform .2s, color .2s }
 @media (hover:hover) and (pointer:fine) {
-  .ed-social a:hover { transform:translateY(-3px); filter:brightness(1.4) }
+  .ed-social a:hover { filter:brightness(1.4) }
   .ed-page :is(.ed-card,.ed-related a):hover :is(strong,h3),.ed-share button:hover { color:var(--ala) }
-  .ed-page :is(.ed-card,.ed-related a):hover :is(.ed-photo,.ed-thumb) i { transform:scale(1.055) }
-  .ed-page :is(.ed-card,.ed-related a):hover .ed-go,
-  .ed-page :is(.ed-go,.ed-back,.ed-guide):hover { background-size:100% 1px; color:#0b27bf }
-  .ed-page :is(.ed-card,.ed-related a,.ed-go):hover .inline-arrow { translate:3px 0 }
-  .ed-page .ed-back:hover .inline-arrow { translate:-3px }
-  .ed-guide:hover .inline-arrow { translate:2px -2px }
+  .ed-page :is(.ed-go,.ed-back,.ed-guide):hover { color:#0b27bf }
 }
 .ed-page :is(.ed-card,.ed-related a,.ed-share button):active { transform:translateY(2px); transition-duration:.09s }
 .ed-social a:active { transform:scale(.94) }
@@ -88,7 +80,7 @@
   outline:1px solid #ffffffb0; transition:width .23s var(--ed-ease), background-color .2s;
 }
 .ed-dots button[aria-pressed=true]::before { width:100%; background:var(--ala) }
-.ed-dots button:hover::before { background:#365fff }
+.ed-dots button:hover::before { background-color:#365fff }
 .ed-dots button:active::before { transform:scale(.89) }
 .ed-summary { border:0; border-radius:24px; padding:0; max-width:min(90vw,620px); color:#151927 }
 .ed-summary[open],.ed-news #archivo:not([hidden]) { animation:ed-in .3s var(--ed-ease) }
@@ -104,7 +96,7 @@
 }
 .ed-summary form button::before,.ed-summary form button::after { content:""; width:20px; height:2px; grid-area:1/1; background:currentColor; rotate:45deg }
 .ed-summary form button::after { rotate:-45deg }
-.ed-summary form button:hover { color:white; background:var(--ala) }
+.ed-summary form button:hover { color:white; background-color:var(--ala) }
 .ed-summary form button:active { scale:.95 }
 
 /* Budget article */
@@ -132,7 +124,7 @@
 .ed-article #articulo h2 { margin:1em 0 .4em; font-size:1.333em; line-height:1.1 }
 .ed-article #articulo section { scroll-margin-top:32px }
 .ed-article #articulo section:target h2 { color:var(--ala) }
-.ed-page .ed-guide { margin-top:1.1em; font-size:.85em; text-decoration:underline; text-underline-offset:2px }
+.ed-page .ed-guide { margin-top:1.1em; font-size:.85em; text-decoration:underline; text-underline-offset:.18em }
 .ed-budget { margin:1em 0; padding:2.083vw 2.083vw 3.125vw; background:#f5f7ff; border-radius:1.25vw }
 .ed-budget>div:first-child { display:flex; justify-content:space-between; font-size:1.15em }
 .ed-budget strong,.ed-budget dd { font-size:1.25em; font-weight:700 }
@@ -142,7 +134,7 @@
 .ed-budget :is(i,dl>div):nth-child(3) { --color:#ff935c; flex:1 }
 .ed-budget :is(i,dl>div):nth-child(4) { --color:#15a68e; flex:2 }
 .ed-bars i,.ed-budget dt::before { background:var(--color) }
-.ed-bars i { border-radius:.22em; transition:scale .2s, opacity .2s }
+.ed-bars i { border-radius:.22em; transition:filter .2s }
 .ed-budget dl > div { transition:color .2s }
 @media(hover:hover) and (pointer:fine) {
   .ed-budget dl > div:hover { color:var(--color) }
@@ -150,7 +142,7 @@
   .ed-budget:has(dl div:nth-child(1):hover) i:nth-child(1),
   .ed-budget:has(dl div:nth-child(2):hover) i:nth-child(2),
   .ed-budget:has(dl div:nth-child(3):hover) i:nth-child(3),
-  .ed-budget:has(dl div:nth-child(4):hover) i:nth-child(4) { scale:1 1.18 }
+  .ed-budget:has(dl div:nth-child(4):hover) i:nth-child(4) { filter:brightness(.84) }
 }
 .ed-budget dl { display:grid; grid-template-columns:repeat(4,auto); gap:.7em; font-weight:500 }
 .ed-budget dt { color:#384151 }

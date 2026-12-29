@@ -29,7 +29,7 @@
   color: var(--ala); border-radius: 10em; border: 1px solid currentColor;
   transition: background-color .2s, color .2s;
 }
-.topic-choices button:hover { background: #f1f4ff }
+.topic-choices button:hover { background-color: #f1f4ff }
 .topic-choices button[aria-pressed=true] { background: var(--ala); color: white; border-color: var(--ala) }
 .topic-panel .topic-link { display:flex; margin:2.4em auto 0; }
 .topic-home-blog { padding-block: 2.5em var(--block-space) }
@@ -43,7 +43,7 @@
 }
 @keyframes topic-enter { from { opacity: 0; transform: translateY(.65em) } }
 .topic-photo { position: relative; overflow: hidden; aspect-ratio: 516/313 }
-.topic-photo > span { display: block; position: absolute; inset: 0; transition: transform .45s cubic-bezier(.2,.6,.3,1) }
+.topic-photo > span { display: block; position: absolute; inset: 0 }
 .topic-photo img { position: absolute; max-width: none; height: auto }
 .topic-text {
   flex: 1; display: flex; flex-direction: column; padding: 1.2em; gap: .6em; min-height: 12.1em;
@@ -53,10 +53,7 @@
 .topic-text p { color: #575c66; line-height: 1.53 }
 .topic-meta { display: flex; justify-content: space-between; margin-top: auto; align-items: center; color: var(--ala) }
 .topic-meta small { color: #626366; font-size: 13px; padding-right: 0 }
-.topic-meta > span { display:inline-flex; align-items:center; gap:.32em; }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .topic-photo:hover > span { transform:scale(1.035); }
-}
+.topic-meta > span { display:inline-flex; align-items:center; gap:.32em; transition:color .2s; }
 @media (hover:hover) {
   .topic-panel .topic-question:hover { color: var(--ala) }
 }
@@ -109,7 +106,7 @@
   background: white; color: #1535b8; width: 6.66em; min-height: 2.66em;
   border-radius: .67em; font-size: .9em; transition: color .18s,background-color .18s;
 }
-.topic-vote button:hover, .topic-vote button[aria-pressed=true] { background: #1535b8; color: white }
+.topic-vote button:hover, .topic-vote button[aria-pressed=true] { background-color: #1535b8; color: white }
 .topic-vote span { color: #1535b8; font-size: .85em }
 .topic-help .topic-entry { padding-inline: 3.2em }
 .topic-help .topic-answer p { font-size: 1em; color: #1e1f22 }
@@ -158,25 +155,25 @@
 .shortcut i {
   display:block; flex:none; width:.52em; height:.52em; margin-right:.23em;
   border:solid #636365; border-width:.1em .1em 0 0; transform:rotate(45deg);
-  transition: transform .3s var(--ease-out),border-color .2s;
+  transition:border-color .2s;
 }
-.topic-tools select,.topic-text h3,.topic-contact,.topic-choices button,.topic-vote button {
+.topic-tools select,.topic-choices button,.topic-vote button {
   transition:color .21s,background-color .21s,transform .26s var(--ease-out);
 }
-.topic-contact { transition:transform .27s var(--ease-out),box-shadow .27s; }
+.topic-text h3 { transition:color .2s; }
+.topic-contact { transition:border-color .2s,background-color .2s; }
 .topic-choices button:active,.topic-tools select:active,.topic-vote button:active,.shortcut:active { transform:scale(.976); }
-.topic-answer a { text-underline-offset:.15em; transition:text-underline-offset .2s; }
+.topic-answer a { text-underline-offset:.18em; transition:color .2s; }
 @media(hover:hover) and (pointer:fine) {
   .topic-home-blog .topic-post:hover h3 { color:var(--ala); }
-  .topic-home-blog .topic-link:hover,
-  .topic-home-blog .topic-link:hover .cta-icon { transform:none; }
-  .topic-entry:has(.topic-question:hover) { background:#f5f7ff; border-color:#d5deff; }
+  .topic-meta > span:hover { color:#0b27bf; }
+  .topic-entry:has(.topic-question:hover) { background-color:#f5f7ff; border-color:#d5deff; }
   .topic-entry .topic-question:active { color:#1025ac; }
-  .topic-answer a:hover { text-underline-offset:.28em; }
-  .shortcut:hover { color:var(--ala); background:#eef3ff; transform:translateY(-3px); }
-  .shortcut:hover i { border-color:var(--ala); transform:translateX(.15em) rotate(45deg); }
-  .topic-tools select:hover,.topic-choices button:not([aria-pressed=true]):hover { color:#0b2cdc; background:#eaf0ff; }
-  .topic-contact:hover { transform:translateY(-3px); box-shadow:0 0 0 1.5px #22b353; }
+  .topic-answer a:hover { color:#0b27bf; }
+  .shortcut:hover { color:var(--ala); background-color:#eef3ff; }
+  .shortcut:hover i { border-color:var(--ala); }
+  .topic-tools select:hover,.topic-choices button:not([aria-pressed=true]):hover { color:#0b2cdc; background-color:#eaf0ff; }
+  .topic-contact:hover { border-color:#22b353; background-color:#f3fcf6; }
 }
 /* A single link covers the lead story, including the image and title. */
 .blog-feature {
@@ -189,7 +186,6 @@
   position:absolute; inset:0; z-index:-1;
   --shade:linear-gradient(90deg,rgb(0 0 0 / 50%),transparent 44%);
   background:var(--shade),url(assets/blog-microcreditos.webp) center / cover no-repeat;
-  transition:scale .45s var(--ease-out);
 }
 /* The 1600 × 630 composition leaves the left side clear for live text. */
 .feature-copy {
@@ -203,9 +199,6 @@
   max-width:10.25em; font-size:3.75cqi; line-height:1.13; text-wrap:wrap;
 }
 .feature-copy p { margin:0 0 4cqi; line-height:1.5; text-wrap:balance; }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-  .blog-feature:hover .feature-image { scale:1.015; }
-}
 @container (max-width:660px) {
   .feature-image {
     --shade:linear-gradient(transparent 62%,#181714);
@@ -228,7 +221,7 @@
 .chat-mark {
   display:block; margin:auto; width:clamp(60px,6vw,80px); aspect-ratio:1; border-radius:23%;
   background:url(assets/ayuda-3.webp) 50% 50% / 1200% auto no-repeat;
-  background-position-y:32.83%; transition:transform .34s var(--ease-out);
+  background-position-y:32.83%;
 }
 #whatsapp h2 { margin:.5em 0 0; font-size:var(--section-title); line-height:1.17; }
 #whatsapp p { color:#5c5d64; margin:1em auto 1.6em; line-height:1.55; }
@@ -237,6 +230,5 @@
   min-height:max(46px,3.2em); padding-inline:2.4em; font-size:max(15px,.83333em);
   font-weight:500; border-radius:4em; text-decoration:none; transition:transform .24s,background-color .2s;
 }
-#whatsapp:has(a:is(:hover,:focus-visible)) .chat-mark { transform:translateY(-3px) rotate(-4deg) scale(1.045); }
-.chat-start:hover { background:#097716; transform:translateY(-2px); }
+.chat-start:hover { background-color:#097716; }
 .chat-start:active { transform:scale(.975); }

@@ -124,7 +124,7 @@
 .slice-channel a::before {
   content: ''; width: 44px; height: 44px; flex: none;
   background: url(assets/nosotros-2.webp) -88px -44px / 1056px auto;
-  border-radius: 8px; transition: transform .25s var(--slice-ease),filter .2s;
+  border-radius: 8px;
 }
 .slice-channel a:nth-child(2)::before { background-position-x: -312px; }
 .slice-channel a:nth-child(3)::before { background-position-x: -535px; }
@@ -133,16 +133,14 @@
 
 .slice-recruit { padding: 40px 0 var(--block-space); text-align: center; font-size: 16px; color: #595a5e; }
 .slice-recruit .slice-link { color: var(--ala); text-decoration: underline; }
-.slice-recruit .slice-link::after { content: ''; display: inline-block; margin: 0 .38em .06em; width: .75em; height: .75em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; transform: rotate(-45deg); transition: translate .2s; }
+.slice-recruit .slice-link::after { content: ''; display: inline-block; margin: 0 .38em .06em; width: .75em; height: .75em; background: currentColor; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 12h16M13 5l7 7-7 7' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; transform: rotate(-45deg); }
 @media (hover:hover) {
-  #secciones a:hover { color: var(--ala); background: #e7edff; }
-  .slice-control:hover { color: var(--accent); transform: translateX(.18em); }
-  .slice-device a:hover { background: rgb(255 255 255 / .2); }
-  .slice-link:hover { color: #0826be; background: #e4eaff; text-decoration-color: transparent; }
-  .slice-rules .slice-link:hover { color: #a9d6ff; background: transparent; text-decoration-color: currentColor; }
-  .slice-channel a:hover strong { color: var(--ala); }
-  .slice-channel a:hover::before { transform: translateY(-3px); filter: saturate(2); }
-  .slice-recruit .slice-link:hover::after { translate: 2px -2px; }
+  #secciones a:hover { color: var(--ala); background-color: #e7edff; }
+  .slice-control:hover { color: var(--accent); }
+  .slice-device a:hover { background-color: rgb(255 255 255 / .2); }
+  .slice-link:hover { color: #0826be; text-decoration: underline; }
+  .slice-rules .slice-link:hover { color: #a9d6ff; background-color: transparent; text-decoration-color: currentColor; }
+  .slice-channel a:hover strong { color: var(--ala); text-decoration: underline; }
 }
 @media (max-width:1300px) {
   .slice-channel { grid-template-columns: 1fr 1fr; gap: 1.6em; }
@@ -203,7 +201,7 @@
 .slice-benefits h3 { font-size: clamp(18px,1.45vw,20px); }
 .slice-benefits p { margin-top: .45em; font-size: 16px; line-height:1.55; color: #595a5e; }
 .slice-benefits article::before,.slice-careers article::before {
-  content: ''; display: block; flex: none; transition: transform .32s var(--slice-ease);
+  content: ''; display: block; flex: none;
   background: var(--art) var(--x) var(--y) / var(--sheet) auto no-repeat;
 }
 .slice-benefits article::before {
@@ -228,12 +226,9 @@
 }
 .slice-careers article:nth-child(even)::before { --x: calc(-.531 * var(--sheet)); }
 .slice-careers article:nth-child(-n+2)::before { --art: url(assets/nosotros-7.webp); --y: calc(-.551 * var(--sheet)); }
-.slice-careers article h3 { transition: color .24s; }
-.slice-warnings article { transition: box-shadow .24s; }
+:is(.slice-careers,.slice-benefits,.slice-warnings) article h3 { transition: color .24s; }
 @media (hover:hover) {
-  .slice-careers article:hover h3 { color: #1436cf; }
-  .slice-warnings article:hover { box-shadow: inset 0 0 0 1px #dce4ff; }
-  :is(.slice-careers,.slice-benefits) article:hover::before { transform: translateY(-4px) scale(1.05); }
+  :is(.slice-careers,.slice-benefits,.slice-warnings) article:hover h3 { color: #1436cf; }
 }
 @media (max-width:940px) {
   .slice-benefits { gap: 24px 32px; }

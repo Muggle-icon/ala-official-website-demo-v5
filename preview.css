@@ -19,11 +19,11 @@
 body { margin: 0; background: white; }
 img { display: block; width: 100%; height: auto; }
 .panel { position: relative; }
-.tap { position: absolute; display: block; border-radius: 6px; transition: background .2s, box-shadow .2s, transform .2s; }
+.tap { position: absolute; display: block; border-radius: 6px; transition: background-color .2s, transform .2s; }
 .tap:focus-visible { outline: 3px solid #ffbc35; outline-offset: -3px; }
 .tap:active { transform: scale(.96); }
 @media (hover:hover) {
-  .tap:hover { background: rgb(23 60 255 / .045); box-shadow: inset 0 0 0 1.5px rgb(23 60 255 / .25); }
+  .tap:hover { background-color: rgb(23 60 255 / .045); }
 }
 
 /* ALA main navigation. The current mark belongs to the active link,
@@ -47,7 +47,7 @@ img { display: block; width: 100%; height: auto; }
 .ala-wordmark {
   width: clamp(98px,6vw,116px); min-height: 44px;
   display: grid; align-items: center; border-radius: 6px;
-  transition: transform .2s var(--ease);
+  transition: background-color .2s, transform .2s var(--ease);
 }
 .ala-wordmark:active { transform: scale(.97); }
 .nav-list {
@@ -55,20 +55,6 @@ img { display: block; width: 100%; height: auto; }
   display: flex; align-items: center;
   position: relative; isolation: isolate; gap: clamp(4px,.4vw,8px);
 }
-/* This layer travels only between links. On first entry it simply fades in. */
-.nav-list::before {
-  content: ""; position: absolute; left: 0; top: 0;
-  width: var(--surface-width,0); height: 100%;
-  transform: translateX(var(--surface-x,0px));
-  background-color: var(--hover); border-radius: 12px;
-  opacity: 0; z-index: -1; pointer-events: none;
-  transition: opacity .14s ease;
-}
-.nav-list.tracking::before {
-  opacity: 1;
-  transition: opacity .12s, transform .245s var(--ease), width .245s var(--ease), background-color .1s;
-}
-.nav-list.tracking:has(.nav-link:active)::before { background-color: var(--down); }
 .site-nav .nav-link {
   position: relative; display: flex; align-items: center; justify-content: center;
   padding: 0 clamp(12px,.91vw,15px);
@@ -86,12 +72,12 @@ img { display: block; width: 100%; height: auto; }
   transform: translateX(-50%); background: currentColor; pointer-events: none;
 }
 .site-nav .nav-link:active span { transform: translateY(1px) scale(.965); transition-duration: .075s; }
-.nav-list:not(.tracking) .nav-link:active { background: var(--down); }
+.nav-link:active { background: var(--down); }
 .nav-stores { display: flex; gap: clamp(10px,1.04vw,20px); align-items: center; justify-self: end; }
 .nav-stores a {
   width: clamp(38px,2.0833vw,40px); aspect-ratio: 1;
   display: grid; place-items: center; background: #03040a;
-  border-radius: 50%; transition: transform .2s var(--ease), box-shadow .2s, background-color .2s;
+  border-radius: 50%; transition: transform .2s var(--ease), background-color .2s;
 }
 .nav-stores img { width: 55%; }
 .nav-stores a:first-child img { translate: 4% 0; }
@@ -99,8 +85,8 @@ img { display: block; width: 100%; height: auto; }
 .nav-toggle, .nav-shortcuts { display: none; }
 @media (hover:hover) and (pointer:fine) {
   .site-nav .nav-link:hover { color: white; }
-  .nav-list:not(.tracking) .nav-link:hover:not(:active) { background-color: var(--hover); }
-  .nav-stores a:hover:not(:active) { transform: translateY(-2px); background: #10142c; box-shadow: 0 4px 10px #040e772b; }
+  .ala-wordmark:hover, .nav-link:hover:not(:active) { background-color: var(--hover); }
+  .nav-stores a:hover:not(:active) { background-color: #25305d; }
 }
 @media(min-width:1600px) and (min-height:900px) {
   :root { --bar: 72px; }
@@ -153,7 +139,6 @@ img { display: block; width: 100%; height: auto; }
     transition-delay: 0s;
   }
   .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
-  .nav-list::before { display: none; }
   .nav-panel .nav-link {
     color: #242731; height: 52px; font-size: 17px; font-weight: 480;
     border-radius: 9px; justify-content: space-between; padding: 0 12px;
@@ -165,10 +150,10 @@ img { display: block; width: 100%; height: auto; }
   .nav-panel .nav-link[aria-current] { background: #f1f5ff; color: var(--ala); }
   .nav-panel .nav-link[aria-current]::after { border-color: currentColor; }
   .nav-link[aria-current] span::after { left: 0; transform: none; width: 24px; bottom: -6px; }
-  .nav-panel .nav-link:is(:hover,:focus-visible,:active), .nav-panel .nav-list:not(.tracking) .nav-link:hover:not(:active) {
+  .nav-panel .nav-link:is(:hover,:focus-visible,:active) {
     color: var(--ala); background-color: #edf2ff;
   }
-  .nav-panel .nav-list:not(.tracking) .nav-link:active { background-color: #dce5ff; }
+  .nav-panel .nav-link:active { background-color: #dce5ff; }
   .nav-panel a:focus-visible { outline-color: var(--ala); outline-offset: -2px; }
   .nav-shortcuts { display: grid; border-top: 1px solid #e6eaf4; margin-top: 9px; padding-top: 9px; }
   .nav-shortcuts a { display: flex; align-items: center; min-height: 44px; padding: 5px 12px; color: #48536c; font-size: 14px; }

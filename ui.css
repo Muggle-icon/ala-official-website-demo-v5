@@ -2,7 +2,6 @@
 main :where(a,button,select,input) { -webkit-tap-highlight-color: transparent; }
 main :where(a,button,select):focus-visible { outline: 2px solid #173cff; outline-offset: 4px; }
 main [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
-.ala-wordmark:hover { transform: scale(1.045); }
 main .cta-pill {
   display: inline-flex; align-items: center; justify-content: center;
   gap: .6em; width: max-content; box-sizing: border-box; min-height: max(42px,3.2em);
@@ -16,27 +15,41 @@ main .cta-pill[hidden] { display:none; }
   display:grid; place-items:center; flex:none;
   width:1.6em; height:1.6em; border-radius:50%;
   color:white; background:var(--ala);
-  transition: background-color .23s, color .23s, transform .3s var(--ease-out);
+  transition: background-color .23s, color .23s;
 }
 .inline-arrow, .cta-icon::before {
   display:inline-block; flex:none; width:1.18em; height:1.18em;
   vertical-align:middle; background-color:currentColor;
   -webkit-mask: url(assets/arrow-right.svg) center / contain no-repeat;
   mask: url(assets/arrow-right.svg) center / contain no-repeat;
-  transition: transform .28s var(--ease-out);
 }
 .cta-icon::before { content:""; width:68%; height:68%; }
 main .cta-pill:focus-visible { background:var(--ala); color:white; }
 main .cta-pill:focus-visible .cta-icon { color:var(--ala); background:white; }
 @media (hover:hover) and (pointer:fine) {
-  main .cta-pill:hover { background:var(--ala); color:white; transform:translateY(-2px); }
-  main .cta-pill:hover .cta-icon { background:white; color:var(--ala); transform:translateX(.1em); }
-  main a:hover > .inline-arrow { transform:translateX(.18em); }
+  main .cta-pill:hover { background-color:var(--ala); color:white; }
+  main .cta-pill:hover .cta-icon { background-color:white; color:var(--ala); }
 }
 main .cta-pill:active { background:#0924bb; color:white; transform:scale(.975); transition-duration:.08s; }
 main .cta-pill:active .cta-icon { color:#0924bb; background:white; }
 main .tap { border:0; cursor:pointer; background: transparent; padding:0; box-shadow:none; }
-main .tap:hover { background:#173cff0c; box-shadow:none; }
+main .tap:hover { background-color:#173cff0c; }
+
+/* Keep the underline on the text, even when the pointer is over its arrow.
+   A card's picture, date and empty space are outside this target. */
+main :is(a,span):has(> .inline-arrow):focus-visible,
+main :is(a,button):focus-visible :is(span:has(> .inline-arrow),.ac-meta span),
+main .cover-check:focus-visible, main .channel-phone a:focus-visible {
+  text-decoration:underline 1px;
+  text-underline-offset:.18em;
+}
+@media (hover:hover) and (pointer:fine) {
+  main :is(a,span):has(> .inline-arrow):hover, main .ac-meta span:hover,
+  main .cover-check:hover, main .channel-phone a:hover {
+    text-decoration:underline 1px;
+    text-underline-offset:.18em;
+  }
+}
 @media(prefers-reduced-motion:reduce) {
   main *,main ::before,main ::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
 }
@@ -59,7 +72,7 @@ main .tap:hover { background:#173cff0c; box-shadow:none; }
 .channel-links { display:grid; gap:1em; }
 .channel-links > div { background:white; border-radius:1.33em; padding:1.45em; }
 .channel-links h3 { display:flex; gap:.7em; align-items:center; margin:0 0 .8em; font-size:1em; font-weight:550; }
-.channel-links svg { width:1.65em; height:1.65em; color:#1e1f22; flex:none; transition:transform .24s var(--ease-out); }
+.channel-links svg { width:1.65em; height:1.65em; color:#1e1f22; flex:none; transition:color .2s; }
 .channel-links a { display:flex; width:fit-content; color:inherit; text-decoration:none; align-items:center; transition:color .23s; }
 .channel-phone { margin:.94em 0 0 2.35em; }
 .channel-phone a { font-size:1.167em; font-weight:700; }
@@ -75,8 +88,7 @@ button[data-copy] svg { width:1.1em; height:1.1em; color:inherit; transition:tra
 .channel-online .inline-arrow { rotate:-45deg; width:1em; height:1em; margin-left:-.25em; }
 .channels a:is(:hover,:focus-visible), .channel-links .channel-phone button:is(:hover,:focus-visible) { color:var(--ala); }
 .channel-online a:hover { color:#0c239e; }
-.channel-online a:hover svg { transform:scale(1.09); color:var(--ala); }
-button[data-copy]:hover svg { transform:scale(1.15); }
+.channel-online a:hover svg { color:var(--ala); }
 button[data-copy]:active svg { transform:scale(.94); }
 @media(min-width:861px) and (max-width:1150px) {
   .channel-online a { font-size:clamp(15px,1.65vw,18px); }

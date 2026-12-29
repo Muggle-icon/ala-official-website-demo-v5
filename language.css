@@ -16,10 +16,12 @@ html:lang(zh) .language-switch::after { transform:translateX(100%); }
 }
 .language-switch button[aria-pressed=true] { color:var(--ala); cursor:default; }
 .language-switch button:focus-visible { outline-offset:0; }
+@media (hover:hover) and (pointer:fine) {
+  .language-switch button[aria-pressed=false]:hover { color:#c6e6ff; }
+}
 @media (prefers-reduced-motion:no-preference) {
   .language-switch::after { transition:transform .22s var(--ease); }
   .language-switch button { transition:color .2s, transform .18s var(--ease); }
-  .language-switch button[aria-pressed=false]:hover { transform:scale(1.07); }
   .language-switch button[aria-pressed=false]:active { transform:scale(.96); }
 }
 @media (min-width:861px) {
