@@ -24,13 +24,31 @@
 .benefit-art, .amount-wrap { width: 82%; margin-inline: auto; }
 .benefit-art {
   display: block;
+  position: relative;
   aspect-ratio: 800 / 560;
+}
+/* Keep the pointer target and the slider's controls on a stationary plane. */
+.benefit-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background-size: 240% auto;
   background-repeat: no-repeat;
 }
-.clock-art { background-image: url(assets/index-3.webp); background-position: 14.28571% 43.35%; }
-.plan-art { background-image: url(assets/index-4.webp); background-position: 14.28571% 7.3%; }
-.support-art { background-image: url(assets/index-4.webp); background-position: 85.71429% 82.3%; }
+.clock-art::before { background-image: url(assets/index-3.webp); background-position: 14.28571% 43.35%; }
+.plan-art::before { background-image: url(assets/index-4.webp); background-position: 14.28571% 7.3%; }
+.support-art::before { background-image: url(assets/index-4.webp); background-position: 85.71429% 82.3%; }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .benefit-art::before, .amount-graphic > svg {
+    transition: transform .5s cubic-bezier(.2,.7,.2,1);
+  }
+  .benefit-art[data-tilting]::before, .amount-graphic[data-tilting] > svg {
+    transform: perspective(1200px) rotateX(var(--pitch)) rotateY(var(--yaw));
+    transition-duration: .18s;
+  }
+  .amount-graphic[data-tilting] #hint { opacity: 0; }
+}
 #monto { scroll-margin-top: max(0px, calc(50svh - var(--bar) - var(--row-height) / 2)); }
 .amount-wrap { min-width: 0; }
 .amount-graphic {

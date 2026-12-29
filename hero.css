@@ -118,14 +118,14 @@
 
 /* Only the benefit illustrations float. */
 @media (prefers-reduced-motion:no-preference) {
-  .benefit.entered .benefit-art {
+  .benefit.entered .benefit-art::before {
     animation: art-float 5s ease-in-out infinite;
   }
   @keyframes art-float {
     0%,3%,97%,100% { translate: 0 0; }
     47%,53% { translate: 0 -1.65%; }
   }
-  .benefit.entered .benefit-art:is(:hover,:focus-visible) {
+  .benefit.entered .benefit-art:is(:hover,:focus-visible)::before {
     animation-play-state: paused;
   }
 }
