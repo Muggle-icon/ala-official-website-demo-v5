@@ -19,7 +19,7 @@
   border-radius: 50%; margin-left: .07em; background: linear-gradient(140deg,#ffba00 10%,#ff4aad 90%);
 }
 .topic-tools,.topic-choices { display: flex; align-items: center; gap: .65em; flex-wrap: wrap }
-.topic-tools,.topic-help > .topic-choices { margin: 2.4em 0 }
+.topic-tools { margin: 2.4em 0 }
 .topic-tools select {
   margin-left: auto; background: #f2f2f7; color: #626366; border: 0;
   padding: 0 .75em; border-radius: .66em; height: 2.67em; width: 12em; font-size: .9em;
@@ -81,7 +81,6 @@
 .topic-contact > a:focus-visible {
   color:white; background-color:var(--ala); outline:2px solid var(--ala); outline-offset:3px;
 }
-.topic-help { padding-block: var(--block-space) }
 .topic-list { display: grid; align-content: start; gap: 1.2em }
 .topic-entry {
   border-radius: 1.6em; padding-inline: 1.6em; border: 1px solid #e6e6e6;
@@ -112,9 +111,6 @@
 }
 .topic-vote button:hover, .topic-vote button[aria-pressed=true] { background-color: #1535b8; color: white }
 .topic-vote span { color: #1535b8; font-size: .85em }
-.topic-help .topic-entry { padding-inline: 3.2em }
-.topic-help .topic-answer p { font-size: 1em; color: #1e1f22 }
-.topic-help .topic-question { min-height: 4.2em }
 @media (max-width: 1100px) {
   .topic-panel { font-size: 16px; padding-inline: 5% }
   .topic-panel h2 { font-size: var(--section-title) }
@@ -130,10 +126,10 @@
   .topic-aside { padding-top: 0 }
   .topic-aside .topic-link { margin: 1.2em 0 0 }
   .topic-contact { display: none }
-  .topic-tools, .topic-help > .topic-choices { margin: 1.5em 0 }
+  .topic-tools { margin: 1.5em 0 }
   .topic-tools select { margin-left: 0 }
   .topic-choices button { font-size: .875em; padding-inline: .85em; min-height: 42px; height: auto }
-  .topic-entry, .topic-help .topic-entry { padding-inline: 1.1em; border-radius: 1.2em }
+  .topic-entry { padding-inline: 1.1em; border-radius: 1.2em }
   .topic-entry .topic-question { font-size: 1.07em; min-height: 3.7em; padding-block: 1em }
   .topic-list { gap: .8em }
   .topic-cards { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1em }
@@ -147,25 +143,11 @@
   .topic-panel *, .topic-panel *::after { animation: none !important; transition: none !important }
 }
 
-.topic-shortcuts { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:40px var(--gutter); }
-.shortcut {
-  display:flex; align-items:center; justify-content:space-between;
-  box-sizing:border-box; gap:1.1em; background:#f7f7f8; color:#111219;
-  padding:1.33em; min-height:6.6667em; border-radius:1em;
-  font-size:clamp(16px,1.2vw,17px); line-height:1.2; font-weight:660; text-decoration:none;
-  transition:color .2s,background-color .24s,transform .24s var(--ease-out);
-}
-.shortcut small { display:block; margin-bottom:.8em; font-size:.75em; font-weight:400; color:#252734; }
-.shortcut i {
-  display:block; flex:none; width:.52em; height:.52em; margin-right:.23em;
-  border:solid #636365; border-width:.1em .1em 0 0; transform:rotate(45deg);
-  transition:border-color .2s;
-}
 .topic-tools select,.topic-choices button,.topic-vote button {
   transition:color .21s,background-color .21s,transform .26s var(--ease-out);
 }
 .topic-text h3 { transition:color .2s; }
-.topic-choices button:active,.topic-tools select:active,.topic-vote button:active,.shortcut:active { transform:scale(.976); }
+.topic-choices button:active,.topic-tools select:active,.topic-vote button:active { transform:scale(.976); }
 .topic-answer a { text-underline-offset:.18em; transition:color .2s; }
 @media(hover:hover) and (pointer:fine) {
   .topic-home-blog .topic-post:hover h3 { color:var(--ala); }
@@ -173,8 +155,6 @@
   .topic-entry:has(.topic-question:hover) { background-color:#f5f7ff; border-color:#d5deff; }
   .topic-entry .topic-question:active { color:#1025ac; }
   .topic-answer a:hover { color:#0b27bf; }
-  .shortcut:hover { color:var(--ala); background-color:#eef3ff; }
-  .shortcut:hover i { border-color:var(--ala); }
   .topic-tools select:hover,.topic-choices button:not([aria-pressed=true]):hover { color:#0b2cdc; background-color:#eaf0ff; }
   .topic-contact > a:hover { color:white; background-color:var(--ala); }
 }
@@ -218,23 +198,4 @@
 }
 @media(max-width:800px) {
   .blog-feature { margin-bottom:0; }
-  .topic-shortcuts { grid-template-columns:1fr; gap:12px; padding:24px 5%; }
-  .shortcut { min-height:0; padding:1.15em; }
-  .shortcut small { margin-bottom:.45em; font-size:.85em; }
 }
-
-#whatsapp { padding:var(--block-space) 5%; text-align:center; background:#f6f8ff; color:#1f2024; font-size:clamp(16px,1.2vw,17px); }
-.chat-mark {
-  display:block; margin:auto; width:clamp(60px,6vw,80px); aspect-ratio:1; border-radius:23%;
-  background:url(assets/ayuda-3.webp) 50% 50% / 1200% auto no-repeat;
-  background-position-y:32.83%;
-}
-#whatsapp h2 { margin:.5em 0 0; font-size:var(--section-title); line-height:1.17; }
-#whatsapp p { color:#5c5d64; margin:1em auto 1.6em; line-height:1.55; }
-.chat-start {
-  display:inline-flex; background:#119519; color:white; align-items:center; justify-content:center;
-  min-height:max(46px,3.2em); padding-inline:2.4em; font-size:max(15px,.83333em);
-  font-weight:500; border-radius:4em; text-decoration:none; transition:transform .24s,background-color .2s;
-}
-.chat-start:hover { background-color:#097716; }
-.chat-start:active { transform:scale(.975); }

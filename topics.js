@@ -5,7 +5,7 @@
   const articleBox = document.getElementById('articulos');
   const helpBox = document.getElementById(home ? 'preguntas' : 'temas');
 
-  function choices(labels, name, change) {
+  function choices(labels, name, change, selected = 0) {
     const bar = document.createElement('div');
     bar.className = 'topic-choices';
     bar.role = 'group';
@@ -14,7 +14,7 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = text;
-      button.setAttribute('aria-pressed', i === 0);
+      button.setAttribute('aria-pressed', i === selected);
       button.addEventListener('click', () => {
         for (const item of bar.children) item.setAttribute('aria-pressed', item === button);
         change(i);
@@ -95,8 +95,7 @@
       expanded = false;
       rememberFilters();
       render();
-    }));
-    toolbar.querySelectorAll('button').forEach((button,i) => button.setAttribute('aria-pressed',i === category));
+    }, category));
     if (!home) {
       const select = document.createElement('select');
       select.setAttribute('aria-label','Ordenar artículos');
@@ -111,15 +110,23 @@
   }
 
   if (!helpBox) return;
-  const sections = [
-    ['Solicitud y depósito', [
-      ['¿Cuánto tiempo tarda la aprobación del préstamo?', 'Revisa el estado de tu solicitud en la pantalla principal de la app de ALA. Una vez aprobada tu solicitud, ALA procesará la transferencia de inmediato. Asegúrate de que la información de tu cuenta bancaria sea correcta para evitar errores en la transferencia.'],
-      ['¿Cuándo llegará el préstamo a mi cuenta bancaria?', 'Después de la aprobación, la transferencia suele reflejarse en tu cuenta bancaria en aproximadamente 5 minutos. El tiempo final depende de tu banco.'],
-      ['¿Puedo solicitar varios préstamos?', 'Puedes solicitar un nuevo préstamo cuando el préstamo actual se haya liquidado y tu cuenta vuelva a mostrar un límite disponible.'],
-      ['¿Cómo obtener un límite más alto de préstamo?', 'Mantén tus datos actualizados y realiza tus pagos puntualmente. ALA evaluará periódicamente tu perfil para ofrecerte un límite adecuado.'],
-      ['¿Qué necesito para solicitar un préstamo?', 'Completa tu registro en la aplicación de ALA y proporciona la información solicitada para que podamos evaluar tu solicitud.'],
-      ['¿Puedo cancelar una solicitud de préstamo?', 'Si la transferencia aún no ha sido procesada, revisa las opciones disponibles en la aplicación o contacta a nuestros canales oficiales.']
+  const application = ['Solicitud y depósito', [
+    ['¿Cuánto tiempo tarda la aprobación del préstamo?', home
+      ? 'Revisa el estado de tu solicitud en la pantalla principal de la app de ALA. Una vez aprobada tu solicitud, ALA procesará la transferencia de inmediato. Asegúrate de que la información de tu cuenta bancaria sea correcta para evitar errores en la transferencia.'
+      : 'Una vez aprobada tu solicitud, ALA procesará la transferencia de inmediato. Normalmente, los fondos llegan a tu cuenta bancaria en 5 minutos, aunque en casos excepcionales puede haber retrasos. Nota: Asegúrate de que la información de tu cuenta bancaria sea correcta para evitar errores en la transferencia. Si los datos son incorrectos, nos pondremos en contacto contigo para confirmarlos.'],
+    ['¿Cuándo llegará el préstamo a mi cuenta bancaria?', 'Después de la aprobación, la transferencia suele reflejarse en tu cuenta bancaria en aproximadamente 5 minutos. El tiempo final depende de tu banco.'],
+    ['¿Puedo solicitar varios préstamos?', 'Puedes solicitar un nuevo préstamo cuando el préstamo actual se haya liquidado y tu cuenta vuelva a mostrar un límite disponible.'],
+    ['¿Cómo obtener un límite más alto de préstamo?', 'Mantén tus datos actualizados y realiza tus pagos puntualmente. ALA evaluará periódicamente tu perfil para ofrecerte un límite adecuado.'],
+    ['¿Qué necesito para solicitar un préstamo?', 'Completa tu registro en la aplicación de ALA y proporciona la información solicitada para que podamos evaluar tu solicitud.'],
+    ['¿Puedo cancelar una solicitud de préstamo?', 'Si la transferencia aún no ha sido procesada, revisa las opciones disponibles en la aplicación o contacta a nuestros canales oficiales.']
+  ]];
+  const sections = home ? [application] : [
+    ['Sobre ALA', [
+      ['¿Qué servicios ofrece ALA?', 'Puedes solicitar un préstamo personal desde tu celular. En la app de ALA también puedes consultar tu contrato, tus estados de cuenta y las formas de pago.'],
+      ['¿Quién opera ALA en México?', 'ALA es una marca de crédito digital operada en México por Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.', '../nosotros/#equipo', 'Conoce al equipo'],
+      ['¿Cómo puedo hablar con el equipo de ALA?', 'Escríbenos desde el chat de la app, llámanos o envíanos un correo. Te atendemos de lunes a domingo, de 9:00 a 18:00.', '#contacto', 'Ver canales de atención']
     ]],
+    application,
     ['Pagos y nuevos préstamos', [
       ['Ya pagué, ¿por qué no cambia mi saldo?', 'Conserva tu comprobante y espera el tiempo de procesamiento indicado. Si el estado no cambia, contacta a nuestros canales oficiales.'],
       ['¿Cuándo se restablece mi límite disponible?', 'Tu límite disponible se actualizará cuando se procese el pago y finalice la evaluación correspondiente de tu cuenta.'],
@@ -133,28 +140,38 @@
     ['Seguridad y prevención de fraudes', [
       ['¿Cómo puedo proteger mi cuenta?', 'No compartas contraseñas ni códigos de verificación y utiliza únicamente los canales oficiales de ALA para realizar consultas.', '../tecnologia/#fraudes', 'Ver la guía de prevención'],
       ['¿ALA solicita pagos por adelantado?', 'ALA no solicita anticipos ni utiliza agentes externos para realizar el proceso de solicitud.'],
-      ['¿Cómo reporto un cargo que no reconozco?', 'Comunícate de inmediato mediante nuestros canales oficiales para que podamos revisar contigo los movimientos de tu cuenta.', '#contacto', 'Ver canales de atención']
-    ]]
+      ['¿Cómo reporto un cargo que no reconozco?', 'Comunícate de inmediato mediante nuestros canales oficiales para que podamos revisar contigo los movimientos de tu cuenta.', '#contacto', 'Ver canales de atención'],
+      ['¿Cómo recupero mi cuenta si perdí mi celular o me lo robaron?', 'Descarga la app oficial de ALA en tu nuevo celular. Si ya no tienes acceso a tu número anterior, contacta al equipo de atención para verificar tu identidad y solicitar el cambio de número.', '#contacto', 'Ver canales de atención'],
+      ['¿Para qué usa ALA mis datos personales?', 'Usamos tus datos para verificar tu identidad, evaluar tu solicitud, gestionar tu contrato y proteger tu cuenta. Consulta el Aviso de Privacidad para conocer los detalles.', '#documentos', 'Documentos Legales'],
+      ['¿Qué hago si alguien me pide que pague en una cuenta personal?', 'No hagas la transferencia. Usa únicamente la referencia de pago que aparece en la app de ALA. Guarda los mensajes y comunícate con nosotros para verificar la solicitud.', '../tecnologia/#urgente', 'Guía de seguridad en caso de emergencia']
+    ], true],
+    ['Eventos', [
+      ['¿Dónde puedo consultar los eventos de ALA?', 'En la sección Eventos del blog encontrarás las crónicas de las actividades en las que participa ALA.', '../blog/?tema=eventos#articulos', 'Ver eventos'],
+      ['¿En qué actividad participó ALA en la UNAM?', 'ALA y Quantum Wealth Solutions participaron en la Feria de Empleo Especial para Empresas Chinas para conocer a estudiantes interesados en unirse al equipo.', '../blog/unam/', 'Leer la crónica'],
+      ['¿Cómo envío mi CV si no pude asistir a la feria de empleo?', 'Al final de la sección de empleo encontrarás el correo al que puedes enviar tu CV.', '../nosotros/#carreras', 'Ir a la sección de empleo'],
+      ['¿Cómo verifico si una invitación a un evento es de ALA?', 'Si tienes dudas sobre una invitación, contáctanos por el chat de la app o por nuestros canales oficiales antes de abrir enlaces o compartir datos.', '#contacto', 'Ver canales de atención']
+    ], true]
   ];
-  helpBox.classList.add('topic-panel',home ? 'topic-home-faq' : 'topic-help');
-  helpBox.innerHTML = home ? `
-    <div class="topic-aside">
-      <h2>Respuestas a las <span>preguntas frecuentes</span></h2>
-      <a class="topic-link cta-pill" href="./ayuda/">Centro de ayuda ${arrow}</a>
-      <div class="topic-contact">
-        <i aria-hidden="true"></i><strong>¿Te queda alguna duda?</strong>
-        <span>Escríbenos y te ayudamos con tu solicitud o tus pagos.</span>
-        <a href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
-      </div>
-    </div><div class="topic-list"></div>`
-    : '<h2>Explora por <span>tema</span></h2><div class="topic-list"></div>';
+  if (home) {
+    helpBox.classList.add('topic-panel', 'topic-home-faq');
+    helpBox.innerHTML = `
+      <div class="topic-aside">
+        <h2>Respuestas a las <span>preguntas frecuentes</span></h2>
+        <a class="topic-link cta-pill" href="./ayuda/">Centro de ayuda ${arrow}</a>
+        <div class="topic-contact">
+          <i aria-hidden="true"></i><strong>¿Te queda alguna duda?</strong>
+          <span>Escríbenos y te ayudamos con tu solicitud o tus pagos.</span>
+          <a href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+        </div>
+      </div><div class="topic-list"></div>`;
+  }
   const list = helpBox.querySelector('.topic-list');
   function toggle(item, open) {
     item.classList.toggle('is-open',open);
     item.querySelector('.topic-question').setAttribute('aria-expanded',open);
     item.querySelector('.topic-answer').inert = !open;
   }
-  function showQuestions(i, active=0) {
+  function showQuestions(i) {
     list.innerHTML = sections[i][1].map(([question, answer, url, label],n) => `
       <div class="topic-entry">
         <h3><button type="button" class="topic-question" aria-controls="topic-answer-${n}">${question}</button></h3>
@@ -167,7 +184,7 @@
           </div>
         </div></div>
       </div>`).join('');
-    Array.from(list.children).forEach((row,n) => toggle(row,n===active));
+    Array.from(list.children).forEach((row,n) => toggle(row,n===0));
   }
   list.addEventListener('click', event => {
     const target = event.target.closest('button');
@@ -184,25 +201,9 @@
   });
   if (home) showQuestions(0);
   else {
-    const tabs = choices(sections.map(([name]) => name), 'Temas de ayuda', showQuestions);
-    list.before(tabs);
-    if (new URLSearchParams(location.search).get('tema') === 'pagos') tabs.children[1].click();
-    else showQuestions(0);
-    const shortcuts = document.querySelector('#consultas');
-    shortcuts.classList.add('topic-shortcuts');
-    shortcuts.replaceChildren();
-    const labels = ['Pagos y saldo', 'Depósito del préstamo', 'Código de acceso'];
-    const titles = [sections[1][1][0][0], 'Ya aprobaron mi préstamo, ¿por qué no me llega?', sections[2][1][0][0]];
-    [[1,0],[0,1],[2,0]].forEach(([tab,row],i) => {
-      const trigger = document.createElement('a');
-      trigger.href = '#temas';
-      trigger.className = 'shortcut';
-      trigger.innerHTML = `<span><small>${labels[i]}</small>${titles[i]}</span><i aria-hidden="true"></i>`;
-      trigger.addEventListener('click', () => {
-        tabs.children[tab].click();
-        showQuestions(tab,row);
-      });
-      shortcuts.append(trigger);
-    });
+    const selected = new URLSearchParams(location.search).get('tema') === 'pagos' ? 2 : 1;
+    const labels = sections.map(([name, items, showCount]) => showCount ? name + ' (' + items.length + ')' : name);
+    list.before(choices(labels, 'Temas de ayuda', showQuestions, selected));
+    showQuestions(selected);
   }
 })();

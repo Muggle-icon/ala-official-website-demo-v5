@@ -1,7 +1,8 @@
 (() => {
-  const panel = document.querySelector('main > .cover-ala ~ #contacto');
+  const panel = document.querySelector('main > .cover-ala ~ #contacto, [data-footer-root]');
   if (!panel) return;
 
+  const base = panel.dataset.footerRoot || './';
   const documents = 'https://muggle-icon.github.io/ala-official-website-demo/';
   const urls = {
     contract: documents + 'channel/ios_contract/',
@@ -16,7 +17,7 @@
     sipres: 'https://webapps.condusef.gob.mx/SIPRES/jsp/home_publico.jsp?idins=16852',
     cnbv: 'https://pes.cnbv.gob.mx/',
     buro: 'https://www.buro.gob.mx/',
-    mexico: './noticias/#portada'
+    mexico: base + 'noticias/#portada'
   };
   function link(key, label, icon = false) {
     const outside = urls[key].startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : '';
@@ -26,12 +27,12 @@
   panel.classList.add('ala-footer');
   panel.innerHTML = `
     <footer aria-label="Contacto y documentos de ALA">
-      <a class="ft-home" href="#inicio" aria-label="ALA · Inicio"><img src="./assets/brand.png" alt="" width="343" height="120"></a>
+      <a class="ft-home" href="${base === './' ? '#inicio' : base}" aria-label="ALA · Inicio"><img src="${base}assets/brand.png" alt="" width="343" height="120"></a>
       <div class="ft-grid ft-directory">
         <section>
           <h2>Contáctanos</h2>
           <p>Si necesitas ayuda, llama a nuestra línea de atención o envíanos un correo electrónico.</p>
-          <a class="ft-support" href="./ayuda/#contacto">
+          <a class="ft-support" href="${document.querySelector('.channels#contacto') ? '#contacto' : base + 'ayuda/#contacto'}">
             <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
               <path d="M3 12a9 9 0 1 1 18 0v4a5 5 0 0 1-5 5h-2"/>
               <rect x="3" y="11" width="4" height="7" rx="2"/><rect x="17" y="11" width="4" height="7" rx="2"/>
@@ -45,7 +46,7 @@
           <p>Por favor, envía por correo electrónico el problema que presentas e incluye tu número de teléfono para que podamos confirmarlo contigo y solucionarlo más rápido.</p>
         </section>
         <section>
-          <h2><a href="./nosotros/">Sobre nosotros</a></h2>
+          <h2><a href="${base}nosotros/">Sobre nosotros</a></h2>
           <p>Razón social</p>
           <p class="ft-name">Quantum Wealth Solutions, S.A.P.I. DE C.V. SOFOM E.N.R</p>
           <p>Dirección de la empresa</p>
@@ -54,7 +55,7 @@
           <div class="ft-user">${link('une','UNE ALA')}${link('despacho','Despacho de cobranza')}</div>
         </section>
         <section>
-          <h2>Documentos Legales</h2>
+          <h2 id="documentos">Documentos Legales</h2>
           <div class="ft-legal">
             ${link('contract','Contrato de Préstamo')}
             ${link('privacy','Aviso de Privacidad')}

@@ -9,14 +9,17 @@
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="../assets/roboto.woff2" type="font/woff2" crossorigin>
   <script src="../language.js?v=25aba8d07b"></script>
-  <script defer src="../zh.js?v=dc00bcf05d"></script>
+  <script defer src="../zh.js?v=7912357bb5"></script>
   <link rel="stylesheet" href="../preview.css?v=8d06fc6e12">
   <script src="../menu.js?v=032ed99e66" defer></script>
-  <link rel="stylesheet" href="../topics.css?v=f91b7b5631">
-  <script defer src="../topics.js?v=485882b20e"></script>
+  <link rel="stylesheet" href="../topics.css?v=9bef415b6d">
+  <script defer src="../topics.js?v=4d0627620f"></script>
   <link rel="stylesheet" href="../ui.css?v=c7aab6f0fc">
   <script defer src="../ui.js?v=10a80a3068"></script>
+  <link rel="stylesheet" href="../footer.css?v=a327ca5ffe">
+  <script defer src="../footer.js?v=ed19c36d6c"></script>
   <link rel="stylesheet" href="../language.css?v=83e414dcac">
+  <link rel="stylesheet" href="./help.css?v=c23e2ab0bf">
 </head>
 <body>
 <header class="site-header">
@@ -60,22 +63,19 @@
     <img class="banner-art" src="../assets/banner-ayuda.png" width="3840" height="1116" alt="" fetchpriority="high">
     <div class="banner-copy"><h1>ALA Help</h1></div>
   </div>
-  <div id="consultas" class="panel">
-    <img src="../assets/ayuda-2.webp" width="1920" height="288" alt="Preguntas frecuentes" loading="lazy" decoding="async">
-  </div>
   <section id="whatsapp">
     <a class="chat-mark" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"></a>
     <h2>¿No encontraste la respuesta?</h2>
     <p>Cuéntanos qué pasó y te ayudamos a resolverlo.</p>
     <a class="chat-start" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
   </section>
-  <div id="temas" class="panel">
-    <img src="../assets/ayuda-4.webp" width="1920" height="1588" alt="Explora por tema" loading="lazy" decoding="async">
-    <a class="tap" href="../tecnologia/#fraudes" aria-label="Seguridad y prevención de fraudes" style="left:44.2708333%;top:19.7103275%;width:18.9583333%;height:4.093199%"></a>
-  </div>
+  <section id="temas" class="topic-panel topic-help" aria-labelledby="consultas">
+    <h2 id="consultas">Preguntas <span>frecuentes</span></h2>
+    <div class="topic-list"></div>
+  </section>
   <section id="contacto" class="channels">
     <div>
-      <h2>Canales de <br>servicio al <br><span>cliente</span></h2>
+      <h2>Canales de servicio al <span>cliente</span></h2>
       <p>Puedes contactarnos a través del chat de la app de ALA. Nuestro horario de atención es de lunes a domingo, de 9:00 a 18:00.</p>
     </div>
     <div class="channel-links">
@@ -97,5 +97,6 @@
     </div>
   </section>
 </main>
+<div data-footer-root="../"></div>
 </body>
 </html>
