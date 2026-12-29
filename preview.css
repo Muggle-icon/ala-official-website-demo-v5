@@ -189,59 +189,40 @@ img { display: block; width: 100%; height: auto; }
   .site-header *, .site-header ::before, .site-header ::after { transition: none !important; animation: none !important; }
 }
 
-/* Full-width colour, with the title and artwork anchored to the reading grid. */
+/* The image sets the height of the first row at every screen width. */
 .page-banner {
-  --banner-height:clamp(238px,21vw,300px);
-  position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden;
-  box-sizing:border-box; padding:32px var(--gutter); min-height:var(--banner-height);
-  color:white; background:#173cff;
+  --banner-inset:min(var(--gutter),16%);
+  display:grid; grid-template-columns:minmax(0,1fr);
+  align-items:center; color:white;
 }
-.page-banner>div { width:49%; max-width:515px; }
-.page-banner h1 { font-size:var(--page-title); margin:0; line-height:1.08; letter-spacing:-.025em; }
-.page-banner p { margin:16px 0 0; font-size:clamp(16px,1.27vw,18px); line-height:1.48; max-width:25em; color:#ecf4ff; }
-/* The supplied artwork includes all colour transitions and brand details. */
-.banner-tecnologia { --art:url(assets/technology-sky.webp?v=a590de7bd2); }
-.banner-blog { --art:url(assets/blog-sky.webp?v=b51209235d); }
-.banner-ayuda { --art:url(assets/ayuda-1.webp?v=0d9e46fcdd); }
-.banner-nosotros { --art:url(assets/nosotros-1.webp?v=62f3ee0e51); }
-.banner-nosotros p { font-size:16px; text-wrap:pretty; }
-.page-banner::before {
-  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+.page-banner .banner-art {
+  grid-area:1 / 1; width:100%; height:auto; background:var(--ala);
 }
-/* Preserve the proportions of the illustration and its shadow, resizing
-   the sky on either side to fit the reading grid. Source is 1920 × 560. */
-:is(.banner-tecnologia,.banner-blog)::before {
-  --art-width:calc(var(--banner-height) * 732 / 560);
-  --start:min(57.5%,calc(50% + var(--banner-height) * 144 / 560),calc(98% - var(--art-width)));
-  --end:calc(100% - var(--start) - var(--art-width));
-  border-image:var(--art) 0 84 0 1104 fill / 0 var(--end) 0 var(--start);
+.page-banner .banner-copy {
+  grid-area:1 / 1; margin-inline-start:var(--banner-inset);
+  width:calc(54% - var(--banner-inset)); max-width:40rem;
 }
-/* On wide screens only the unoccupied left edge of the photo expands. */
-.banner-ayuda::before {
-  border-image:var(--art) 0 0 0 560 fill / 0 0 0 calc(100% - var(--banner-height) * 1360 / 558);
+.page-banner h1 {
+  margin:0; font-size:clamp(30px,3.65vw,64px); line-height:1.08;
+  letter-spacing:-.025em; text-wrap:balance;
 }
-.banner-nosotros::before {
-  border-image:var(--art) 0 0 0 690 fill / 0 0 0 calc(100% - var(--banner-height) * 1230 / 560);
+.banner-tecnologia h1 { max-width:8.5em; text-wrap:wrap; }
+.page-banner .banner-copy p {
+  margin:clamp(10px,1.15vw,20px) 0 0;
+  font-size:clamp(15px,1.32vw,22px); line-height:1.45; max-width:25em;
+  text-wrap:pretty;
 }
-@media(max-width:860px) {
-  .page-banner { --banner-height:216px; padding-block:28px; }
-  .page-banner h1 { font-size:clamp(29px,4.5vw,36px); }
-  .page-banner p { font-size:16px; }
-  :is(.banner-ayuda,.banner-nosotros)::before { border-image:none; background:var(--art) 39% center / cover no-repeat; }
-  .banner-nosotros::before { background-position:56% 14%; }
-}
+.banner-nosotros .banner-copy p { font-size:clamp(14px,1.12vw,18px); }
 @media(max-width:640px) {
-  .page-banner { --banner-height:172px; }
-  .page-banner h1 { font-size:clamp(25px,6.9vw,32px); }
-  .page-banner>div { width:55%; }
-  .page-banner p { font-size:14px; line-height:1.45; margin-top:10px; }
-  /* On narrow screens give the illustration extra sky above it. */
-  :is(.banner-tecnologia,.banner-blog)::before {
-    --art-height:min(41vw,var(--banner-height));
-    --art-width:calc(var(--art-height) * 624 / 560);
-    --start:min(57.5%,calc(94% - var(--art-width)));
-    border-image:var(--art) 56 192 0 1104 fill / calc(100% - var(--art-height) * .9) var(--end) 0 var(--start);
+  /* Keep a full-width text row for long descriptions and the address. */
+  .page-banner .banner-copy { display:contents; }
+  .page-banner .banner-copy h1 {
+    grid-area:1 / 1; margin-inline-start:var(--banner-inset);
+    width:53%; font-size:clamp(22px,6.25vw,32px);
   }
-  .banner-blog>div { width:52%; }
-  .banner-nosotros p { font-size:13px; }
+  .banner-ayuda .banner-copy h1 { width:42%; font-size:clamp(20px,5.7vw,32px); }
+  .page-banner .banner-copy p {
+    grid-area:2 / 1; margin:16px var(--gutter) 0; max-width:none;
+    color:#444f66; font-size:15px; line-height:1.5;
+  }
 }
