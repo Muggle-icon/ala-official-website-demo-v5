@@ -8,15 +8,888 @@
   <title>¿Cómo solicitar un préstamo personal en México paso a paso? · ALA | Vista previa</title>
   <link rel="icon" href="data:,">
   <link rel="preload" as="font" href="../../assets/roboto.woff2" type="font/woff2" crossorigin>
-  <script src="../../language.js?v=25aba8d07b"></script>
-  <script defer src="../../zh.js?v=7912357bb5"></script>
-  <link rel="stylesheet" href="../../preview.css?v=8d06fc6e12">
-  <script src="../../menu.js?v=032ed99e66" defer></script>
-  <link rel="stylesheet" href="../../editorial.css?v=42fc561222">
-  <script src="../../editorial.js?v=118c592a72" defer></script>
-  <link rel="stylesheet" href="../../ui.css?v=c7aab6f0fc">
-  <script defer src="../../ui.js?v=10a80a3068"></script>
-  <link rel="stylesheet" href="../../language.css?v=83e414dcac">
+<!-- V5 styles: preview.css editorial.css ui.css language.css -->
+<script data-source="language.js" data-root="../../">
+(() => {
+  const root = document.documentElement;
+  const key = 'ala-official-website-demo-v5:language';
+  function preference() {
+    try { return localStorage.getItem(key); } catch { return null; }
+  }
+  const requested = new URL(location.href).searchParams.get('lang');
+  const viaHistory = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  const saved = preference();
+  const initial = (viaHistory && saved) || (['es', 'zh'].includes(requested) ? requested : saved);
+  // Set the locale before layout, including when opening a shared article directly.
+  if (initial === 'zh') {
+    root.lang = 'zh-CN';
+    root.dataset.translating = '';
+    // A truncated response must not leave an otherwise readable page hidden.
+    setTimeout(() => { delete root.dataset.translating; }, 1250);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof ALA_ZH === 'undefined') {
+      root.lang = 'es-MX';
+      delete root.dataset.translating;
+      return;
+    }
+    const group = document.querySelector('.language-switch');
+    const buttons = group.querySelectorAll('button');
+    const attributes = ['aria-label', 'aria-roledescription', 'alt', 'title', 'href'];
+    // Keep the actual nodes (including whitespace), so toggling never resets a
+    // slider, a selected filter, a disclosure or keyboard focus.
+    const originals = new WeakMap();
+    function translate(text) {
+      if (Object.hasOwn(ALA_ZH, text)) return ALA_ZH[text];
+      const count = text.match(/^(.+) (\(\d+\))$/);
+      if (count && ALA_ZH[count[1]]) return ALA_ZH[count[1]] + ' ' + count[2];
+      const slide = text.match(/^(Noticia|Opinión) (\d+) de (\d+)\. (.+)$/);
+      if (slide) {
+        const type = slide[1] === 'Noticia' ? '新闻' : '评论';
+        return '第 ' + slide[2] + ' 条' + type + '，共 ' + slide[3] + ' 条。' + (ALA_ZH[slide[4]] || slide[4]);
+      }
+      return text;
+    }
+    function localLink(value) {
+      // Keep fragment-only links and external destinations untouched.
+      if (!/^\.\.?\//.test(value)) return value;
+      const url = new URL(value, location.href);
+      url.searchParams.set('lang', 'zh');
+      return value.split(/[?#]/)[0] + url.search + url.hash;
+    }
+    function update(node, chinese) {
+      if (!node) return;
+      const value = node.nodeValue;
+      const old = originals.get(node);
+      if (old && value === old.result) {
+        if (!chinese) {
+          originals.delete(node);
+          node.nodeValue = old.source;
+        }
+        return;
+      }
+      if (!chinese || !value) return;
+      let result;
+      if (node.name === 'href') result = localLink(value);
+      else {
+        const text = value.trim().replace(/\s+/g, ' ');
+        const translated = translate(text);
+        if (translated === text) return;
+        result = value.replace(value.trim(), () => translated);
+        // Avoid a Latin word space between the two colors of a Chinese heading.
+        if (node.parentElement?.matches('h1,h2,h3') && /[\p{Script=Han}]\s+$/u.test(result)) {
+          const next = node.nextElementSibling;
+          if (next && /^[\p{Script=Han}]/u.test(translate(next.textContent.trim()))) result = result.trimEnd();
+        }
+      }
+      if (result !== value) {
+        originals.set(node, {source: value, result});
+        node.nodeValue = result;
+      }
+    }
+    function localize(node, chinese) {
+      if (node.nodeType === Node.TEXT_NODE) return update(node, chinese);
+      if (node.nodeType !== Node.ELEMENT_NODE || node.matches('script,style,noscript')) return;
+      for (const attr of attributes) update(node.getAttributeNode(attr), chinese);
+      for (const child of node.childNodes) localize(child, chinese);
+    }
+    // Dynamic news, FAQs and cards are created from the same Spanish sources.
+    const observer = new MutationObserver(records => {
+      for (const record of records) {
+        if (record.type === 'attributes') update(record.target.getAttributeNode(record.attributeName), true);
+        else if (record.type === 'characterData') update(record.target, true);
+        else for (const child of record.addedNodes) localize(child, true);
+      }
+    });
+    function apply(lang, fromButton = false) {
+      const chinese = lang === 'zh';
+      const changed = !root.lang.startsWith(lang);
+      const url = new URL(location.href);
+      if (chinese || fromButton || url.searchParams.has('lang')) {
+        url.searchParams.set('lang', lang);
+        if (url.href !== location.href) history.replaceState(history.state, '', url);
+      }
+      try { localStorage.setItem(key, lang); } catch { /* Links also carry the locale. */ }
+      const anchor = fromButton && scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight * .35);
+      const before = anchor && anchor.getBoundingClientRect().top;
+      observer.disconnect();
+      root.lang = chinese ? 'zh-CN' : 'es-MX';
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.lang === lang));
+      localize(document.querySelector('title'), chinese);
+      localize(document.body, chinese);
+      if (chinese) observer.observe(document.body, {
+        subtree: true, childList: true, characterData: true, attributeFilter: attributes
+      });
+      if (changed) document.dispatchEvent(new Event('ala:language'));
+      if (anchor && anchor.isConnected) {
+        scrollBy({top: anchor.getBoundingClientRect().top - before, behavior: 'instant'});
+      }
+    }
+    for (const button of buttons) button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') !== 'true') apply(button.dataset.lang, true);
+    });
+    group.hidden = false;
+    try { apply(initial === 'zh' ? 'zh' : 'es'); }
+    finally { delete root.dataset.translating; }
+    window.addEventListener('pageshow', event => {
+      const saved = preference();
+      if (event.persisted && ['es','zh'].includes(saved) && !root.lang.startsWith(saved)) apply(saved);
+    });
+    // In-page history entries made before a toggle may still carry the old query.
+    window.addEventListener('popstate', () => {
+      const lang = root.lang.slice(0, 2);
+      const url = new URL(location.href);
+      if ((url.searchParams.get('lang') || 'es') === lang) return;
+      url.searchParams.set('lang', lang);
+      history.replaceState(history.state, '', url);
+    });
+  });
+})();
+</script>
+<script data-source="delivery.js" data-root="../../">
+(() => {
+  // Before the parser reaches below-the-fold art, defer only its bitmaps.
+  // Leave text, controls, gradients and section geometry intact.
+  if ('IntersectionObserver' in window) {
+    const html = document.documentElement;
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute('data-art-visible', '');
+        observer.unobserve(target);
+      }
+    }, {rootMargin: '360px 0px'});
+    html.dataset.deferArt = '';
+    const fallback = setTimeout(() => { delete html.dataset.deferArt; }, 8000);
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('main > :not(:first-child), [data-footer-root]')
+        .forEach(el => observer.observe(el));
+      clearTimeout(fallback);
+    }, {once:true});
+  }
+
+  if (!('serviceWorker' in navigator) || !isSecureContext || location.protocol === 'file:') return;
+  const root = new URL(document.currentScript.dataset.root, location.href);
+  // Never claim another site's root when embedded or copied into a report.
+  if (root.pathname !== '/ala-official-website-demo-v5/' &&
+      !['127.0.0.1','localhost'].includes(root.hostname)) return;
+  const sw = navigator.serviceWorker;
+  const firstView = !sw.controller;
+  sw.register(new URL('sw.js', root), {scope:root.href, updateViaCache:'none'})
+    .then(() => sw.ready).then(reg => {
+      if (reg.scope !== root.href) return;
+      // The worker did not see the request that installed it. Reuse the HTTP
+      // cache for that document and its artwork, even if one image hangs.
+      if (firstView || sw.controller !== reg.active) {
+        const prime = () => {
+          const assets = performance.getEntriesByType('resource')
+            .filter(e => e.name.startsWith(root.href+'assets/') && e.decodedBodySize > 0)
+            .map(e => e.name);
+          reg.active?.postMessage({type:'prime', assets});
+        };
+        prime();
+        if (document.readyState !== 'complete') addEventListener('load', prime, {once:true});
+      }
+      // Idle, one document at a time, and never prefetch on constrained links.
+      setTimeout(() => {
+        const net = navigator.connection;
+        if (document.hidden || !navigator.onLine || net?.saveData ||
+            (net?.effectiveType && net.effectiveType !== '4g')) return;
+        reg.active?.postMessage({type:'sections'});
+      }, 6500);
+    }).catch(() => {}); // Storage restrictions must not prevent normal navigation.
+})();
+</script>
+<style>
+/* preview.css */
+@font-face {
+  font-family: Roboto;
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  src: url(../../assets/roboto.woff2) format('woff2');
+}
+:root {
+  --ala: #173cff;
+  --bar: 64px;
+  --page-width: 1160px;
+  --gutter: max(8.33333%, (100% - var(--page-width)) / 2);
+  --page-title: clamp(34px, 3.5vw, 46px);
+  --section-title: calc(clamp(30px, 2.8vw, 38px) * var(--heading-scale, 1));
+  --block-space: clamp(48px, 5vw, 68px);
+  font-family: Roboto, Arial, sans-serif;
+  scroll-padding-top: var(--bar);
+}
+body { margin: 0; background: white; }
+img { display: block; width: 100%; height: auto; }
+.panel { position: relative; }
+.tap { position: absolute; display: block; border-radius: 6px; transition: background-color .2s, transform .2s; }
+.tap:focus-visible { outline: 3px solid #ffbc35; outline-offset: -3px; }
+.tap:active { transform: scale(.96); }
+@media (hover:hover) {
+  .tap:hover { background-color: rgb(23 60 255 / .045); }
+}
+
+/* ALA main navigation. The current mark belongs to the active link,
+   independent of the moving hover surface. */
+.site-header {
+  position: sticky; top: 0; z-index: 60;
+  color: #fff; background: var(--ala);
+  --ease: cubic-bezier(.22,.76,.21,1);
+  --hover: rgb(255 255 255 / .145);
+  --down: rgb(4 12 99 / .32);
+}
+.site-header * { box-sizing: border-box; }
+.site-nav {
+  width: min(83.333333%,var(--page-width)); height: var(--bar); margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.site-nav a { color: inherit; text-decoration: none; }
+.site-nav :is(a,button) { -webkit-tap-highlight-color: transparent; }
+.site-nav :is(a,button):focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.ala-wordmark {
+  width: clamp(98px,6vw,116px); min-height: 44px;
+  display: grid; align-items: center; border-radius: 6px;
+  transition: background-color .2s, transform .2s var(--ease);
+}
+.ala-wordmark:active { transform: scale(.97); }
+.nav-list {
+  list-style: none; padding: 0; margin: 0;
+  display: flex; align-items: center;
+  position: relative; isolation: isolate; gap: clamp(4px,.4vw,8px);
+}
+.site-nav .nav-link {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  padding: 0 clamp(12px,.91vw,15px);
+  height: 46px; border-radius: 12px;
+  color: #dce4ff; font-size: 15px; font-weight: 430;
+  line-height: 1.25; white-space: nowrap; letter-spacing: .002em;
+  transition: color .16s, background-color .16s;
+}
+.nav-link span { position: relative; display: block; transition: transform .2s var(--ease); }
+.site-nav .nav-link:is([aria-current],:focus-visible,:active) { color: #fff; }
+.nav-link[aria-current] span, .nav-now { font-weight: 680; }
+.nav-link[aria-current] span::after, .nav-now::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px;
+  width: 26px; height: 3px; border-radius: 4px;
+  transform: translateX(-50%); background: currentColor; pointer-events: none;
+}
+.site-nav .nav-link:active span { transform: translateY(1px) scale(.965); transition-duration: .075s; }
+.nav-link:active { background: var(--down); }
+.nav-stores { display: flex; gap: clamp(10px,1.04vw,20px); align-items: center; justify-self: end; }
+.nav-stores a {
+  width: clamp(38px,2.0833vw,40px); aspect-ratio: 1;
+  display: grid; place-items: center; background: #03040a;
+  border-radius: 50%; transition: transform .2s var(--ease), background-color .2s;
+}
+.nav-stores img { width: 55%; }
+.nav-stores a:first-child img { translate: 4% 0; }
+.nav-stores a:active { transform: scale(.92); }
+.nav-toggle, .nav-shortcuts { display: none; }
+@media (hover:hover) and (pointer:fine) {
+  .site-nav .nav-link:hover { color: white; }
+  .ala-wordmark:hover, .nav-link:hover:not(:active) { background-color: var(--hover); }
+  .nav-stores a:hover:not(:active) { background-color: #25305d; }
+}
+@media(min-width:1600px) and (min-height:900px) {
+  :root { --bar: 72px; }
+}
+@media(max-width:1100px) {
+  :root { --gutter: 5%; }
+  .site-nav { width: 90%; }
+  .site-nav .nav-link { font-size: 14px; padding-inline: 9px; }
+  .nav-list { gap: 3px; }
+  .nav-stores { gap: 10px; }
+  .ala-wordmark { width: 92px; }
+}
+@media(max-width:860px) {
+  :root { --bar: 56px; --section-title:calc(clamp(25px,6.9vw,30px) * var(--heading-scale, 1)); --block-space:44px; }
+  .site-nav { width: auto; padding: 0 5%; display: flex; justify-content: space-between; }
+  .ala-wordmark { width: 86px; }
+  .nav-stores { display: none; }
+  .nav-toggle {
+    font: inherit; appearance: none; padding: 0 6px; margin-right: -6px;
+    display: flex; align-items: center; gap: 16px; color: #fff;
+    height: 48px; border: 0; background: transparent; border-radius: 9px;
+    cursor: pointer; font-size: 15px;
+  }
+  .nav-toggle:active { background-color: var(--down); }
+  .nav-now { position: relative; }
+  .nav-now::after { bottom: -7px; width: 22px; }
+  .nav-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .nav-hamburger { position: relative; display: grid; align-items: center; width: 21px; height: 22px; }
+  .nav-hamburger::before, .nav-hamburger::after, .nav-hamburger i {
+    content: ""; position: absolute; width: 100%; height: 2px; background: currentColor;
+    border-radius: 2px; transition: transform .24s var(--ease),opacity .18s;
+  }
+  .nav-hamburger::before { transform: translateY(-6px); }
+  .nav-hamburger::after { transform: translateY(6px); }
+  .nav-toggle[aria-expanded=true] .nav-hamburger::before { transform: rotate(45deg); }
+  .nav-toggle[aria-expanded=true] .nav-hamburger::after { transform: rotate(-45deg); }
+  .nav-toggle[aria-expanded=true] .nav-hamburger i { opacity: 0; transform: scaleX(.4); }
+  .nav-panel {
+    position: absolute; inset: 100% 0 auto; z-index: 1;
+    overflow-y: auto; overscroll-behavior: contain;
+    max-height: calc(100dvh - var(--bar));
+    padding: 8px max(5%,16px) calc(14px + env(safe-area-inset-bottom));
+    background-color: white; color: #161b27;
+    box-shadow: 0 18px 30px -16px #091b543d;
+    visibility: hidden; pointer-events: none; opacity: 0; transform: translateY(-6px);
+    transition: transform .22s var(--ease), opacity .16s, visibility 0s .2s;
+  }
+  .nav-toggle[aria-expanded=true] + .nav-panel {
+    visibility: visible; opacity: 1; pointer-events: auto; transform: none;
+    transition-delay: 0s;
+  }
+  .nav-list { flex-direction: column; align-items: stretch; gap: 0; }
+  .nav-panel .nav-link {
+    color: #242731; height: 52px; font-size: 17px; font-weight: 480;
+    border-radius: 9px; justify-content: space-between; padding: 0 12px;
+  }
+  .nav-panel .nav-link::after {
+    content: ""; width: 7px; height: 7px; margin-right: 4px;
+    border: solid #929ab0; border-width: 1.7px 1.7px 0 0; transform: rotate(45deg);
+  }
+  .nav-panel .nav-link[aria-current] { background: #f1f5ff; color: var(--ala); }
+  .nav-panel .nav-link[aria-current]::after { border-color: currentColor; }
+  .nav-link[aria-current] span::after { left: 0; transform: none; width: 24px; bottom: -6px; }
+  .nav-panel .nav-link:is(:hover,:focus-visible,:active) {
+    color: var(--ala); background-color: #edf2ff;
+  }
+  .nav-panel .nav-link:active { background-color: #dce5ff; }
+  .nav-panel a:focus-visible { outline-color: var(--ala); outline-offset: -2px; }
+  .nav-shortcuts { display: grid; border-top: 1px solid #e6eaf4; margin-top: 9px; padding-top: 9px; }
+  .nav-shortcuts a { display: flex; align-items: center; min-height: 44px; padding: 5px 12px; color: #48536c; font-size: 14px; }
+  .nav-shortcuts a:hover { color: var(--ala); }
+  .site-header:has(.nav-toggle[aria-expanded=true])::before {
+    content: ""; position: absolute; inset: 100% 0 auto; height: 100dvh; background: #05123f30;
+  }
+}
+@media(max-width:360px) {
+  .nav-toggle { font-size: 13px; gap: 10px; }
+  .ala-wordmark { width: 76px; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .nav-link[aria-current] span::after, .nav-now::after { animation: mark-in .31s var(--ease); }
+  @keyframes mark-in { from { scale: .55 1; } to { scale: 1; } }
+}
+@media(prefers-reduced-motion:reduce) {
+  .site-header *, .site-header ::before, .site-header ::after { transition: none !important; animation: none !important; }
+}
+
+/* The image sets the height of the first row at every screen width. */
+.page-banner {
+  --banner-inset:min(var(--gutter),16%);
+  display:grid; grid-template-columns:minmax(0,1fr);
+  align-items:center; color:white;
+}
+.page-banner .banner-art {
+  grid-area:1 / 1; width:100%; height:auto; background:var(--ala);
+}
+.page-banner .banner-copy {
+  grid-area:1 / 1; margin-inline-start:var(--banner-inset);
+  width:calc(54% - var(--banner-inset)); max-width:40rem;
+}
+.page-banner h1 {
+  margin:0; font-size:clamp(30px,3.65vw,64px); line-height:1.08;
+  letter-spacing:-.025em; text-wrap:balance;
+}
+.banner-tecnologia h1 { max-width:8.5em; text-wrap:wrap; }
+.page-banner .banner-copy p {
+  margin:clamp(10px,1.15vw,20px) 0 0;
+  font-size:clamp(15px,1.32vw,22px); line-height:1.45; max-width:25em;
+  text-wrap:pretty;
+}
+.banner-nosotros .banner-copy p { font-size:clamp(14px,1.12vw,18px); }
+@media(max-width:640px) {
+  /* Keep a full-width text row for long descriptions and the address. */
+  .page-banner .banner-copy { display:contents; }
+  .page-banner .banner-copy h1 {
+    grid-area:1 / 1; margin-inline-start:var(--banner-inset);
+    width:53%; font-size:clamp(22px,6.25vw,32px);
+  }
+  .banner-ayuda .banner-copy h1 { width:42%; font-size:clamp(20px,5.7vw,32px); }
+  .page-banner .banner-copy p {
+    grid-area:2 / 1; margin:16px var(--gutter) 0; max-width:none;
+    color:#444f66; font-size:15px; line-height:1.5;
+  }
+}
+@media screen {
+  html[data-defer-art] :is(main > :not(:first-child), [data-footer-root]):not([data-art-visible]) {
+    --pending-art: none;
+  }
+}
+/* editorial.css */
+.ed-page {
+  --ed-ease:cubic-bezier(.2,.72,.17,1);
+  font-size:clamp(16px,1.04vw,26px);
+  color:#161b26;
+  padding-bottom:4vw;
+}
+.ed-page * { box-sizing:border-box }
+.ed-page :is(h1,h2,h3,p,dl,dd) { margin:0 }
+.ed-page a { color:inherit; text-decoration:none }
+.ed-page button:not(.cta-pill) {
+  border:none; background:none; cursor:pointer; font:inherit;
+  color:inherit; text-align:left; padding:0;
+}
+.ed-page :is(a,button) { -webkit-tap-highlight-color:transparent }
+.ed-page :is(a,button):focus-visible { outline:3px solid #f7ab24; outline-offset:4px; border-radius:5px }
+.ed-social { display:flex; gap:.6em }
+.ed-social a {
+  width:1.6em; aspect-ratio:1; border-radius:24%; background:var(--pending-art, url(../../assets/noticias-1.webp)) 75.4386% 50% / 2000% no-repeat;
+  transition:transform .22s var(--ed-ease), filter .2s;
+}
+.ed-social .ed-facebook { background-position-x:83.3333% }
+.ed-social .ed-tiktok { background-position-x:91.2281% }
+.ed-page .ed-go, .ed-page .ed-back, .ed-page .ed-guide {
+  display:inline-flex; align-items:center; gap:.35em; color:var(--ala); width:fit-content;
+  transition:color .18s;
+}
+.ed-page .ed-back .inline-arrow { rotate:180deg }
+.ed-guide .inline-arrow { rotate:-45deg }
+.ed-thumb,.ed-photo { display:block; overflow:hidden; isolation:isolate }
+.ed-thumb i,.ed-photo i { display:block; width:100%; height:100% }
+.ed-related h3,.ed-copy strong { transition:color .2s }
+.ed-card, .ed-related a, .ed-share button { transition:transform .2s, color .2s }
+@media (hover:hover) and (pointer:fine) {
+  .ed-social a:hover { filter:brightness(1.4) }
+  .ed-page :is(.ed-card,.ed-related a):hover :is(strong,h3),.ed-share button:hover { color:var(--ala) }
+  .ed-page :is(.ed-go,.ed-back,.ed-guide):hover { color:#0b27bf }
+}
+.ed-page :is(.ed-card,.ed-related a,.ed-share button):active { transform:translateY(2px); transition-duration:.09s }
+.ed-social a:active { transform:scale(.94) }
+.ed-page :is(.ed-back,.ed-guide,.ed-go):active { color:#0c1a9c }
+
+/* Press coverage */
+.ed-banner .ed-social {
+  grid-area:1 / 1; justify-self:end; margin-right:var(--banner-inset);
+  gap:clamp(8px,1.66vw,32px);
+}
+.ed-banner .ed-social a { width:clamp(36px,3.8vw,72px); }
+.ed-news #novedades h2 { font-size:5vw }
+.ed-news :is(#portada,#novedades),.ed-article { margin:auto; width:83.33333% }
+.ed-news #portada { position:relative; margin-block:6.25vw 8.333vw }
+.ed-news .ed-card {
+  display:grid; width:100%; align-items:center; gap:2.15vw;
+  grid-template-columns:7.43vw 20.83333vw 1fr;
+}
+.ed-news #novedades .ed-card { border-bottom:2px solid #e6e6e7; padding-block:2.16vw }
+.ed-page .ed-date { align-self:start; color:#515970; font-weight:500; font-size:1.16em }
+.ed-page .ed-date span { display:block; font-weight:400; font-size:.87em; margin-top:.4em }
+.ed-photo { aspect-ratio:5/3; width:100%; border-radius:.84vw; touch-action:pan-y pinch-zoom }
+.ed-copy { display:flex; flex-direction:column; align-items:start; gap:.75em }
+.ed-extract { color:#575961; line-height:1.2 }
+.ed-copy strong { font-size:1.2em }
+.ed-copy .ed-go { margin-top:1.25em }
+.ed-news #novedades h2 { margin-bottom:3vw }
+.ed-news #novedades h2 span { color:var(--ala) }
+.ed-news #novedades h2::after { content:""; display:inline-block; width:.145em; height:.145em; border-radius:50%; margin-left:.075em; background:linear-gradient(140deg,#ffbd05,#ff3eac) }
+.ed-page .ed-more { cursor:pointer; border:0; font-size:inherit; margin:2.6vw auto 0; width:fit-content; display:flex }
+.ed-more[aria-expanded=true] .cta-icon { rotate:-90deg }
+.ed-news #portada .ed-card { grid-template-columns:46.3vw 1fr; gap:2.5vw; align-items:start; animation:ed-in .36s var(--ed-ease) }
+#ed-current .ed-photo { border-radius:1.25vw }
+#ed-current .ed-copy { gap:.84vw; min-height:27.78vw; font-size:1.25vw }
+#ed-current .ed-date { font-size:inherit; font-weight:400 }
+#ed-current .ed-date span { display:inline; font-size:inherit }
+#ed-current strong { font-size:3.3333vw; line-height:1.14 }
+#ed-current .ed-go { margin-top:auto }
+#ed-current .ed-extract { display:-webkit-box; overflow:hidden; -webkit-line-clamp:4; -webkit-box-orient:vertical }
+.ed-dots { position:absolute; display:flex; top:calc(27.78vw - 3.2vw); left:1vw }
+.ed-dots button { width:clamp(32px,2.4vw,56px); height:clamp(32px,2.4vw,56px); display:grid; place-items:center }
+.ed-dots button::before {
+  content:""; width:27%; height:27%; border-radius:99px; background:#788797;
+  outline:1px solid #ffffffb0; transition:width .23s var(--ed-ease), background-color .2s;
+}
+.ed-dots button[aria-pressed=true]::before { width:100%; background:var(--ala) }
+.ed-dots button:hover::before { background-color:#365fff }
+.ed-dots button:active::before { transform:scale(.89) }
+.ed-summary { border:0; border-radius:24px; padding:0; max-width:min(90vw,620px); color:#151927 }
+.ed-summary[open],.ed-news #archivo:not([hidden]) { animation:ed-in .3s var(--ed-ease) }
+@keyframes ed-in { from { opacity:.23; transform:translateY(6px) } }
+.ed-summary::backdrop { background:#0d144552 }
+.ed-summary .ed-photo { border-radius:0 }
+.ed-summary h2 { font-size:clamp(22px,2vw,28px); margin:24px 6% 12px }
+.ed-summary p { font-size:17px; margin:0 6%; line-height:1.48; color:#454d63 }
+.ed-summary .ed-go { margin:24px 6%; font-size:16px }
+.ed-summary form button {
+  position:absolute; right:12px; top:12px; border-radius:50%; background:white;
+  width:40px; height:40px; z-index:1; display:grid; place-items:center;
+}
+.ed-summary form button::before,.ed-summary form button::after { content:""; width:20px; height:2px; grid-area:1/1; background:currentColor; rotate:45deg }
+.ed-summary form button::after { rotate:-45deg }
+.ed-summary form button:hover { color:white; background-color:var(--ala) }
+.ed-summary form button:active { scale:.95 }
+
+/* Budget article */
+.ed-page .ed-back { margin:2.5vw 0; font-weight:510; font-size:max(16px,.938vw) }
+.ed-layout { display:grid; grid-template-columns:1fr 60% 28%; gap:2% }
+.ed-share button { display:flex; align-items:center; gap:.16em; margin-bottom:1em }
+@media(min-width:1081px) {
+  .ed-layout .ed-share { font-size:min(1.04vw,26px) }
+  .ed-layout .ed-share button svg { width:.6em }
+}
+.ed-layout .ed-share button,.ed-related h2 { font-size:1.2em; font-weight:700 }
+.ed-share svg { width:.75em }
+.ed-share small { color:var(--ala); overflow-wrap:anywhere }
+.ed-cover:not(.ed-crop) { background-image:var(--pending-art, url(../../assets/quincena-1.webp)); background-repeat:no-repeat; }
+.ed-cover { aspect-ratio:960/584; background-size:200%; background-position:33.33333% 8.36237%; border-radius:1.25vw }
+.ed-article h1 { margin:2.08vw 0 1.25vw; font-size:3.75vw; line-height:1.1667 }
+.ed-meta { margin-bottom:2.6vw; display:flex; align-items:center; gap:.7em; color:#555f75; font-size:max(14px,.8333vw) }
+.ed-meta a,.ed-related small { color:var(--ala) }
+.ed-meta a:hover { text-decoration:underline }
+.ed-meta span { display:flex; align-items:center; gap:.7em }
+.ed-meta span::before { content:""; width:.375em; height:.375em; border-radius:50%; background:#a6adc4 }
+.ed-meta i { width:1.2em; aspect-ratio:1; border-radius:50%; border:2px solid currentColor; position:relative; margin-right:-.3em }
+.ed-meta i::before { content:""; position:absolute; width:25%; height:40%; left:45%; top:14%; border:solid currentColor; border-width:0 0 1.5px 1.5px }
+.ed-article #articulo { font-size:1.2em; line-height:1.32 }
+.ed-article #articulo h2 { margin:1em 0 .4em; font-size:1.333em; line-height:1.1 }
+.ed-article #articulo section { scroll-margin-top:32px }
+.ed-article #articulo section:target h2 { color:var(--ala) }
+.ed-page .ed-guide { margin-top:1.1em; font-size:.85em; text-decoration:underline; text-underline-offset:.18em }
+.ed-budget { margin:1em 0; padding:2.083vw 2.083vw 3.125vw; background:#f5f7ff; border-radius:1.25vw }
+.ed-budget>div:first-child { display:flex; justify-content:space-between; font-size:1.15em }
+.ed-budget strong,.ed-budget dd { font-size:1.25em; font-weight:700 }
+.ed-bars { display:flex; gap:.22em; height:1.3em; margin:1em 0 1.55em }
+.ed-budget :is(i,dl>div):nth-child(1) { --color:var(--ala); flex:5 }
+.ed-budget :is(i,dl>div):nth-child(2) { --color:#6d94ff; flex:2 }
+.ed-budget :is(i,dl>div):nth-child(3) { --color:#ff935c; flex:1 }
+.ed-budget :is(i,dl>div):nth-child(4) { --color:#15a68e; flex:2 }
+.ed-bars i,.ed-budget dt::before { background:var(--color) }
+.ed-bars i { border-radius:.22em; transition:filter .2s }
+.ed-budget dl > div { transition:color .2s }
+@media(hover:hover) and (pointer:fine) {
+  .ed-budget dl > div:hover { color:var(--color) }
+  .ed-bars i:hover,
+  .ed-budget:has(dl div:nth-child(1):hover) i:nth-child(1),
+  .ed-budget:has(dl div:nth-child(2):hover) i:nth-child(2),
+  .ed-budget:has(dl div:nth-child(3):hover) i:nth-child(3),
+  .ed-budget:has(dl div:nth-child(4):hover) i:nth-child(4) { filter:brightness(.84) }
+}
+.ed-budget dl { display:grid; grid-template-columns:repeat(4,auto); gap:.7em; font-weight:500 }
+.ed-budget dt { color:#384151 }
+.ed-budget dt::before { content:""; display:inline-block; width:.54em; height:.54em; border-radius:50%; margin-right:.5em }
+.ed-budget dd { margin:.36em 0 0 .8em }
+.ed-related h2 { margin-top:.25em }
+.ed-related a { display:grid; grid-template-columns:51.34% 1fr; gap:.625vw; padding:.94vw 0; align-items:center }
+.ed-related a+a { border-top:1px solid #edeff4 }
+.ed-thumb { border-radius:.8333vw; aspect-ratio:230/140 }
+.ed-related h3 { margin:.65em 0; font-size:1em }
+
+@media(max-width:1320px) {
+  .ed-page .ed-related,.ed-page .ed-share { font-size:min(14px,1.14vw) }
+  .ed-related a { grid-template-columns:45% 1fr }
+  .ed-related h3 { margin:.3em 0 }
+  .ed-layout .ed-share button { font-size:1em }
+  .ed-share .ed-social { gap:.35em }
+}
+@media(max-width:1080px) {
+  .ed-layout { grid-template-columns:62% 35%; gap:1rem 3% }
+  .ed-page .ed-related,.ed-page .ed-share { font-size:14px }
+  .ed-share { display:flex; gap:1rem; align-items:center; grid-column:1/-1 }
+  .ed-share button { margin:0 }
+  .ed-budget dl { grid-template-columns:repeat(2,1fr) }
+  .ed-article,.ed-news :is(#portada,#novedades) { width:90% }
+  #ed-current .ed-copy { font-size:16px }
+  #ed-current strong { font-size:3.1vw }
+  #ed-current .ed-extract { -webkit-line-clamp:3 }
+  .ed-copy .ed-go { margin-top:.25em }
+  .ed-news .ed-card { grid-template-columns:9vw 24vw 1fr }
+  .ed-date { font-size:1em }
+  .ed-budget>div:first-child { font-size:1em }
+}
+@media(max-width:800px) {
+  .ed-page { padding-bottom:44px }
+  .ed-news #novedades h2 { font-size:clamp(34px,7.5vw,48px) }
+  .ed-news #portada .ed-card { grid-template-columns:1fr; gap:20px }
+  .ed-dots { top:calc(54vw - 44px); left:12px }
+  .ed-dots button { width:36px; height:36px }
+  #ed-current .ed-copy { gap:12px }
+  #ed-current strong { font-size:clamp(24px,5vw,34px) }
+  #ed-current .ed-extract { -webkit-line-clamp:4 }
+  .ed-news #novedades .ed-card { display:grid; grid-template-columns:30% 1fr; gap:6px 4%; padding:20px 0 }
+  #novedades .ed-photo { grid-area:1/1/3/2; align-self:start }
+  .ed-page .ed-date { font-size:14px }
+  .ed-page .ed-date span { display:inline; font-size:inherit }
+  .ed-copy strong { font-size:17px }
+  .ed-extract { font-size:15px }
+  #novedades .ed-extract { display:none }
+  .ed-copy .ed-go { margin:0; font-size:15px }
+  .ed-page .ed-more { margin-top:24px }
+  .ed-layout { display:flex; flex-direction:column }
+  .ed-page .ed-back { margin:22px 0 }
+  .ed-layout .ed-share { order:1; margin:10px 0 }
+  .ed-layout .ed-related { order:2; font-size:16px }
+  .ed-related a { padding:14px 0; gap:12px }
+  .ed-share .ed-social { gap:10px }
+  .ed-share .ed-social a { width:34px }
+  .ed-article h1 { font-size:clamp(30px,6vw,46px); margin:24px 0 14px }
+  .ed-article #articulo { font-size:17px; line-height:1.45 }
+  .ed-meta { margin-bottom:22px; font-size:clamp(11px,3vw,14px); flex-wrap:wrap }
+  .ed-budget { padding:16px }
+  .ed-budget>div:first-child { flex-wrap:wrap; align-items:center; font-size:.92em }
+  .ed-photo,#ed-current .ed-photo,.ed-cover,.ed-budget,.ed-thumb { border-radius:14px }
+  .ed-share { flex-wrap:wrap }
+}
+@media(prefers-reduced-motion:reduce) {
+  .ed-page *, .ed-page *::before { animation:none !important; transition:none !important }
+}
+
+/* Keep supporting content and media in proportion with the main text. */
+.ed-page { font-size:16px; padding-bottom:var(--block-space); }
+.ed-article,.ed-news :is(#portada,#novedades) { max-width:var(--page-width); }
+.ed-page .ed-back { margin:clamp(22px,2.25vw,32px) 0; font-size:16px; }
+.ed-page .ed-related,.ed-page .ed-share { font-size:15px; }
+.ed-related h2 { font-size:20px; }
+.ed-related h3 { margin:.4em 0; line-height:1.32; font-size:16px; }
+.ed-related a { gap:12px; padding:16px 0; grid-template-columns:40% 1fr; }
+.ed-related .ed-go { font-size:14px; }
+.ed-article #articulo { font-size:17px; line-height:1.65; min-width:0; color:#272c38; }
+.ed-article h1 { font-size:clamp(30px,2.8vw,38px); line-height:1.13; letter-spacing:-.022em; margin:28px 0 16px; color:#151924; }
+.ed-article #articulo h2 { font-size:1.33em; margin:1.18em 0 .4em; line-height:1.25; color:#151924; }
+.ed-article .ed-meta { font-size:14px; flex-wrap:wrap; line-height:1.5; margin-bottom:26px; }
+.ed-cover { border-radius:16px; }
+.ed-thumb { border-radius:10px; }
+.ed-crop { overflow:hidden; position:relative; background:#f1f4fc; }
+.ed-crop img { position:absolute; max-width:none; transition:transform .4s; }
+.ed-budget { border-radius:16px; padding:24px; }
+.ed-extract { line-height:1.52; }
+.ed-news #novedades h2 { font-size:var(--section-title); }
+.ed-page .ed-layout .ed-share button { font-size:1em; }
+@media(min-width:1081px) {
+  .ed-article .ed-layout { grid-template-columns: 10% 58% 27.5%; gap:2.25%; }
+  .ed-budget dl { font-size:16px; }
+}
+@media(min-width:801px) {
+  .ed-news #portada { margin-block:48px var(--block-space); container-type:inline-size; }
+  .ed-news #novedades h2 { margin-bottom:22px; }
+  .ed-news .ed-card { grid-template-columns:9% 26% 1fr; gap:3%; }
+  .ed-news #novedades .ed-card { padding-block:26px; }
+  .ed-news #portada .ed-card { grid-template-columns:51% 1fr; gap:4%; align-items:center; }
+  .ed-news #ed-current .ed-copy { min-height:0; gap:12px; font-size:16px; }
+  #ed-current .ed-go { margin-top:.55em; }
+  #ed-current strong { font-size:clamp(22px,2.65cqw,30px); }
+  .ed-dots { top:calc(30.6cqw - 47px); left:14px; }
+  .ed-dots button { width:34px; height:34px; }
+}
+@media(max-width:800px) {
+  .ed-article h1 { font-size:clamp(26px,5.6vw,32px); margin:21px 0 14px; }
+  .ed-article #articulo { font-size:16px; line-height:1.65; }
+  .ed-article .ed-meta { font-size:13px; gap:8px; }
+  .ed-budget { padding:16px; }
+  .ed-budget dl { font-size:15px; }
+}
+@media(max-width:640px) {
+  .ed-banner .banner-copy h1 { font-size:clamp(20px,5.8vw,32px); width:50%; }
+}
+/* ui.css */
+:root { --ease-out: cubic-bezier(.18,.72,.28,1); }
+main :where(a,button,select,input) { -webkit-tap-highlight-color: transparent; }
+main :where(a,button,select):focus-visible { outline: 2px solid #173cff; outline-offset: 4px; }
+main [tabindex="-1"]:focus:not(:focus-visible) { outline: 0; }
+main .cta-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .6em; width: max-content; box-sizing: border-box; min-height: max(42px,3.2em);
+  background-color: #f2f3f8; color:#1e1f22;
+  text-decoration:none; line-height: 1.1; font-family:inherit; font-weight: 500;
+  padding: .65em .6em .65em 1em; border-radius:99em;
+  transition: background-color .24s, color .24s, transform .24s var(--ease-out);
+}
+main .cta-pill[hidden] { display:none; }
+.cta-icon {
+  display:grid; place-items:center; flex:none;
+  width:1.6em; height:1.6em; border-radius:50%;
+  color:white; background:var(--ala);
+  transition: background-color .23s, color .23s;
+}
+.inline-arrow, .cta-icon::before {
+  display:inline-block; flex:none; width:1.18em; height:1.18em;
+  vertical-align:middle; background-color:currentColor;
+  -webkit-mask: url(../../assets/arrow-right.svg) center / contain no-repeat;
+  mask: url(../../assets/arrow-right.svg) center / contain no-repeat;
+}
+.cta-icon::before { content:""; width:68%; height:68%; }
+main .cta-pill:focus-visible { background:var(--ala); color:white; }
+main .cta-pill:focus-visible .cta-icon { color:var(--ala); background:white; }
+@media (hover:hover) and (pointer:fine) {
+  main .cta-pill:hover { background-color:var(--ala); color:white; }
+  main .cta-pill:hover .cta-icon { background-color:white; color:var(--ala); }
+}
+main .cta-pill:active { background:#0924bb; color:white; transform:scale(.975); transition-duration:.08s; }
+main .cta-pill:active .cta-icon { color:#0924bb; background:white; }
+main .tap { border:0; cursor:pointer; background: transparent; padding:0; box-shadow:none; }
+main .tap:hover { background-color:#173cff0c; }
+
+/* Keep the underline on the text, even when the pointer is over its arrow.
+   A card's picture, date and empty space are outside this target. */
+main :is(a,span):has(> .inline-arrow):focus-visible,
+main :is(a,button):focus-visible :is(span:has(> .inline-arrow),.ac-meta span),
+main .cover-check:focus-visible, main .channel-phone a:focus-visible {
+  text-decoration:underline 1px;
+  text-underline-offset:.18em;
+}
+@media (hover:hover) and (pointer:fine) {
+  main :is(a,span):has(> .inline-arrow):hover, main .ac-meta span:hover,
+  main .cover-check:hover, main .channel-phone a:hover {
+    text-decoration:underline 1px;
+    text-underline-offset:.18em;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  main *,main ::before,main ::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+}
+
+/* Shared support section on Ayuda and Tecnología. */
+.channels, .channels * { box-sizing:border-box; }
+.channels {
+  display:grid; grid-template-columns:46% 46%; justify-content:space-between;
+  align-items:center; padding:var(--block-space) var(--gutter); color:#1e1f22;
+  background:#f4f6fd; font-size:clamp(16px,1.28vw,18px);
+}
+.channels h2 { margin:0; font-size:var(--section-title); line-height:1.15; text-wrap:balance; letter-spacing:-.012em; }
+.channels h2 span { color:var(--ala); white-space:nowrap; }
+.channels h2 span::after, .registry h2 span::after {
+  content:""; display:inline-block; width:.15em; height:.15em; margin-left:.075em;
+  background:linear-gradient(135deg,#ffb60b 10%,#ff5191 86%); border-radius:50%;
+}
+.channels h2 br { display:none; }
+.channels p { width:26em; max-width:100%; line-height:1.6; margin:1.2em 0 0; }
+.channel-links { display:grid; gap:1em; }
+.channel-links > div { background:white; border-radius:1.33em; padding:1.45em; }
+.channel-links h3 { display:flex; gap:.7em; align-items:center; margin:0 0 .8em; font-size:1em; font-weight:550; }
+.channel-links svg { width:1.65em; height:1.65em; color:#1e1f22; flex:none; transition:color .2s; }
+.channel-links a { display:flex; width:fit-content; color:inherit; text-decoration:none; align-items:center; transition:color .23s; }
+.channel-phone { margin:.94em 0 0 2.35em; }
+.channel-phone a { font-size:1.167em; font-weight:700; }
+.channel-links .channel-phone button, button[data-copy] {
+  background:none; border:0; display:inline-flex; align-items:center; gap:.52em;
+  color:inherit; padding:.5em .2em .24em 0; font:inherit; font-size:max(.76em,13px);
+  cursor:pointer; transition:color .2s;
+}
+button[data-copy] svg { width:1.1em; height:1.1em; color:inherit; transition:transform .25s var(--ease-out); }
+.channel-online { display:grid; gap:1em; }
+.channel-online a { padding-right:.3em; gap:.6em; font-size:1.165em; font-weight:520; color:var(--ala); }
+.channel-online svg { width:1.43em; height:1.43em; }
+.channel-online .inline-arrow { rotate:-45deg; width:1em; height:1em; margin-left:-.25em; }
+.channels a:is(:hover,:focus-visible), .channel-links .channel-phone button:is(:hover,:focus-visible) { color:var(--ala); }
+.channel-online a:hover { color:#0c239e; }
+.channel-online a:hover svg { color:var(--ala); }
+button[data-copy]:active svg { transform:scale(.94); }
+@media(min-width:861px) and (max-width:1150px) {
+  .channel-online a { font-size:clamp(15px,1.65vw,18px); }
+}
+@media(max-width:860px) {
+  .channels { grid-template-columns:100%; gap:28px; }
+  .channels p { margin-top:1.2em; width:30em; }
+  .channel-links > div { padding:clamp(13px,4vw,20px); }
+  .channel-links .channel-phone button { font-size:.9em; min-height:38px; }
+  .channel-online a { font-size:clamp(13px,4.05vw,17px); gap:.45em; min-height:32px; }
+}
+/* language.css */
+html[data-translating] body { visibility: hidden; }
+.nav-actions { display:flex; justify-self:end; align-items:center; gap:clamp(14px,1.35vw,22px); }
+.language-switch:not([hidden]) {
+  display:grid; grid-template-columns:repeat(2, 44px); align-items:center;
+  position:relative; isolation:isolate; height:44px; padding:0 3px;
+}
+.language-switch::before,.language-switch::after {
+  content:""; position:absolute; z-index:-1; border-radius:999px; pointer-events:none;
+}
+.language-switch::before { inset:3px 0; background:#0b218f42; border:1px solid #ffffff5c; }
+.language-switch::after { left:3px; width:44px; top:6px; bottom:6px; background:white; }
+html:lang(zh) .language-switch::after { transform:translateX(100%); }
+.language-switch button {
+  padding:0; height:44px; border:0; border-radius:24px; background:none;
+  color:white; font:600 13px/1 Roboto, 'PingFang SC', 'Microsoft YaHei', sans-serif; cursor:pointer;
+}
+.language-switch button[aria-pressed=true] { color:var(--ala); cursor:default; }
+.language-switch button:focus-visible { outline-offset:0; }
+@media (hover:hover) and (pointer:fine) {
+  .language-switch button[aria-pressed=false]:hover { color:#c6e6ff; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .language-switch::after { transition:transform .22s var(--ease); }
+  .language-switch button { transition:color .2s, transform .18s var(--ease); }
+  .language-switch button[aria-pressed=false]:active { transform:scale(.96); }
+}
+@media (min-width:861px) {
+  .site-nav { column-gap:clamp(10px,1.25vw,22px); }
+}
+@media (min-width:861px) and (max-width:980px) {
+  .site-nav { width:94%; }
+  .site-nav .nav-link { padding-inline:7px; }
+}
+@media (max-width:860px) {
+  .ala-wordmark { order:-2; }
+  .nav-actions { order:-1; margin-left:auto; margin-right:clamp(18px,5vw,30px); }
+}
+@media (max-width:480px) {
+  .nav-now { display:none; }
+  .nav-toggle { justify-content:center; width:44px; margin-right:-11px; }
+  .nav-actions { margin-right:10px; }
+}
+html:lang(zh) {
+  font-family:Roboto,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  line-break:strict;
+}
+:lang(zh) .cover-copy h1 { line-height:1.18; letter-spacing:0; }
+:lang(zh) .channels h2 br { display:none; }
+:lang(zh) .ed-article #articulo { line-height:1.85; }
+:lang(zh) .ed-article h1, :lang(zh) .ed-article #articulo h2 { line-height:1.35; letter-spacing:0; }
+:lang(zh) .ed-page .ed-date { display:inline-flex; flex-direction:column-reverse; gap:.28em; }
+:lang(zh) .ed-page .ed-date span { margin:0; }
+:lang(zh) .ed-page .ed-date span::after { content:"年"; }
+:lang(zh) #ed-current .ed-date { flex-direction:row-reverse; gap:0; }
+@media(max-width:800px) {
+  :lang(zh) .ed-page .ed-date { flex-direction:row-reverse; gap:0; }
+}
+
+html:lang(zh) :is(h1,h2,h3,.ed-copy strong) { text-wrap:balance; }
+html:lang(zh) :is(.topic-text p,.registry-card p,.ed-extract,.ed-article p) { text-wrap:pretty; }
+html:lang(zh) :is(.topic-text h3,.ed-related h3,.registry-card h3) { line-height:1.45; }
+html:lang(zh) :is(.topic-text p,.registry-card p) { line-height:1.65; }
+/* The longer Spanish metric labels can wrap across multiple lines. */
+html:lang(es) #cifras dt { text-wrap:balance; }
+@media(min-width:861px) { html:lang(es) #cifras dt { padding-inline:12px; } }
+@media(max-width:350px) { html:lang(es) #cifras dd { font-size:24px; } }
+@supports (grid-template-rows:subgrid) {
+  html:lang(es) #cifras dl > div { display:grid; grid-template-rows:subgrid; grid-row:span 2; row-gap:0; }
+  html:lang(es) #cifras dt { align-self:center; }
+}
+html:lang(zh) .ala-place .ala-quote { text-wrap:balance; line-height:1.45; }
+
+/* Captions on the Spanish mockups follow the site language. */
+.ala-phone-start, .registry-caption, .ac-caption { display:none; }
+html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
+  display:flex; flex-direction:column; align-items:center; text-align:center;
+  position:absolute; inset:36% 0 0; padding-top:3.3cqw; background:white; color:#15191e;
+}
+.ala-phone-start strong { font-size:3.35cqw; line-height:1.3; }
+.ala-phone-start small { margin-top:1.1cqw; font-size:1.8cqw; }
+.ala-phone-start b {
+  width:68%; margin-top:4.3cqw; text-align:center; color:white; background:var(--ala);
+  font-size:2.55cqw; line-height:2.5; border-radius:5cqw;
+}
+html:lang(zh) .registry-license { container-type:inline-size; }
+html:lang(zh) .registry-caption {
+  display:block; position:absolute; left:5%; top:64%; width:44%; font-size:3cqw; line-height:1.9;
+  color:#444f61; background:linear-gradient(100deg,#edf2f9,#dfe5f0);
+}
+html:lang(zh) .ac-stars {
+  display:flex; position:relative; flex-direction:column; align-items:center;
+  padding-top:152em; background:none; mask-image:none; color:white;
+}
+html:lang(zh) .ac-stars::before {
+  content:""; position:absolute; inset:0;
+  background:var(--pending-art, url(../../assets/index-9.webp)) -1498em -80em / 1920em auto;
+  mask-image:linear-gradient(black 57%, transparent 66%);
+}
+html:lang(zh) .ac-stars .ac-caption { display:block; position:relative; font-size:19em; line-height:1.55; }
+html:lang(zh) .ac-stars .ac-caption:last-child { text-decoration:underline; font-size:17em; }
+</style>
+<!-- end V5 styles -->
 </head>
 <body>
 <header class="site-header">
@@ -100,5 +973,793 @@
     </aside>
   </div>
 </main>
+<!-- V5 scripts: zh.js menu.js editorial.js ui.js -->
+<script data-source="zh.js" data-root="../../">
+// Mexican Spanish source strings, normalized for whitespace, and their Simplified Chinese translations.
+const ALA_ZH = Object.freeze({
+  "Inicio · ALA | Vista previa": "首页 · ALA | 预览",
+  "Inicio · Vista previa del diseño": "首页 · 设计预览",
+  "Regulado por CONDUSEF": "受 CONDUSEF 监管",
+  "Dinero flexible": "灵活借款",
+  "cuando lo necesites": "随时按需申请",
+  "de $100 a $50,000": "100 至 50,000 比索",
+  "Sin aval, sin comprobantes, sin complicaciones": "无需担保，无需证明材料，申请更简单",
+  "Vista de la aplicación ALA": "ALA 应用界面",
+  "Ver el selector de monto": "选择借款金额",
+  "La confianza en ALA": "用户对 ALA 的信任",
+  "La confianza": "用户对",
+  "en ALA": "ALA 的信任",
+  "4.8 de 5 estrellas": "评分 4.8 分，满分 5 分",
+  "Más de un millón de descargas": "下载量超过 100 万次",
+  "Descargas": "下载次数",
+  "96% de satisfacción": "用户满意度 96%",
+  "Satisfacción": "用户满意度",
+  "Voces de México": "来自墨西哥用户的心声",
+  "Me gustó saber desde el principio cuánto iba a pagar en total.": "一开始就知道总共要还多少钱，这点我很喜欢。",
+  "¿Cuánto puedo pedir?": "我能借多少？",
+  "¿Puedo elegir el plazo?": "我可以自选还款期限吗？",
+  "La tasa se me hizo un poco alta, pero sí me sacó del apuro.": "利率对我来说有点高，但确实解了燃眉之急。",
+  "El dinero me llegó justo a tiempo para pagar la renta.": "钱来得正及时，刚好赶上交房租。",
+  "4 razones para": "选择 ALA 的",
+  "elegir ALA": "4 个理由",
+  "Depósito recibido en 3 minutos": "3 分钟到账",
+  "Recibe el dinero en minutos": "几分钟即可到账",
+  "Una vez aprobado tu préstamo, el dinero puede llegar a tu cuenta en minutos. El tiempo de depósito depende de tu banco.": "申请获批后，借款最快几分钟即可到账。具体时间取决于你的开户银行。",
+  "Descarga la app": "下载应用",
+  "Pide solo lo que necesitas": "需要多少，就借多少",
+  "Puedes solicitar de $100 a $50,000 MXN. Una vez que conozcas tu límite, elige cuánto quieres pedir.": "可申请 100 至 50,000 墨西哥比索。查看获批额度后，按需选择借款金额。",
+  "Disminuir el monto en 100 pesos": "减少 100 比索",
+  "Monto del préstamo en pesos mexicanos": "借款金额（墨西哥比索）",
+  "Aumentar el monto en 100 pesos": "增加 100 比索",
+  "Ejemplo de un calendario de pagos": "还款日历示例",
+  "Elige cómo pagar.": "选择适合自己的还款方式",
+  "Compara los plazos disponibles y revisa cuánto pagarías en cada fecha. Elige la opción que mejor se ajuste a tu presupuesto.": "比较不同还款期限，查看每期的还款日期和金额，选出最符合你预算的方案。",
+  "Habla con nosotros, incluso en fin de semana": "周末也能联系客服",
+  "Si tienes dudas sobre tu solicitud o tus pagos, nuestro equipo te atiende todos los días de 9:00 a 18:00.": "申请或还款有疑问？我们的客服团队每天 9:00 至 18:00 为你服务。",
+  "Ver el centro de ayuda de ALA": "查看 ALA 帮助中心",
+  "Solicita tu préstamo en 3 pasos": "申请借款只需 3 步",
+  "Solicita tu préstamo": "申请借款",
+  "en 3 pasos": "只需 3 步",
+  "Ver el siguiente paso": "查看下一步",
+  "Descarga ALA y regístrate": "下载 ALA 并注册",
+  "Instala la app desde Google Play o App Store. Escribe tu número de celular y confirma el código que te llegue por SMS.": "通过 Google Play 或 App Store 安装应用，输入手机号，再填写短信验证码。",
+  "Descargar ALA": "下载 ALA",
+  "Ver requisitos": "查看申请条件",
+  "Completa tu solicitud": "填写并提交申请",
+  "Ingresa tus datos, verifica tu identidad con tu INE vigente y revisa que la cuenta bancaria esté a tu nombre. Luego envía tu solicitud.": "填写个人信息，使用有效的墨西哥选民证（INE）验证身份，确认银行账户在你本人名下后提交申请。",
+  "Revisa tu oferta y confirma": "核对并确认借款方案",
+  "Si tu solicitud se aprueba, elige el monto y el plazo. Antes de aceptar, revisa el costo total y las fechas de pago.": "申请获批后，选择借款金额和期限。确认前，请核对借款总成本和还款日期。",
+  "Tus datos": "个人信息",
+  "Identidad e INE": "身份信息与选民证",
+  "Cuenta bancaria": "银行账户",
+  "Monto y plazo": "借款金额与期限",
+  "Costo total": "借款总成本",
+  "Fechas de pago": "还款日期",
+  "Revisar": "核对信息",
+  "Volver al inicio": "返回首页",
+  "Verifica el registro de ALA en": "核验 ALA 在",
+  "México": "墨西哥的登记信息",
+  "Quantum Wealth Solutions opera ALA. Consulta su registro en el SIPRES de la CONDUSEF y verifica el nombre de la empresa y su clave.": "ALA 由 Quantum Wealth Solutions 运营。你可以在 CONDUSEF 的金融服务机构登记系统（SIPRES）中查询并核对公司名称和登记编号。",
+  "Consultar el SIPRES": "查询 SIPRES 登记信息",
+  "Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R. Clave de registro en el SIPRES 696315": "Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R. 的 SIPRES 登记编号为 696315",
+  "Copiar nombre": "复制名称",
+  "¡Copiado!": "已复制",
+  "Quantum Wealth Solutions opera ALA y está inscrita en el SIPRES de la CONDUSEF.": "ALA 的运营方 Quantum Wealth Solutions 已在 CONDUSEF 的 SIPRES 系统登记。",
+  "Sistema de Registro de Prestadores de Servicios Financieros de la CONDUSEF.": "CONDUSEF 的金融服务机构登记系统。",
+  "Supervisión de la CNBV": "CNBV 监管范围",
+  "La CNBV solo supervisa la prevención del lavado de dinero y del financiamiento al terrorismo.": "CNBV 仅就反洗钱和反恐怖融资事项进行监管。",
+  "Más sobre la CNBV": "了解 CNBV",
+  "Comisiones y quejas": "费用与投诉",
+  "Compara comisiones, reclamaciones y sanciones en el Buró de Entidades Financieras.": "在金融机构信息平台对比各机构的收费、投诉和处罚记录。",
+  "Consultar el Buró": "查询机构信息",
+  "Hecho en México": "墨西哥制造",
+  "En 2026, la Secretaría de Economía de México otorgó a ALA el distintivo «Hecho en México».": "2026 年，墨西哥经济部向 ALA 授予“墨西哥制造”标识。",
+  "Conocer ALA": "了解 ALA",
+  "¿Te contactó alguien a nombre de ALA?": "有人以 ALA 的名义联系你吗？",
+  "Usamos tus datos para verificar tu identidad y evaluar tu solicitud. Consulta el aviso de privacidad para tus derechos.": "我们使用你的信息验证身份并评估申请。请查阅隐私声明，了解你享有的权利。",
+  "Leer el aviso de privacidad": "阅读隐私声明",
+  "ALA nunca te pedirá que transfieras dinero a una cuenta personal. Si recibes un mensaje sospechoso, contáctanos.": "ALA 绝不会要求你向个人账户转账。如收到可疑消息，请联系我们。",
+  "Contactar a ALA": "联系 ALA",
+  "ALA en los medios": "媒体眼中的 ALA",
+  "ALA en": "媒体眼中的",
+  "los medios": "ALA",
+  "Ver más noticias": "查看更多新闻",
+  "Ver más": "查看更多",
+  "Noticia anterior": "上一条新闻",
+  "Noticia siguiente": "下一条新闻",
+  "Opinión anterior": "上一条评价",
+  "Opinión siguiente": "下一条评价",
+  "Usa las flechas para cambiar de tarjeta": "使用左右方向键切换卡片",
+  "La fintech mexicana ALA Préstamos redefine la experiencia del microcrédito mediante la autonomía tecnológica": "墨西哥金融科技企业 ALA Préstamos 以自主技术重塑小额信贷体验",
+  "15 ENE 2026": "2026年1月15日",
+  "25 ENE 2026": "2026年1月25日",
+  "Noticias de ALA": "ALA 新闻中心",
+  "ALA suma tres visitas a la UNAM para reclutar talento local": "ALA 三赴墨西哥国立自治大学招聘本地人才",
+  "Leer la noticia": "阅读新闻",
+  "Tecnología para ampliar el acceso al crédito": "用科技让更多人获得信贷服务",
+  "Leer más": "阅读更多",
+  "Nuestros usuarios": "用户评价",
+  "Reseñas resumidas de Google Play": "评价摘自 Google Play，内容经精简",
+  "Google Play y App Store": "Google Play 和 App Store",
+  "Ama de casa": "家庭主妇",
+  "Primera vez": "首次借款",
+  "Hace 3 semanas": "3 周前",
+  "Le resultó sencillo llenar el formulario y pudo revisar el contrato con calma. Los plazos de pago le parecieron adecuados. Nunca había pedido un préstamo desde una aplicación. Siempre pensé que tendría que presentar muchos documentos o hacer algún trámite en persona.": "表格填起来很简单，合同也能慢慢看，还款期限对我来说挺合适。我以前从没用应用借过钱，总以为要交一大堆材料，或是亲自跑一趟办手续。",
+  "Nunca había pedido un préstamo desde una aplicación. Siempre pensé que tendría que presentar muchos documentos o hacer algún trámite en persona. Descargué ALA un domingo por la tarde.": "我之前从没用应用借过钱，一直以为要交很多材料，或者得本人到场办手续。一个星期天下午，我下载了 ALA。",
+  "Tengo dos hijos y entre los gastos de la escuela, la comida y los servicios de la casa, trato de llevar un control de lo que gasto cada mes. Antes acostumbraba anotar mis pendientes en una libreta, pero a veces se me pasaban algunas fechas.": "我有两个孩子，每个月都得算好上学、吃饭和家里水电这些开销。以前我把要办的事都记在本子上，可有时候还是会错过几笔账单的缴费日期。",
+  "Respuestas a las preguntas frecuentes": "常见问题解答",
+  "Centro de ayuda": "帮助中心",
+  "Cuando lo necesites, abre ALA.": "需要用钱时，打开 ALA。",
+  "Descarga la app y consulta las opciones de préstamo disponibles para ti": "下载应用，查看你可以选择的借款方案",
+  "Contacto, información de la empresa y documentos legales": "联系方式、公司信息与法律文件",
+  "Contacto y documentos de ALA": "ALA 联系方式与相关文件",
+  "ALA · Inicio": "ALA 首页",
+  "Contáctanos": "联系我们",
+  "Si necesitas ayuda, llama a nuestra línea de atención o envíanos un correo electrónico.": "如需帮助，请拨打客服热线或给我们发送邮件。",
+  "Atención en línea": "在线客服",
+  "Teléfono": "电话",
+  "Correo electrónico": "电子邮箱",
+  "Horario de atención": "服务时间",
+  "De lunes a domingo, de 9:00 a 18:00.": "周一至周日 9:00 至 18:00",
+  "Por favor, envía por correo electrónico el problema que presentas e incluye tu número de teléfono para que podamos confirmarlo contigo y solucionarlo más rápido.": "请在邮件中说明遇到的问题并留下联系电话，方便我们向你核实情况，尽快解决问题。",
+  "Sobre nosotros": "关于我们",
+  "Razón social": "公司全称",
+  "Dirección de la empresa": "公司地址",
+  "AV. PASEO DE LA REFORMA 295, PISO 6 OFICINA 1503,": "改革大道 295 号，6 楼 1503 室",
+  "COL. CUAUHTÉMOC, CUAUHTÉMOC,": "夸乌特莫克区，夸乌特莫克街区",
+  "CIUDAD DE MÉXICO, C.P. 06500, MÉXICO": "墨西哥，墨西哥城，邮编 06500",
+  "Unidad especializada de atención a usuarios (UNE)": "用户服务专责部门（UNE）",
+  "UNE ALA": "ALA 用户服务专责部门",
+  "Despacho de cobranza": "催收机构",
+  "Documentos Legales": "法律文件",
+  "Contrato de Préstamo": "借款合同",
+  "Aviso de Privacidad": "隐私声明",
+  "Términos y Condiciones de Uso": "使用条款与条件",
+  "Síguenos": "关注我们",
+  "La Comisión Nacional para la Protección y Defensa de los Usuarios de Servicios Financieros (CONDUSEF) es el organismo público encargado de promover, asesorar, proteger y defender los derechos e intereses de los usuarios frente a las instituciones financieras.": "墨西哥国家金融服务用户保护与维权委员会（CONDUSEF）是负责维护金融服务用户权益的公共机构，在用户与金融机构往来时提供咨询和权益保障。",
+  "Para más información, consulta el sitio oficial de la": "了解更多信息，请访问官方网站",
+  "ALA se encuentra inscrita en el Sistema de Registro de Prestadores de Servicios Financieros (SIPRES). Este registro otorga constancia del reconocimiento oficial de la entidad, ofreciendo validación con efectos frente a terceros sobre su presencia real y funcionamiento regular.": "ALA 已在金融服务机构登记系统（SIPRES）登记。这项登记证明该机构获得官方认可，第三方可据此核实其实际存在及正常运营情况。",
+  "Consulta directamente en el portal de": "直接查询登记信息，请访问",
+  "ALA es una entidad supervisada por la Comisión Nacional Bancaria y de Valores (CNBV), autoridad encargada de regular y monitorear nuestro funcionamiento operativo y financiero en conjunto con la CONDUSEF.": "ALA 受墨西哥国家银行和证券委员会（CNBV）监管。该委员会与 CONDUSEF 共同负责规范和监督我们的运营与财务活动。",
+  "Puedes verificar nuestra situación regulatoria en el portal oficial de la": "核验我们的监管情况，请访问",
+  "Buró de Entidades Financieras": "金融机构信息平台",
+  "El Buró de Entidades Financieras da reconocimiento e integra el historial general de cumplimiento normativo, desempeño operativo y actualizaciones de valor con las que cuenta ALA para brindar mayor transparencia a los usuarios.": "金融机构信息平台收录并汇总 ALA 的合规记录、经营表现和重要更新，方便用户了解相关情况。",
+  "Puedes consultar la información en el portal del": "如需查询详情，请访问",
+  "Hecho en México · Noticias de ALA": "墨西哥制造 · ALA 新闻",
+  "Recibimos este distintivo por parte de la Secretaría de Economía, 2026": "2026 年，墨西哥经济部向我们授予“墨西哥制造”标识。",
+  "Tecnología y seguridad · ALA | Vista previa": "技术与安全 · ALA | 预览",
+  "Tecnología y seguridad · Vista previa del diseño": "技术与安全 · 设计预览",
+  "Tecnología y seguridad": "技术与安全",
+  "Secciones de seguridad": "安全专题导航",
+  "Tecnología": "技术",
+  "Datos y privacidad": "数据与隐私",
+  "Prevención de fraudes": "防范诈骗",
+  "Ayuda urgente": "紧急求助",
+  "La tecnología de tu": "贷款背后的",
+  "préstamo": "技术",
+  "Evaluación con IA": "AI 智能评估",
+  "Nuestros modelos analizan tu solicitud y estiman tu capacidad de pago para asignar un monto y reducir tiempos de espera.": "我们的模型会分析你的申请，评估还款能力，据此确定额度，缩短等待时间。",
+  "Un límite que se adapta a ti": "适合你的贷款额度",
+  "Puedes solicitar de $100 a $50,000 MXN, con plazos de 61 a 154 días. Tu historial de pagos influye en el monto y los plazos disponibles.": "你可以申请 100 至 50,000 墨西哥比索，期限为 61 至 154 天。可选额度和期限会受还款记录影响。",
+  "Verificación de identidad": "身份核验",
+  "Verificamos tu rostro, la autenticidad de tu INE y la seguridad de tu dispositivo para detectar intentos de suplantación.": "我们会核对你的面部信息，验证选民证（INE）的真伪，并检查设备安全，识别身份冒用风险。",
+  "Monitoreo las 24 horas": "24 小时监测",
+  "Supervisamos las solicitudes, los depósitos y los pagos las 24 horas. Detectamos fallas y hacemos pruebas de seguridad antes de cada actualización.": "我们全天监测申请、放款和还款情况。每次更新前，我们都会排查故障并进行安全测试。",
+  "Seguridad de": "银行级",
+  "nivel bancario": "安全保障",
+  "Cifrado de nivel bancario en todo el proceso": "全程采用银行级加密",
+  "Ciframos los datos con TLS/SSL durante toda la transmisión. Almacenamos tus datos de identidad esenciales, la CLABE de tu cuenta bancaria y los datos de tus operaciones de forma aislada, con enmascaramiento de datos y cifrado AES-256.": "数据传输全程采用 TLS/SSL 加密。你的核心身份信息、银行账户标准代码（CLABE）和交易数据均隔离存储，并进行数据脱敏和 AES-256 加密。",
+  "Transparencia en los permisos de la app": "应用权限用途透明",
+  "Detallamos los usos permitidos y los expresamente prohibidos para cada permiso. La cámara se usa solo para fotografiar tu INE y realizar la prueba de vida. Las notificaciones informan sobre la aprobación, los pagos y la seguridad.": "我们会列明每项权限允许和禁止的用途。相机仅用于拍摄选民证（INE）和活体检测，通知用于提醒你查看审批结果、还款信息和安全提示。",
+  "Monitoreo de operaciones inusuales en tiempo real": "实时监测异常交易",
+  "Las 24 horas, los 7 días de la semana, detectamos inicios de sesión desde ubicaciones inusuales, cambios a dispositivos desconocidos y operaciones con una frecuencia atípica.": "我们全天候监测异地登录、切换至陌生设备以及操作频率异常等情况。",
+  "Protección de tus derechos sobre tus datos personales": "保障你的个人信息权利",
+  "Conforme a la LFPDPPP, tienes derechos ARCO sobre tus datos personales. Puedes solicitar el acceso, la rectificación, la cancelación y la oposición a su tratamiento.": "根据墨西哥《私人持有个人数据保护联邦法》（LFPDPPP），你享有 ARCO 权利，可以申请查阅、更正、删除个人信息，也可以反对处理你的个人信息。",
+  "CLABE protegida con TLS/SSL": "CLABE 银行账户代码受 TLS/SSL 加密保护",
+  "Tres reglas para evitar fraudes": "防范诈骗的三条守则",
+  "ALA limita los datos que recopila y no obtiene información privada de forma ilícita. No amenazamos ni acosamos a tus familiares o amistades para cobrar. Si esto ocurre,": "ALA 仅收集必要的数据，不会非法获取私人信息。我们不会为催收而威胁或骚扰你的亲友。如果你遇到这种情况，请",
+  "repórtalo a ALA": "向 ALA 举报",
+  ".": "。",
+  "No pagues por adelantado": "不提前付款",
+  "ALA no cobra anticipos. Antes de aceptar, revisa el monto, el plazo, la tasa y el Costo Anual Total (CAT). No transfieras a cuentas personales. Usa solo la referencia de pago generada en la app oficial.": "ALA 不收取预付款。接受贷款前，请核对金额、期限、利率和年度总成本（CAT）。不要向个人账户转账，还款时只使用官方应用生成的付款参考号。",
+  "Evita enlaces y archivos sospechosos": "不打开可疑链接和文件",
+  "Descarga ALA solo desde Google Play o App Store. ALA nunca envía archivos APK por mensaje privado. No abras enlaces desconocidos ni permitas la instalación de apps de origen desconocido.": "请仅通过 Google Play 或 App Store 下载 ALA。ALA 不会通过私信发送 APK 安装包。请勿打开陌生链接，也不要允许设备安装来源不明的应用。",
+  "No compartas códigos ni contraseñas": "不透露验证码和密码",
+  "No compartas tu contraseña ni tus códigos de verificación.": "请勿向他人透露密码或验证码。",
+  "Alertas": "ALA",
+  "de fraude de ALA": "防骗提醒",
+  "Sin cobros antes del desembolso": "放款前不收取任何费用",
+  "ALA nunca te pedirá que transfieras dinero por ningún motivo antes de entregarte el préstamo. Antes de que lo confirmes, la app oficial muestra el monto, el plazo, la tasa de interés y el Costo Anual Total (CAT). Si te piden dinero antes de entregarte el préstamo, es 100% seguro que se trata de un fraude.": "ALA 不会以任何理由要求你在放款前转账。确认借款前，官方应用会显示金额、期限、利率和年度总成本（CAT）。凡要求先付款再放款的，100% 是诈骗。",
+  "Identifica la app y los canales oficiales de ALA": "认准 ALA 官方应用和联系渠道",
+  "Descarga ALA únicamente desde": "仅通过以下平台下载 ALA",
+  "Nuestro único sitio oficial es": "唯一官方网站",
+  "nuestro correo es": "客服邮箱",
+  "y nuestras líneas de atención son": "客服热线",
+  "y": "和",
+  "Las referencias de pago se generan en tiempo real solo en la app oficial. ALA nunca envía archivos APK por mensaje privado. No abras enlaces desconocidos ni permitas la instalación de apps de origen desconocido. Si instalaste una app sospechosa, desinstálala de inmediato, revisa tu celular con un antivirus y cambia tu contraseña cuanto antes.": "付款参考号仅在官方应用内实时生成。ALA 不会通过私信发送 APK 安装包。请勿打开陌生链接，也不要允许设备安装来源不明的应用。如果已安装可疑应用，请立即卸载，用安全软件检查手机并尽快更改密码。",
+  "Privacidad y prevención de prácticas indebidas de cobranza": "保护隐私，防范不当催收",
+  "ALA cumple con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y las normas de cobranza aplicables en México. Solo recopilamos los datos necesarios. Nunca obtenemos información privada de forma ilícita ni recurrimos a prácticas de cobranza como las de los montadeudas, que incluyen amenazas y acoso a familiares o amistades.": "ALA 遵守墨西哥《私人持有个人数据保护联邦法》（LFPDPPP）和当地适用的催收规定。我们只收集必要数据，不会非法获取私人信息，也不会采用恶意网贷平台威胁、骚扰借款人亲友等催收手段。",
+  "Guía de seguridad en caso de emergencia": "安全应急指南",
+  "¿Sospechas de un fraude, detectaste actividad inusual en tu cuenta o perdiste tu celular?": "怀疑遭遇诈骗、发现账户异常，或是手机丢失？",
+  "Mantén la calma. Sigue de inmediato estos tres pasos para limitar las pérdidas y contactar al equipo de seguridad de ALA.": "请保持冷静，立即按以下三步操作，减少损失并联系 ALA 安全团队。",
+  "Interrumpe el contacto y las transferencias": "停止联系和转账",
+  "Deja de comunicarte con la persona sospechosa y no envíes más dinero. Si abriste un enlace sospechoso o revelaste tu contraseña, cámbiala de inmediato.": "停止与可疑人员联系，不要再汇款。如果你打开了可疑链接或泄露了密码，请立即修改密码。",
+  "Verifica lo ocurrido y protege tu cuenta por canales oficiales": "通过官方渠道核实情况，保护账户",
+  "Contáctanos por el chat de la app o por los teléfonos o el correo indicados al pie del sitio oficial de ALA. Incluye tu número de celular registrado para que podamos revisar la actividad inusual o bloquear las operaciones de riesgo.": "请通过应用内在线客服，或 ALA 官网底部列出的电话、邮箱联系我们。请提供注册手机号，以便我们核查异常活动或拦截高风险操作。",
+  "Conserva las pruebas y presenta una denuncia": "保留证据，及时报案",
+  "No borres las conversaciones, los números de teléfono, las cuentas de destino ni los comprobantes de transferencia. Si sufriste una pérdida, denúnciala cuanto antes a la policía local.": "请保留聊天记录、电话号码、收款账户和转账凭证。如有损失，请尽快向当地警方报案。",
+  "Canales de": "联系",
+  "Canales de servicio al": "客户",
+  "servicio al": "客户",
+  "cliente": "服务",
+  "Puedes contactarnos a través del chat de la app de ALA. Nuestro horario de atención es de lunes a domingo, de 9:00 a 18:00.": "你可以通过 ALA 应用内的在线客服联系我们。服务时间为周一至周日 9:00 至 18:00。",
+  "Líneas de atención": "客服热线",
+  "Copiar número 800 953 0794": "复制号码 800 953 0794",
+  "Copiar número": "复制号码",
+  "Copiar número 800 288 3450": "复制号码 800 288 3450",
+  "Noticias · ALA | Vista previa": "新闻中心 · ALA | 预览",
+  "Noticias · Vista previa del diseño": "新闻中心 · 设计预览",
+  "Comunicados y cobertura en medios": "新闻公告与媒体报道",
+  "ALA en YouTube": "ALA 的 YouTube 频道",
+  "ALA en Facebook": "ALA 的 Facebook 主页",
+  "ALA en TikTok": "ALA 的 TikTok 账号",
+  "Noticias destacadas": "焦点新闻",
+  "Elegir noticia destacada": "选择焦点新闻",
+  "Más": "更多",
+  "novedades": "动态",
+  "Cerrar": "关闭",
+  "Sobre ALA · ALA | Vista previa": "关于 ALA | 预览",
+  "Sobre ALA · Vista previa del diseño": "关于 ALA · 设计预览",
+  "Av. Paseo de la Reforma 295, piso 6, oficina 1503, Col. Cuauhtémoc, C.P. 06500, Ciudad de México.": "墨西哥城夸乌特莫克区改革大道 295 号 6 层 1503 室，邮编 06500。",
+  "Correo de atención al cliente": "客服邮箱",
+  "Línea de atención al cliente": "客服热线",
+  "Web oficial": "官方网站",
+  "App oficial": "官方应用",
+  "Puede descargar ALA a través del sitio web oficial o desde Google Play.": "你可以通过官网或 Google Play 下载 ALA。",
+  "ALA obtiene la autorización de uso del distintivo \"HECHO EN MÉXICO\"": "ALA 获准使用“墨西哥制造”标识",
+  "Crédito para trabajadores en México": "面向墨西哥劳动者的信贷服务",
+  "Inclusión financiera con crédito digital": "通过数字信贷推动普惠金融",
+  "Revisa tus datos antes de enviar la solicitud": "提交申请前，请核对个人信息",
+  "Así te orienta el equipo de atención": "客服团队如何帮助你",
+  "El 10 de noviembre de 2026, la Secretaría de Economía otorgó a QUANTUM WEALTH SOLUTIONS, S.A.P.I. DE C.V., SOFOM, E.N.R., entidad operadora de ALA en México, la autorización para utilizar el distintivo \"HECHO EN MÉXICO\" con fines publicitarios.": "2026 年 11 月 10 日，墨西哥经济部授权 ALA 在墨西哥的运营主体 QUANTUM WEALTH SOLUTIONS, S.A.P.I. DE C.V., SOFOM, E.N.R. 在广告宣传中使用“墨西哥制造”标识。",
+  "El 13 de noviembre, ALA y su entidad operadora, QUANTUM (Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.), participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas.": "11 月 13 日，ALA 与运营主体 QUANTUM（Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.）参加了第二场中资企业专场招聘会。",
+  "El reportaje aborda cómo la evaluación digital y el desarrollo gradual del crédito buscan reducir barreras para personas con poco o ningún historial financiero en México.": "报道介绍了数字化评估和逐步建立信用记录如何帮助墨西哥信用记录较少或没有信用记录的人降低借款门槛。",
+  "El comunicado presenta el enfoque digital de ALA ante necesidades de liquidez de corto plazo, como gastos familiares imprevistos o faltantes antes del día de pago.": "公告介绍了 ALA 如何通过数字化服务，帮助用户应对家庭突发支出、发薪日前资金不足等短期周转需求。",
+  "El comunicado describe un modelo de crédito digital orientado a personas con acceso limitado a servicios financieros y a necesidades de liquidez de corto plazo.": "公告介绍了一种数字信贷模式，为较难获得金融服务的人群提供短期资金周转支持。",
+  "Comprueba tu nombre, celular y correo antes de enviar la solicitud. Si encuentras un error, corrígelo y revisa el resumen actualizado.": "提交申请前，请核对姓名、手机号和邮箱。如有错误，请更正后再次核对更新后的申请摘要。",
+  "Al pedir ayuda, explica en qué paso surgió tu duda y ten a la mano el aviso o los datos del pago que necesitas consultar.": "寻求帮助时，请说明你在哪一步遇到问题，并准备好相关提示信息或需要查询的付款资料。",
+  "Ver el registro de ALA": "查看 ALA 登记信息",
+  "Ver los pasos de la solicitud": "查看申请步骤",
+  "Ver canales de atención": "查看客服渠道",
+  "25 ENE": "1月25日",
+  "23 ENE": "1月23日",
+  "17 ENE": "1月17日",
+  "24 SEP": "9月24日",
+  "27 AGO": "8月27日",
+  "Ver menos": "收起",
+  "carrusel": "轮播图",
+  "Enlace copiado": "链接已复制",
+  "¿Te piden dinero por adelantado para liberar tu préstamo? · ALA | Vista previa": "有人要求先交钱才放款？ · ALA | 预览",
+  "¿Te piden dinero por adelantado para liberar tu préstamo? · Vista previa del diseño": "有人要求先交钱才放款？ · 设计预览",
+  "Volver al blog": "返回博客",
+  "Copiar enlace del artículo": "复制文章链接",
+  "Compartir": "分享",
+  "¿Te piden dinero por adelantado para liberar tu préstamo?": "有人要求先交钱才放款？",
+  "Seguridad y prevención de fraudes": "安全与防骗",
+  "7 SEP 2026": "2026年9月7日",
+  "1 min de lectura": "阅读约需 1 分钟",
+  "Recibes un mensaje que dice que tu préstamo está aprobado, pero para recibir el dinero tienes que transferir una «cuota de activación». El mensaje incluye una cuenta personal y un plazo de diez minutos.": "你收到一条消息，说贷款已经获批，但要先转一笔“激活费”才能拿到钱。对方发来一个个人账户，还要求你在十分钟内转账。",
+  "Detén la conversación": "先停止联系",
+  "No hagas el depósito ni compartas contraseñas o códigos de verificación. Guarda el mensaje, el número de contacto y los datos de la cuenta que te enviaron.": "不要转账，也不要透露密码或验证码。保存好对方发来的消息、联系电话和收款账户信息。",
+  "Verifica por otra vía": "换个渠道核实",
+  "Entra directamente al sitio de la institución y busca ahí su teléfono de atención. Consulta si existe una solicitud a tu nombre. No uses el enlace ni el teléfono que venían en el mensaje.": "直接进入贷款机构的官网，查找客服电话，询问是否有人用你的名字提交了申请。别点消息里的链接，也别拨打其中的电话号码。",
+  "Si ya transferiste": "如果已经转了钱",
+  "Contacta a tu banco por sus canales oficiales para reportar la operación. Ten a la mano el comprobante, la fecha y la referencia. Conserva el folio de tu reporte.": "请通过银行的官方渠道联系银行，报告这笔交易。准备好转账凭证、交易日期和交易参考号，并保留银行提供的受理编号。",
+  "Cómo identificar un crédito exprés fraudulento": "如何识别“快速贷款”骗局",
+  "Más artículos": "更多文章",
+  "¿Qué pasa con tus datos cuando eliminas una app de préstamos?": "卸载贷款应用后，你的数据会怎样？",
+  "Educación financiera": "金融知识",
+  "¿Cómo solicitar un préstamo personal en México paso a paso?": "在墨西哥申请个人贷款，要走哪几步？",
+  "¿Por qué dos préstamos con la misma tasa pueden costar diferente?": "利率相同，为什么两笔贷款的总费用不同？",
+  "¿Qué pasa con tus datos cuando eliminas una app de préstamos? · ALA | Vista previa": "卸载贷款应用后，你的数据会怎样？ · ALA | 预览",
+  "¿Qué pasa con tus datos cuando eliminas una app de préstamos? · Vista previa del diseño": "卸载贷款应用后，你的数据会怎样？ · 设计预览",
+  "Borrar una app del teléfono, cerrar una cuenta y pedir la eliminación de datos son acciones distintas. La diferencia se entiende mejor con un ejemplo.": "卸载应用、注销账户和申请删除数据是三件不同的事。用一张照片就能说明它们的区别。",
+  "La foto que ya enviaste": "已经上传的照片会被删除吗？",
+  "Cuando autorizas el uso de la cámara, puedes enviar una foto de tu identificación. Quitar el permiso impide que la aplicación vuelva a usar esa cámara. La imagen que ya enviaste no se borra con ese cambio.": "允许应用使用相机后，你可以拍摄并上传证件照。关闭相机权限后，应用就不能再使用这部手机的相机，但你之前上传的照片仍然存在。",
+  "Lo que puedes revisar en el teléfono": "在手机上能查到什么？",
+  "En los ajustes de tu dispositivo, abre la lista de aplicaciones y consulta los permisos. Revisa cuáles siguen activos y para qué se utilizan. Desinstalar la app tampoco confirma el cierre de tu cuenta.": "打开手机设置中的应用列表，查看哪些权限仍然开启，以及应用会如何使用这些权限。即便已经卸载应用，也不能据此判断账户是否注销。",
+  "Dónde consultar qué datos se conservan": "如何查询平台保留了哪些数据？",
+  "Busca en el aviso de privacidad el contacto responsable y el procedimiento para consultar o solicitar la eliminación de tus datos. Pide una respuesta sobre qué información se conserva y durante cuánto tiempo. Guarda el folio de tu solicitud.": "在隐私声明中查找负责人的联系方式，以及查询或申请删除数据的流程。询问平台会保留哪些信息、保留多久，并保存申请的受理编号。",
+  "Cómo gestionar tu cuenta y tus datos desde Google Play": "如何通过 Google Play 管理账户和数据",
+  "¿Qué hacer si se te pasó la fecha de pago de tu préstamo?": "错过了贷款还款日怎么办？",
+  "La despensa semanal sin gastar de más · ALA | Vista previa": "怎么买齐一周的食材又不超支？ · ALA | 预览",
+  "La despensa semanal sin gastar de más · Vista previa del diseño": "怎么买齐一周的食材又不超支？ · 设计预览",
+  "La despensa semanal sin gastar de más": "怎么买齐一周的食材又不超支？",
+  "Presupuesto diario": "日常预算",
+  "La lista de la despensa empieza en casa. Antes de salir, revisa qué queda en el refrigerador y qué alimentos necesitas consumir primero.": "出门采购前，先看看冰箱里还剩什么、哪些食物需要尽快吃完，再列购物清单。",
+  "Planea las comidas que sí harás en casa": "先算清这周有几顿在家吃",
+  "Si vas a comer fuera dos días, descuéntalos del menú. Agrupa los ingredientes que puedas aprovechar en distintas comidas y anota la cantidad que te falta.": "如果有两天要在外面吃饭，做菜单时就扣掉这两天。把几顿饭都能用上的食材列在一起，记下还缺多少。",
+  "Divide el dinero antes de comprar": "采购前先分好预算",
+  "Si cuentas con $350 para la semana, una posible lista reserva $150 para frutas y verduras, $120 para proteínas y $80 para otros básicos. Ajusta las cantidades a tus precios y a lo que ya tienes.": "假设这周有 350 比索的采购预算，可以安排 150 比索买蔬果、120 比索买富含蛋白质的食物，剩下的 80 比索买其他必需品。再根据当地价格和家里的存货做调整。",
+  "Compara por kilo o por pieza": "按每公斤或每件的价格来比较",
+  "Dos paquetes de distinto tamaño pueden ser difíciles de comparar. Divide el precio entre la cantidad. Si parte del paquete grande se echaría a perder, considera la porción que realmente vas a usar.": "两种包装大小不同，直接比总价很难判断哪种更划算。用价格除以重量或件数，就能算出单价。如果买大包装会吃不完、放坏一部分，还要考虑实际能用掉的量。",
+  "Guía de la CONDUSEF para elaborar un presupuesto": "CONDUSEF 预算编制指南",
+  "¿Cuánto gastas en pasajes a la semana?": "每周交通费要花多少？",
+  "Cómo detectar tus gastos hormiga": "如何发现容易忽略的小额开销？",
+  "Cómo estirar $700 hasta la quincena": "如何用 700 比索撑到下个发薪日",
+  "Cómo detectar tus gastos hormiga · ALA | Vista previa": "如何发现容易忽略的小额开销？ · ALA | 预览",
+  "Cómo detectar tus gastos hormiga · Vista previa del diseño": "如何发现容易忽略的小额开销？ · 设计预览",
+  "Un café de camino al trabajo o una compra rápida en la tienda pueden pasar inadvertidos. Para ver cuánto representan, registra esos pagos durante una semana.": "上班路上的一杯咖啡、在小店里随手买的东西，都容易被忽略。连续记上一周，就能看出这些小钱加起来有多少。",
+  "Anota también el efectivo": "现金支出也要记",
+  "Al final del día revisa los movimientos de tu cuenta y agrega las compras en efectivo. Apunta qué compraste, cuánto costó y cuándo lo hiciste.": "每天晚上核对账户明细，再补上用现金买的东西。记下买了什么、花了多少钱，以及购买时间。",
+  "Busca lo que se repite": "找出反复出现的开销",
+  "Un café de $25 durante cinco días suma $125. Si además compras una botana de $15 tres veces, el gasto semanal llega a $170.": "每天买一杯 25 比索的咖啡，五天就要花 125 比索。如果再买三次零食，每次 15 比索，这周的花销就到了 170 比索。",
+  "Elige un cambio pequeño": "试着做一个小调整",
+  "Si disfrutas ese café, puedes dejarlo en el presupuesto. Prueba llevar una botana de casa un par de días y revisa al final de la semana si el cambio te funcionó.": "喜欢喝那杯咖啡，就把它留在预算里。试着选两天从家里带零食，到周末再看看这样做是否适合自己。",
+  "Más sobre los gastos hormiga en la CONDUSEF": "查看 CONDUSEF 对零散小额支出的介绍",
+  "Microcréditos para una inclusión · ALA | Vista previa": "小额贷款如何让更多人获得金融服务？ · ALA | 预览",
+  "Microcréditos para una inclusión · Vista previa del diseño": "小额贷款如何让更多人获得金融服务？ · 设计预览",
+  "Microcréditos para una inclusión": "小额贷款如何让更多人获得金融服务？",
+  "Para quien recibe ingresos en días distintos, una compra necesaria puede llegar antes que el siguiente pago. Un microcrédito es una forma de cubrir una cantidad pequeña durante un plazo definido.": "如果收入到账的日子不固定，有些必要开销可能赶在下一笔收入之前。小额贷款可以用来填补这笔小额缺口，并在约定期限内偿还。",
+  "El calendario cambia la decisión": "还款日期如何影响选择？",
+  "Piensa en una persona que necesita reparar su herramienta de trabajo y cobrará un pedido el viernes. Además del precio de la reparación, le interesa saber cuándo vence el primer pago y cuánto tendrá que devolver en total.": "假设有人急需修理工作用的工具，到周五才能收到订单款。除了修理费，他还得弄清第一笔还款什么时候到期、总共要还多少钱。",
+  "Qué información conviene tener a la vista": "申请前要看清哪些信息？",
+  "En una solicitud digital, revisa el monto que recibirías, las fechas, el costo completo y los canales de atención. Si algún dato no aparece claro, pide una explicación antes de aceptar.": "在线申请时，核对实际到账金额、各期还款日期、全部费用和客服渠道。有不清楚的地方，先问明白再决定是否接受。",
+  "Un ejemplo para comparar": "举个例子比较两种方案",
+  "Si dos opciones ofrecen la misma cantidad, escribe una fila por cada pago. Suma los importes y compara las fechas con los días en que recibes ingresos. Así podrás ver el efecto de cada opción en tu semana.": "如果两种方案的到账金额相同，可以把每期还款单独列成一行。加总各期金额，再把还款日和收入到账日放在一起比较，就能看出每种方案会给这周的开支带来什么影响。",
+  "Eventos": "活动",
+  "¿Qué hacer si se te pasó la fecha de pago de tu préstamo? · ALA | Vista previa": "错过了贷款还款日怎么办？ · ALA | 预览",
+  "¿Qué hacer si se te pasó la fecha de pago de tu préstamo? · Vista previa del diseño": "错过了贷款还款日怎么办？ · 设计预览",
+  "Abres la app y descubres que el pago venció ayer. Antes de usar el importe que anotaste la semana pasada, revisa qué saldo aparece hoy.": "打开应用才发现还款日是昨天。先看看今天显示的待还金额，再决定是否按上周记下的数额付款。",
+  "Confirma si el pago quedó registrado": "确认上次还款是否入账",
+  "Si ya hiciste la transferencia, busca el comprobante y compara la fecha, el importe y la referencia con los de la app. Si aún no se refleja, pide una aclaración antes de repetir el pago.": "如果已经转过账，找出凭证，逐项核对日期、金额和付款参考号是否与应用中的记录一致。若款项还没入账，先请客服核查，以免重复付款。",
+  "Consulta el saldo al día": "查询最新待还金额",
+  "Localiza en tu contrato el apartado de atrasos. Si aparece un cargo nuevo, pide el desglose y pregunta qué periodo cubre. El importe de una captura anterior puede haber cambiado.": "在合同中找到逾期条款。如果出现新的费用，请对方提供明细，说明这笔费用对应哪段时间。之前截图上的金额可能已经变了。",
+  "Guarda la confirmación": "保留书面确认和付款凭证",
+  "Si no puedes cubrir el saldo completo, consulta con la institución qué opciones existen y cuál sería el costo de cada una. Conserva por escrito el acuerdo y los comprobantes de pago.": "如果暂时无法一次还清，向贷款机构了解还有哪些可选方案，以及每种方案要花多少钱。留好书面约定和付款凭证。",
+  "¿Cuánto gastas en pasajes a la semana? · ALA | Vista previa": "每周交通费要花多少？ · ALA | 预览",
+  "¿Cuánto gastas en pasajes a la semana? · Vista previa del diseño": "每周交通费要花多少？ · 设计预览",
+  "Ir al trabajo cuesta más que el primer boleto si necesitas hacer un transbordo. Para calcular la semana completa, anota cada tramo de ida y vuelta.": "上班途中如果需要换乘，第一张车票的价格只占通勤费的一部分。要算清一周的交通费，得把往返的每一程都记下来。",
+  "Cuenta cada trayecto": "把每一程都算进去",
+  "Supón que tomas un autobús de $8 y después otro de $6. La ida suma $14. Si regresas por la misma ruta, el transporte del día te cuesta $28.": "假设你先花 8 比索坐一趟公交车，再花 6 比索换乘另一趟，单程就是 14 比索。如果原路返回，一天的交通费就是 28 比索。",
+  "Multiplica solo por los días que viajas": "只算实际出行的天数",
+  "En cinco días son $140. Si trabajas un día desde casa, el mismo cálculo da $112. Suma por separado los traslados del fin de semana.": "按这个路线坐五天车要花 140 比索。如果其中一天在家办公，通勤费就降到 112 比索。周末的交通费再另算。",
+  "Distingue recargas y viajes": "充值和乘车别重复记账",
+  "Si usas una tarjeta de transporte, anota lo que gastas en viajes o lo que recargas. Registrar las dos cosas como gastos distintos duplica el total.": "如果使用交通卡，可以记每次乘车的费用，也可以记充值金额。两项都算作支出，就把同一笔钱算了两次。",
+  "¿Cómo solicitar un préstamo personal en México paso a paso? · ALA | Vista previa": "在墨西哥申请个人贷款，要走哪几步？ · ALA | 预览",
+  "¿Cómo solicitar un préstamo personal en México paso a paso? · Vista previa del diseño": "在墨西哥申请个人贷款，要走哪几步？ · 设计预览",
+  "Antes de llenar la solicitud, anota para qué necesitas el dinero, cuánto te hace falta y en qué fechas podrías hacer los pagos.": "填申请表前，先写下这笔钱要用在哪儿、还差多少钱，以及哪些日期能安排还款。",
+  "1. Prepara tus datos": "1. 准备申请资料",
+  "Revisa los requisitos de la institución en su sitio oficial. Ten a la mano tu identificación vigente y los datos de una cuenta bancaria a tu nombre. Comprueba que el nombre esté escrito igual en ambos documentos.": "在贷款机构的官网上查看申请条件。准备好有效身份证件和本人名下的银行账户资料，确认两份资料上的姓名写法完全一致。",
+  "2. Envía la solicitud": "2. 提交申请",
+  "En la aplicación oficial, revisa el aviso de privacidad, completa los datos que te pidan y verifica tu identidad. Confirma el teléfono y la cuenta de depósito antes de enviar la información.": "打开官方应用，阅读隐私声明，按要求填写资料并完成身份验证。提交前，再核对一遍手机号和收款账户。",
+  "3. Lee la oferta antes de confirmar": "3. 确认前仔细阅读贷款方案",
+  "Si recibes una oferta, identifica cuánto llegará a tu cuenta, el total por pagar, el número de pagos y la primera fecha de vencimiento. Si decides aceptarla, guarda una copia del contrato y revisa el depósito en tu banco.": "收到贷款方案后，先看清实际到账金额、还款总额、还款期数和首期还款日。如果决定接受，记得保存一份合同，再通过银行确认款项是否到账。",
+  "Guía de crédito de la CONDUSEF": "CONDUSEF 信贷指南",
+  "Cómo estirar $700 hasta la quincena · ALA | Vista previa": "如何用 700 比索撑到下个发薪日 · ALA | 预览",
+  "Cómo estirar $700 hasta la quincena · Vista previa del diseño": "如何用 700 比索撑到下个发薪日 · 设计预览",
+  "Una canasta con frutas sobre una mesa verde": "绿色桌面上放着一篮水果",
+  "Faltan siete días para que te paguen y te quedan $700. ¿Cuánto puedes gastar hoy sin que te falte para los pasajes del viernes?": "还有七天才发工资，手上只剩 700 比索。今天能花多少，才不会到周五连车费都不够？",
+  "Los gastos de la semana": "先算一算这周要花的钱",
+  "Antes de ir al mercado, revisa qué tienes en la alacena y anota lo que te hace falta. Luego, cuenta cuántos viajes harás de aquí al día de pago.": "去市场前，先看看家里还剩哪些食材，记下要补买的东西。再算算从今天到发薪日还得坐几趟车。",
+  "Cómo repartir los $700": "700 比索怎么分配？",
+  "Si ya pagaste la renta y los servicios, podrías apartar $350 para la despensa, $140 para los pasajes y $70 para imprevistos. Así te quedarían $140.": "如果房租和水电费等都交了，可以留出 350 比索买食材和日用品、140 比索付车费，再备 70 比索应急。这样还剩 140 比索。",
+  "Presupuesto semanal": "每周预算",
+  "$700 MXN": "$700 MXN",
+  "Despensa": "食材和日用品",
+  "$350": "$350",
+  "Pasajes": "交通费",
+  "$140": "$140",
+  "Imprevistos": "应急金",
+  "$70": "$70",
+  "Disponible": "可用余额",
+  "Tu presupuesto diario": "每天可以花多少？",
+  "Después de apartar $350 para la despensa, $140 para los pasajes y $70 para imprevistos, te quedan $140. Si los repartes entre siete días, puedes gastar $20 al día.": "扣除 350 比索的采购费、140 比索的车费和 70 比索的应急金，还剩下 140 比索。把这笔钱平均分到七天里，每天就可以花 20 比索。",
+  "¿Por qué dos préstamos con la misma tasa pueden costar diferente? · ALA | Vista previa": "利率相同，为什么两笔贷款的总费用不同？ · ALA | 预览",
+  "¿Por qué dos préstamos con la misma tasa pueden costar diferente? · Vista previa del diseño": "利率相同，为什么两笔贷款的总费用不同？ · 设计预览",
+  "En dos cotizaciones ves la misma tasa. Una tiene pagos más chicos, pero te pide hacer más depósitos. ¿Con cuál terminarías pagando menos?": "两份贷款报价里的利率相同，其中一份每期还得少，却要多还几期。选哪一份最后付的钱更少？",
+  "Empieza por lo que recibes": "先比较实际到账金额",
+  "Anota cuánto llegaría a tu cuenta en cada caso. Si una cotización descuenta una comisión desde el inicio, el dinero que recibes puede ser distinto aunque hayas solicitado la misma cantidad.": "写下每种方案实际能到账多少钱。如果其中一种方案会预先扣除手续费，即使申请的金额相同，拿到手的钱也可能不一样。",
+  "Haz la suma en pesos": "算出一共要还多少比索",
+  "Imagina que en los dos casos recibes $2,000. En el primero haces cuatro pagos de $550. En el segundo, seis de $380. Sin otros cargos, los totales son $2,200 y $2,280. El pago más pequeño acaba costando $80 más.": "假设两种方案都能到账 2,000 比索。第一种分四期还，每期 550 比索。第二种分六期还，每期 380 比索。如果没有其他费用，还款总额分别为 2,200 比索和 2,280 比索。每期还得少的方案，最后反而多花了 80 比索。",
+  "Revisa el calendario": "核对还款时间表",
+  "Compara el plazo, las comisiones y el Costo Anual Total (CAT) de cada oferta. Marca las fechas de pago en tu calendario y revisa si coinciden con tus ingresos. Evita sumar dos veces los cargos ya incluidos en cada pago.": "比较每种方案的期限、手续费和年化总成本（CAT）。在日历上标出还款日，看看能否和收入到账时间对上。已经计入每期还款额的费用，别再重复计算。",
+  "Crédito y costo total según la CONDUSEF": "CONDUSEF 对信贷和总成本的说明",
+  "ALA suma tres visitas a la UNAM para reclutar talento local · ALA | Vista previa": "ALA 三赴墨西哥国立自治大学招聘本地人才 · ALA | 预览",
+  "ALA suma tres visitas a la UNAM para reclutar talento local · Vista previa del diseño": "ALA 三赴墨西哥国立自治大学招聘本地人才 · 设计预览",
+  "El 13 de noviembre, ALA y su entidad operadora, Quantum Wealth Solutions, participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas en la UNAM.": "11 月 13 日，ALA 与其运营方 Quantum Wealth Solutions 参加了墨西哥国立自治大学（UNAM）中国企业专场招聘会第二天的活动。",
+  "Tres encuentros con la comunidad universitaria": "三次走进大学校园",
+  "Con esta participación, el equipo de ALA suma tres visitas a la UNAM para acercarse al talento local. La feria permite a los estudiantes conocer a las empresas que buscan integrar nuevos perfiles a sus equipos.": "这是 ALA 团队第三次走进墨西哥国立自治大学，与本地人才面对面交流。在招聘会上，学生可以了解哪些企业正在招人，以及它们需要什么样的人才。",
+  "Qué preguntar en una feria de empleo": "参加招聘会时可以问什么？",
+  "Antes de visitar un módulo, prepara dos preguntas concretas sobre el trabajo cotidiano y las habilidades que se utilizan en el puesto. Lleva un ejemplo de un proyecto de clase que te gustaría explicar.": "去展位前，先准备两个具体问题，了解岗位的日常工作和需要用到的技能。也可以选一个课堂项目，准备好向招聘人员介绍自己的实践经历。",
+  "Ideas prácticas para organizar tus gastos de comida, transporte y otros imprevistos.": "安排好吃饭、出行和应急开支，让手里的钱够用到发薪日。",
+  "Los intereses y las comisiones influyen en el monto total que terminas pagando.": "利息和手续费都会影响最终还款总额。",
+  "Revisa tu saldo actualizado y conoce los posibles cargos por atraso.": "查看最新待还金额，了解逾期可能产生的费用。",
+  "Conoce los requisitos y el proceso desde la solicitud hasta recibir tu dinero.": "了解申请条件，以及从提交申请到款项到账的每一步。",
+  "Descubre cómo funcionan los permisos y qué puedes hacer para proteger tu privacidad.": "了解应用权限的作用，以及如何保护自己的隐私。",
+  "Aprende a identificar las señales de fraude antes de realizar cualquier depósito.": "转账前，先学会识别这些诈骗信号。",
+  "ALA y QUANTUM participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas.": "ALA 与 QUANTUM 参加了中国企业专场招聘会第二天的活动。",
+  "Haz una lista con lo que ya tienes y compara el precio por kilo o por pieza.": "先列出家里的存货，再按每公斤或每件的价格比较商品。",
+  "Anota las idas, las vueltas y los transbordos para calcular el costo de tu semana.": "记下往返和换乘的每一程，算清一周的交通费。",
+  "Calcula cuánto suman las pequeñas compras que repites de lunes a viernes.": "算算从周一到周五，反复出现的小额开销加起来有多少。",
+  "¿Cómo se ajusta un microcrédito a las fechas en que recibes tus ingresos?": "小额贷款的还款日，能和你的收入到账日对上吗？",
+  "Idioma": "语言",
+  "Principal": "主导航",
+  "Inicio": "首页",
+  "Menú de páginas": "页面菜单",
+  "Elige el monto": "选择借款金额",
+  "Google Play · Ver sección de descarga": "Google Play · 前往下载区",
+  "App Store · Ver sección de descarga": "App Store · 前往下载区",
+  "Blog": "博客",
+  "Noticias": "新闻中心",
+  "Ayuda": "帮助中心",
+  "Sobre ALA": "关于 ALA",
+  "Todos": "全部",
+  "Categorías del blog": "博客分类",
+  "Explora el": "探索",
+  "blog de ALA": "ALA 博客",
+  "Blog ALA": "ALA 博客",
+  "Consejos prácticos para cuidar tu dinero y entender mejor el crédito.": "学会管理日常开支，轻松读懂信贷知识。",
+  "Lo más": "热门",
+  "leído": "文章",
+  "El más relevante": "按相关度排序",
+  "Título de A a Z": "按标题拼音排序",
+  "Ordenar artículos": "文章排序",
+  "Respuestas a las": "常见问题",
+  "preguntas frecuentes": "解答",
+  "Preguntas": "常见",
+  "frecuentes": "问题",
+  "¿Qué servicios ofrece ALA?": "ALA 提供哪些服务？",
+  "Puedes solicitar un préstamo personal desde tu celular. En la app de ALA también puedes consultar tu contrato, tus estados de cuenta y las formas de pago.": "你可以用手机申请个人贷款，也可以在 ALA App 中查看合同、账单和还款方式。",
+  "¿Quién opera ALA en México?": "ALA 在墨西哥由谁运营？",
+  "ALA es una marca de crédito digital operada en México por Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.": "ALA 是由 Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R. 在墨西哥运营的数字信贷品牌。",
+  "Conoce al equipo": "了解我们的团队",
+  "¿Cómo puedo hablar con el equipo de ALA?": "怎样联系 ALA 客服？",
+  "Escríbenos desde el chat de la app, llámanos o envíanos un correo. Te atendemos de lunes a domingo, de 9:00 a 18:00.": "你可以通过 App 内的在线聊天、电话或电子邮件联系我们。服务时间为周一至周日 9:00 至 18:00。",
+  "Una vez aprobada tu solicitud, ALA procesará la transferencia de inmediato. Normalmente, los fondos llegan a tu cuenta bancaria en 5 minutos, aunque en casos excepcionales puede haber retrasos. Nota: Asegúrate de que la información de tu cuenta bancaria sea correcta para evitar errores en la transferencia. Si los datos son incorrectos, nos pondremos en contacto contigo para confirmarlos.": "申请获批后，ALA 会立即安排转账。款项通常会在 5 分钟内到达你的银行账户，特殊情况下可能会延迟。请确认银行账户信息准确无误，以免转账出错。如果信息有误，我们会联系你核实。",
+  "¿Cómo recupero mi cuenta si perdí mi celular o me lo robaron?": "手机丢失或被盗后，怎样找回账户？",
+  "Descarga la app oficial de ALA en tu nuevo celular. Si ya no tienes acceso a tu número anterior, contacta al equipo de atención para verificar tu identidad y solicitar el cambio de número.": "请在新手机上下载 ALA 官方 App。如果无法再使用原手机号，请联系客服核实身份并申请更换号码。",
+  "¿Para qué usa ALA mis datos personales?": "ALA 会怎样使用我的个人信息？",
+  "Usamos tus datos para verificar tu identidad, evaluar tu solicitud, gestionar tu contrato y proteger tu cuenta. Consulta el Aviso de Privacidad para conocer los detalles.": "我们会使用你的信息核实身份、评估申请、管理合同和保护账户。详情请查看《隐私声明》。",
+  "¿Qué hago si alguien me pide que pague en una cuenta personal?": "有人要求我向个人账户转账，怎么办？",
+  "No hagas la transferencia. Usa únicamente la referencia de pago que aparece en la app de ALA. Guarda los mensajes y comunícate con nosotros para verificar la solicitud.": "请勿转账。还款时只使用 ALA App 中显示的付款参考号。请保留相关消息并联系我们核实。",
+  "¿Dónde puedo consultar los eventos de ALA?": "在哪里可以查看 ALA 的活动？",
+  "En la sección Eventos del blog encontrarás las crónicas de las actividades en las que participa ALA.": "在博客的「活动」分类中，可以查看 ALA 参与的活动报道。",
+  "Ver eventos": "查看活动",
+  "¿En qué actividad participó ALA en la UNAM?": "ALA 在墨西哥国立自治大学参加了什么活动？",
+  "ALA y Quantum Wealth Solutions participaron en la Feria de Empleo Especial para Empresas Chinas para conocer a estudiantes interesados en unirse al equipo.": "ALA 和 Quantum Wealth Solutions 参加了中国企业专场招聘会，与有意加入团队的同学交流。",
+  "Leer la crónica": "阅读活动报道",
+  "¿Cómo envío mi CV si no pude asistir a la feria de empleo?": "没能参加招聘会，怎么投递简历？",
+  "Al final de la sección de empleo encontrarás el correo al que puedes enviar tu CV.": "你可以在招聘专区底部找到接收简历的邮箱。",
+  "Ir a la sección de empleo": "前往招聘专区",
+  "¿Cómo verifico si una invitación a un evento es de ALA?": "怎样确认活动邀请来自 ALA？",
+  "Si tienes dudas sobre una invitación, contáctanos por el chat de la app o por nuestros canales oficiales antes de abrir enlaces o compartir datos.": "如果对邀请有疑问，请先通过 App 内的在线聊天或官方客服渠道核实，再决定是否打开链接或提供信息。",
+  "Hablar por WhatsApp": "通过 WhatsApp 咨询",
+  "¿Te fue útil esta respuesta?": "这条回答对你有帮助吗？",
+  "✓ útil": "✓ 有帮助",
+  "✕ inútil": "✕ 没帮助",
+  "¡Gracias!": "感谢反馈！",
+  "Temas de ayuda": "帮助主题",
+  "Pagos y saldo": "还款与余额",
+  "Depósito del préstamo": "放款到账",
+  "Código de acceso": "登录验证码",
+  "Ya aprobaron mi préstamo, ¿por qué no me llega?": "借款已获批，为什么还没到账？",
+  "Ver la guía de prevención": "查看防骗指南",
+  "ALA Help": "ALA 帮助中心",
+  "¿No encontraste la respuesta?": "没找到答案？",
+  "Cuéntanos qué pasó y te ayudamos a resolverlo.": "告诉我们你遇到了什么问题，我们会帮你解决。",
+  "¿Te queda alguna duda?": "还有疑问？",
+  "Escríbenos y te ayudamos con tu solicitud o tus pagos.": "申请或还款有疑问？联系我们。",
+  "Blog · ALA | Vista previa": "博客 · ALA | 预览",
+  "Blog · Vista previa del diseño": "博客 · 设计预览",
+  "Ayuda · ALA | Vista previa": "帮助中心 · ALA | 预览",
+  "Ayuda · Vista previa del diseño": "帮助中心 · 设计预览",
+  "Solicitud y depósito": "申请与放款",
+  "¿Cuánto tiempo tarda la aprobación del préstamo?": "借款审批需要多久？",
+  "Revisa el estado de tu solicitud en la pantalla principal de la app de ALA. Una vez aprobada tu solicitud, ALA procesará la transferencia de inmediato. Asegúrate de que la información de tu cuenta bancaria sea correcta para evitar errores en la transferencia.": "你可以在 ALA 应用首页查看申请进度。审批通过后，ALA 会立即发起转账。请确认填写的银行账户信息准确无误，以免影响到账。",
+  "¿Cuándo llegará el préstamo a mi cuenta bancaria?": "借款什么时候能到我的银行账户？",
+  "Después de la aprobación, la transferencia suele reflejarse en tu cuenta bancaria en aproximadamente 5 minutos. El tiempo final depende de tu banco.": "审批通过后，借款通常会在约 5 分钟内到账，具体时间取决于你的开户银行。",
+  "¿Puedo solicitar varios préstamos?": "可以同时申请多笔借款吗？",
+  "Puedes solicitar un nuevo préstamo cuando el préstamo actual se haya liquidado y tu cuenta vuelva a mostrar un límite disponible.": "结清当前借款后，等账户重新显示可用额度，就可以再次申请。",
+  "¿Cómo obtener un límite más alto de préstamo?": "怎样提高借款额度？",
+  "Mantén tus datos actualizados y realiza tus pagos puntualmente. ALA evaluará periódicamente tu perfil para ofrecerte un límite adecuado.": "请及时更新个人资料，并按时还款。ALA 会定期评估你的情况，核定合适的借款额度。",
+  "¿Qué necesito para solicitar un préstamo?": "申请借款需要准备什么？",
+  "Completa tu registro en la aplicación de ALA y proporciona la información solicitada para que podamos evaluar tu solicitud.": "请在 ALA 应用内完成注册，并按提示提供相关资料，以便我们评估你的申请。",
+  "¿Puedo cancelar una solicitud de préstamo?": "能取消借款申请吗？",
+  "Si la transferencia aún no ha sido procesada, revisa las opciones disponibles en la aplicación o contacta a nuestros canales oficiales.": "如果转账尚未处理，请在应用内查看可用选项，或通过官方渠道联系我们。",
+  "Pagos y nuevos préstamos": "还款与再次借款",
+  "Ya pagué, ¿por qué no cambia mi saldo?": "我已经还款了，为什么余额没变？",
+  "Conserva tu comprobante y espera el tiempo de procesamiento indicado. Si el estado no cambia, contacta a nuestros canales oficiales.": "请保留还款凭证，等待页面提示的处理时间结束。如果还款状态仍未更新，请通过官方渠道联系我们。",
+  "¿Cuándo se restablece mi límite disponible?": "可用额度什么时候恢复？",
+  "Tu límite disponible se actualizará cuando se procese el pago y finalice la evaluación correspondiente de tu cuenta.": "还款处理完成且账户评估结束后，可用额度就会更新。",
+  "¿Dónde consulto el estado de mi préstamo?": "在哪里查看我的借款状态？",
+  "Puedes revisar el estado y los movimientos de tu préstamo directamente desde la pantalla principal de la aplicación ALA.": "你可以直接在 ALA 应用首页查看借款状态和交易记录。",
+  "Uso de la app": "应用使用",
+  "¿Qué hago si no recibo el código de acceso?": "收不到登录验证码怎么办？",
+  "Si no recibes tu código, comunícate con el equipo de atención por los canales oficiales de ALA. No compartas tu código con otras personas.": "请通过 ALA 官方渠道联系客服。请勿向他人透露验证码。",
+  "¿Cómo actualizo mis datos personales?": "如何更新个人资料？",
+  "Entra a tu perfil dentro de la aplicación de ALA y revisa las opciones disponibles para mantener tu información actualizada.": "打开 ALA 应用，进入个人资料页面，按页面提示更新相关信息。",
+  "¿Cómo consulto mi límite de crédito?": "如何查看我的借款额度？",
+  "Abre la aplicación de ALA. Tu límite aprobado y el monto disponible aparecerán en la pantalla principal de tu cuenta.": "打开 ALA 应用，即可在首页查看获批额度和当前可用额度。",
+  "¿Cómo puedo proteger mi cuenta?": "如何保护我的账户？",
+  "No compartas contraseñas ni códigos de verificación y utiliza únicamente los canales oficiales de ALA para realizar consultas.": "请勿向任何人透露密码或验证码。如有疑问，请只通过 ALA 官方渠道咨询。",
+  "¿ALA solicita pagos por adelantado?": "ALA 会要求提前付款吗？",
+  "ALA no solicita anticipos ni utiliza agentes externos para realizar el proceso de solicitud.": "ALA 不收取预付款，也不委托外部代理人办理借款申请。",
+  "¿Cómo reporto un cargo que no reconozco?": "发现不明扣款怎么办？",
+  "Comunícate de inmediato mediante nuestros canales oficiales para que podamos revisar contigo los movimientos de tu cuenta.": "请立即通过官方渠道联系我们，我们会和你一起核对账户交易记录。",
+  "Buscamos personas que, como nosotros, crean que la tecnología puede mejorar la vida de la gente y quieran contribuir a ese cambio. En ALA trabajarás con colegas de distintas culturas y profesiones para resolver necesidades financieras reales. Tus ideas pueden hacer que nuestros productos digitales sean más fáciles de usar, que otorguemos crédito de forma más responsable y que nuestra atención sea más cercana.": "我们正在寻找和我们一样，相信科技能够改善生活、希望为更多人创造积极改变的伙伴。在 ALA，你将有机会与来自不同专业及文化背景的同事一起工作，参与解决真实的金融需求与挑战。从开发更加便捷的数字产品，到探索更负责任的信贷方式，再到为用户提供更有温度的服务，你的每一个想法，都有机会成为改善用户体验的一部分。",
+  "En ALA trabajamos especialistas en tecnología financiera, inteligencia artificial, análisis de datos, gestión de riesgos y atención al cliente. Usamos herramientas digitales y modelos de evaluación crediticia para simplificar cada paso, desde la solicitud y la evaluación hasta el pago y la atención de tus dudas.": "ALA 汇聚金融科技、人工智能、数据分析、风险管理及客户服务等领域的专业人才，运用智能信用评估与数字化技术，持续优化从贷款申请、信用评估到还款及客户服务的全流程体验，让金融服务更加简单、高效、易于理解。",
+  "Valoramos la curiosidad, la responsabilidad y la iniciativa para resolver problemas. Te invitamos a compartir tu punto de vista, probar nuevas ideas y aprender en la práctica. Si quieres aportar tu experiencia a la tecnología financiera y crecer junto a personas que comparten tus inquietudes, te esperamos en ALA.": "我们欣赏好奇心、责任感与主动解决问题的能力，鼓励每个人表达观点、探索新的可能，并在实践中不断成长。如果你期待在金融科技领域发挥自己的专业所长，与一群志同道合的人共同成长，欢迎加入 ALA。",
+  "Detrás de cada solicitud hay una historia. Tal vez surgió un gasto imprevisto, quieres seguir estudiando o tienes un proyecto en familia. Queremos que encuentres el apoyo adecuado cuando lo necesites y puedas decidir con tranquilidad.": "我们深知，每一笔资金需求背后，都有一个真实的生活故事。无论是应对突发的生活开支、支持个人发展，还是推进家庭计划，我们希望让更多人能够在需要时获得合适的金融支持，拥有从容面对生活的选择。",
+  "En ALA convivimos personas con distintas profesiones e historias de vida. Cada perspectiva nos ayuda a ver nuevas posibilidades. Compartimos una convicción y avanzamos con las ideas y el trabajo de cada integrante del equipo.": "在ALA，我们汇聚了拥有不同专业背景、不同成长经历的伙伴。多元的视角让我们看见更多可能，共同的信念让我们携手前行。每一位伙伴的智慧与付出，都在推动ALA不断进步。",
+  "Nos importa tu bienestar financiero a largo plazo. Por eso hablamos con claridad, evaluamos cada solicitud con cuidado y promovemos el crédito responsable. Queremos que cuentes con ALA a lo largo del tiempo.": "我们始终关注用户的长期财务健康，坚持透明沟通、审慎评估与负责任的信贷理念，努力成为墨西哥用户值得信赖、能够长期陪伴的金融伙伴。",
+  "El equipo de tecnología mejora continuamente la experiencia de uso de la app, el de gestión de riesgos evalúa con cuidado cada solicitud y el de atención al cliente escucha con paciencia lo que necesitas. Desde distintos puestos, trabajamos para que los servicios financieros sean más sencillos, transparentes y confiables.": "从不断优化产品体验的技术团队，到认真评估每一笔申请的风险管理团队，再到耐心倾听用户需求的客户服务团队，我们在不同的岗位上，为同一个目标努力——让金融服务更加简单、透明，值得信赖。",
+  "Usamos la tecnología para facilitar el acceso a servicios financieros. Así, más personas pueden cubrir gastos cotidianos, tomar decisiones acordes con su situación y mejorar poco a poco sus finanzas.": "通过科技降低金融服务的门槛，帮助更多人应对生活中的资金需求，做出适合自己的财务选择，逐步建立更加健康的财务生活。",
+  "Con nuevas tecnologías y un trato cercano, queremos que tengas más opciones y te sientas seguro al tomar decisiones financieras en cada etapa de tu vida.": "我们希望通过持续的技术创新与有温度的服务，让每个人在面对不同人生阶段的财务需求时，都能拥有更多选择与信心。",
+  "En ALA valoramos las ideas de cada persona y fomentamos el diálogo abierto, el respeto mutuo y la colaboración entre equipos. Creemos que para ofrecerte una atención cercana y humana necesitamos confiar unos en otros, seguir aprendiendo y crecer juntos.": "在 ALA，我们重视每一个人的想法，鼓励开放沟通、相互尊重与跨团队协作。我们相信，一个充满信任、持续学习、共同成长的团队，才能为用户带来真正有温度的服务。",
+  "También valoramos el tiempo que pasamos juntos fuera del trabajo. En cada conversación, celebración y actividad de equipo compartimos nuestras culturas y vivencias, estrechamos lazos y escribimos juntos la historia de ALA.": "我们也珍惜工作之外共同度过的时光。在一次次交流、庆祝与团队活动中，我们分享彼此的文化与生活，建立连接，也一起创造属于 ALA 的故事。",
+  "ALA es una marca de crédito digital para el mercado mexicano. Su operación está a cargo de": "ALA 是一家专注于墨西哥市场的数字信贷品牌，由在墨西哥依法设立并登记的金融机构",
+  "Conoce las comisiones, las tasas y las condiciones antes de solicitar un préstamo. Usamos inteligencia artificial para que la información esté a tu alcance.": "费用、利率、条款在申请前清晰可见，用 AI 技术能力，让信息不对称成为历史",
+  "Esta institución financiera, legalmente constituida y registrada en México, aprovecha la tecnología para acercar servicios financieros sencillos, transparentes y responsables a más personas.": "运营，致力于通过科技创新，为更多人提供便捷、透明、负责任的金融服务。",
+  "El proceso es 100% digital y no requiere garantías. La inteligencia artificial nos ayuda a agilizar la evaluación de tu solicitud.": "100% 数字化，无需抵押，AI 驱动的审批能力，让金融服务便捷可及",
+  "Usamos modelos inteligentes para evaluar tu capacidad de pago y ofrecerte solo un monto que puedas cubrir sin comprometer tus finanzas a largo plazo.": "智能还款能力评估，为用户长期金融健康负责，只提供负担得起的合理额度",
+  "Tomamos en cuenta a quienes la banca tradicional suele dejar fuera. No descartamos tu solicitud por el solo hecho de que no tengas historial crediticio.": "不因没有信用记录而将用户拒之门外，看见被传统金融忽视的人们",
+  "Te animamos a proponer alternativas y expresarte con confianza. Todas las buenas ideas merecen ser escuchadas.": "我们鼓励主动思考、大胆表达，每一个好想法都有被听见的机会。",
+  "Usa tu experiencia para mejorar la vida cotidiana de más personas.": "让你的专业能力，为更多人的真实生活带来积极改变。",
+  "Te acompañamos con crédito responsable para que puedas cuidar tus finanzas a largo plazo.": "从信贷支持到负责任承诺，陪用户走向长期财务健康",
+  "Amplía tu perspectiva al trabajar con colegas de distintas culturas y profesiones.": "与不同文化、专业背景的伙伴交流协作，拓展视野。",
+  "Gana experiencia al resolver problemas reales y descubre nuevas oportunidades profesionales.": "在真实的业务挑战中积累经验，探索更多职业可能。",
+  "Acercar servicios financieros sencillos, transparentes y responsables a más personas.": "让更多人享有简单、透明、负责任的金融服务。",
+  "Ser uno de los aliados financieros digitales de mayor confianza en México": "成为墨西哥最值得信赖的数字金融伙伴之一",
+  "Calificación de usuarios en Google Play": "Google Play用户评分",
+  "Descargas acumuladas de la app": "APP累计下载量",
+  "Cobertura en las 32 entidades de México": "服务覆盖墨西哥全部行政区",
+  "Calificación de usuarios en la App Store": "App Store用户评分",
+  "Solicitud en línea": "全线上申请流程",
+  "Disponibilidad del sistema": "系统运行保障",
+  "Ayúdanos a mejorar los servicios financieros": "和我们一起，让金融服务变得更好",
+  "Un trato justo para cada persona": "公平：看见每一个人",
+  "Envíanos tu CV a": "欢迎发送你的简历到",
+  "Personal de atención al cliente de ALA": "ALA 客服人员",
+  "Una evaluación responsable": "负责任：合理评估",
+  "Apoyo más allá del préstamo": "陪伴：不止于贷款",
+  "Foto de grupo del equipo de ALA": "ALA 团队合影",
+  "Integrantes del equipo en el trabajo": "工作中的团队成员",
+  "Transparencia sin sorpresas": "透明：没有隐藏",
+  "Acceso fácil y rápido": "可及：便捷快速",
+  "También convivimos fuera del trabajo": "在工作之外相遇",
+  "Haz un trabajo con sentido": "做有意义的工作",
+  "Colabora con un equipo diverso": "与多元团队同行",
+  "Sigue aprendiendo y creciendo": "持续学习与成长",
+  "Equipo de ALA": "ALA 团队",
+  "Crecemos con confianza": "在信任中成长",
+  "Convierte tus ideas en realidad": "让好想法发生",
+  "Nuestra misión": "我们的使命",
+  "Mapa de México": "墨西哥地图",
+  "Nuestra visión": "我们的愿景",
+  "La vida en ALA": "ALA生活",
+  "Una convicción que nos une": "因信念相聚",
+  "Colaboramos pensando en ti": "为用户携手",
+  "Acerca de ALA": "关于我们",
+  "Quiénes somos": "我们是谁",
+  "cinco compromisos": "五项承诺",
+  "Únete a nuestro equipo": "加入我们",
+  "Nuestros": "我们的",
+  "Recuerda los tres «no» para prevenir fraudes": "牢记防骗「三不」原则",
+  "Leer artículo": "阅读文章",
+  "158M opiniones": "158M 条评价",
+  "ALA Préstamos": "ALA 借款",
+  "Somos una SOFOM legítima": "合法设立的多用途金融公司（SOFOM）",
+  "Ver ahora": "立即查看",
+  "Clave de registro en el SIPRES": "SIPRES 登记编号"
+});
+</script>
+<script data-source="menu.js" data-root="../../">
+(() => {
+  const header = document.querySelector('.site-header');
+  const nav = header.querySelector('.site-nav');
+  const toggle = nav.querySelector('.nav-toggle');
+  const panel = nav.querySelector('.nav-panel');
+  const compact = matchMedia('(max-width: 860px)');
+
+  const opened = () => toggle.getAttribute('aria-expanded') === 'true';
+  function setOpen(state) {
+    toggle.setAttribute('aria-expanded',String(state));
+    panel.inert = compact.matches && !state;
+  }
+  setOpen(false);
+  toggle.addEventListener('click', () => setOpen(!opened()));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', e => { if (opened() && !nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('focusin', e => { if (opened() && !nav.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && opened()) {
+      setOpen(false);
+      toggle.focus({preventScroll:true});
+    }
+  });
+  compact.addEventListener('change', () => setOpen(false));
+  window.addEventListener('pagehide', () => setOpen(false));
+})();
+</script>
+<script data-source="editorial.js" data-root="../../">
+(() => {
+  const share = document.querySelector('.ed-share')
+  if (share) {
+    const back = document.querySelector('.ed-back')
+    if (document.referrer) {
+      const source = new URL(document.referrer)
+      const archive = new URL('../', location.href)
+      if (source.origin === archive.origin && source.pathname === archive.pathname) {
+        archive.search = source.search
+        archive.searchParams.delete('lang')
+        back.href = '../' + archive.search + '#articulos'
+      }
+    }
+    const status = share.querySelector('[role=status]')
+    let reset
+    share.querySelector('button').addEventListener('click', async () => {
+      const link = location.origin + location.pathname + (document.documentElement.lang === 'zh-CN' ? '?lang=zh' : '')
+      try {
+        await navigator.clipboard.writeText(link)
+        status.textContent = 'Enlace copiado'
+      } catch {
+        status.textContent = link
+      }
+      clearTimeout(reset)
+      reset = setTimeout(() => { status.textContent = '' }, 4000)
+    })
+    return
+  }
+
+  // Image bounds in the supplied 1920px presentation panels.
+  const items = [
+    {
+      title: 'ALA obtiene la autorización de uso del distintivo "HECHO EN MÉXICO"',
+      summary: 'El 10 de noviembre de 2026, la Secretaría de Economía otorgó a QUANTUM WEALTH SOLUTIONS, S.A.P.I. DE C.V., SOFOM, E.N.R., entidad operadora de ALA en México, la autorización para utilizar el distintivo "HECHO EN MÉXICO" con fines publicitarios.',
+      date: '25 ENE', picture: [2, 234, 168, 740, 800], more: '../#regulacion', label: 'Ver el registro de ALA'
+    },
+    {
+      title: 'ALA suma tres visitas a la UNAM para reclutar talento local',
+      summary: 'El 13 de noviembre, ALA y su entidad operadora, QUANTUM (Quantum Wealth Solutions, S.A.P.I. de C.V., SOFOM, E.N.R.), participaron en la segunda jornada de la Feria de Empleo Especial para Empresas Chinas.',
+      date: '25 ENE', picture: [3, 344, 229], href: '../blog/unam/'
+    },
+    {
+      title: 'Tecnología para ampliar el acceso al crédito',
+      summary: 'El reportaje aborda cómo la evaluación digital y el desarrollo gradual del crédito buscan reducir barreras para personas con poco o ningún historial financiero en México.',
+      date: '25 ENE', picture: [3, 344, 555],
+      href: 'https://elreportero.mx/2026/01/25/ala-prestamos-tecnologia-para-cerrar-la-brecha-de-los-servicios-financieros-tradicionales-en-mexico/'
+    },
+    {
+      title: 'Crédito para trabajadores en México',
+      summary: 'El comunicado presenta el enfoque digital de ALA ante necesidades de liquidez de corto plazo, como gastos familiares imprevistos o faltantes antes del día de pago.',
+      date: '23 ENE', picture: [3, 344, 881],
+      href: 'https://www.barchart.com/story/news/37208965/quantum-subsidiary-ala-prestamos-precision-engineers-liquidity-solutions-for-mexicos-workforce'
+    },
+    {
+      title: 'Inclusión financiera con crédito digital',
+      summary: 'El comunicado describe un modelo de crédito digital orientado a personas con acceso limitado a servicios financieros y a necesidades de liquidez de corto plazo.',
+      date: '17 ENE', picture: [4, 344, 37],
+      href: 'https://markets.financialcontent.com/stocks/article/getnews-2026-1-17-quantum-subsidiary-ala-prstamos-drives-financial-inclusion-in-mexico-through-digital-first-credit-solutions'
+    },
+    {
+      title: 'Revisa tus datos antes de enviar la solicitud',
+      summary: 'Comprueba tu nombre, celular y correo antes de enviar la solicitud. Si encuentras un error, corrígelo y revisa el resumen actualizado.',
+      date: '24 SEP', picture: [4, 344, 363], more: '../#solicitud', label: 'Ver los pasos de la solicitud'
+    },
+    {
+      title: 'Así te orienta el equipo de atención',
+      summary: 'Al pedir ayuda, explica en qué paso surgió tu duda y ten a la mano el aviso o los datos del pago que necesitas consultar.',
+      date: '27 AGO', picture: [4, 344, 689], more: '../ayuda/#contacto', label: 'Ver canales de atención'
+    }
+  ]
+  const photo = ([n, x, y, w = 400, h = n === 3 ? 1170 : 1150]) =>
+    `<span class="ed-photo"><i style="background-image:url('../assets/noticias-${n}.webp');background-size:${192000/w}%;background-position:${x*100/(1920-w)}% ${y*100/(h-w*0.6)}%"></i></span>`
+  const arrow = '<span class="inline-arrow" aria-hidden="true"></span>'
+  function card(index, featured = false) {
+    const {title, date, picture, href, summary} = items[index]
+    const tag = href ? 'a' : 'button'
+    const action = href ? `href="${href}" ${href.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}` :
+      `type="button" data-note="${index}" aria-haspopup="dialog"`
+    const time = `<span class="ed-date">${date} <span>2026</span></span>`
+    return `<${tag} ${action} class="ed-card">
+      ${featured ? '' : time}${photo(picture)}
+      <span class="ed-copy">
+        ${featured ? time : ''}
+        <strong>${title}</strong>
+        <span class="ed-extract">${summary}</span>
+        <span class="ed-go">${index < 2 ? 'Leer la noticia' : 'Leer más'} ${arrow}</span>
+      </span>
+    </${tag}>`
+  }
+
+  const section = document.getElementById('novedades')
+  const archive = document.getElementById('archivo')
+  const more = section.querySelector('.ed-more')
+  section.querySelector('.ed-list').innerHTML = [1, 2, 3, 4].map(i => card(i)).join('')
+  archive.innerHTML = [5, 6].map(i => card(i)).join('')
+  more.addEventListener('click', () => {
+    archive.hidden = !archive.hidden
+    more.setAttribute('aria-expanded', !archive.hidden)
+    more.firstChild.textContent = archive.hidden ? 'Ver más ' : 'Ver menos '
+    if (archive.hidden) more.scrollIntoView({block: 'nearest'})
+    else {
+      archive.firstElementChild.focus({preventScroll: true})
+      archive.scrollIntoView({block: 'nearest'})
+    }
+  })
+
+  const featured = document.getElementById('ed-current')
+  const dots = document.querySelector('.ed-dots')
+  const order = [1, 0, 2]
+  let current = 1
+  function show(index) {
+    current = (index + order.length) % order.length
+    featured.innerHTML = card(order[current], true)
+    Array.from(dots.children).forEach((button, i) => button.setAttribute('aria-pressed', current === i))
+  }
+  order.forEach((id, i) => {
+    const dot = document.createElement('button')
+    dot.setAttribute('aria-label', items[id].title)
+    dot.addEventListener('click', () => { if (current !== i) show(i) })
+    dots.append(dot)
+  })
+  dots.addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return
+    event.preventDefault()
+    show(current + (event.key === 'ArrowLeft' ? -1 : 1))
+    dots.children[current].focus()
+  })
+  show(current)
+  let origin
+  featured.addEventListener('pointerdown', event => {
+    if (event.target.closest('.ed-photo')) origin = event.clientX
+  })
+  featured.addEventListener('pointercancel', () => { origin = null })
+  featured.addEventListener('pointerup', event => {
+    if (origin != null && Math.abs(event.clientX - origin) > 35) show(current + (event.clientX < origin ? 1 : -1))
+    origin = null
+  })
+  const dialog = document.querySelector('.ed-summary')
+  document.querySelector('.ed-news').addEventListener('click', event => {
+    const button = event.target.closest('[data-note]')
+    if (!button) return
+    const item = items[button.dataset.note]
+    dialog.querySelector('.ed-detail').innerHTML = `${photo(item.picture)}
+      <h2 id="ed-headline">${item.title}</h2><p>${item.summary}</p>
+      <a class="ed-go" href="${item.more}">${item.label} ${arrow}</a>`
+    dialog.showModal()
+  })
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close() })
+})()
+</script>
+<script data-source="ui.js" data-root="../../">
+(() => {
+  // Keyboard focus is distinct from the implicit focus browsers give a tapped range.
+  document.addEventListener('keydown',e=>{
+    if (e.key==='Tab' || e.key.startsWith('Arrow') || ['Home','End','PageUp','PageDown'].includes(e.key))
+      document.documentElement.dataset.keyboard='';
+  },true);
+  document.addEventListener('pointerdown',()=>delete document.documentElement.dataset.keyboard,true);
+})();
+
+document.querySelectorAll('button[data-copy]').forEach(button => {
+  const text = button.querySelector('span');
+  const original = text.textContent;
+  let timer;
+  button.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy);
+      text.textContent = '¡Copiado!';
+    } catch {
+      // Keep the original value available even when the browser blocks clipboard access.
+      window.prompt(text.textContent, button.dataset.copy);
+    }
+    timer = setTimeout(() => { text.textContent = original; },1900);
+  });
+});
+</script>
+<!-- end V5 scripts -->
 </body>
 </html>

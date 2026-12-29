@@ -211,3 +211,8 @@ img { display: block; width: 100%; height: auto; }
     color:#444f66; font-size:15px; line-height:1.5;
   }
 }
+@media screen {
+  html[data-defer-art] :is(main > :not(:first-child), [data-footer-root]):not([data-art-visible]) {
+    --pending-art: none;
+  }
+}

@@ -12,6 +12,8 @@
   if (initial === 'zh') {
     root.lang = 'zh-CN';
     root.dataset.translating = '';
+    // A truncated response must not leave an otherwise readable page hidden.
+    setTimeout(() => { delete root.dataset.translating; }, 1250);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
