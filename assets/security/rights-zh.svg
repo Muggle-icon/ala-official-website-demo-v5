@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 1600 1200" width="1600" height="1200" font-family="Alibaba Sans,Arial,Alibaba PuHuiTi,PingFang SC,Microsoft YaHei,sans-serif">
+  <title>ARCO 个人数据权利</title>
+  <defs>
+    <clipPath id="frame">
+      <rect width="1600" height="1200" rx="96" />
+    </clipPath>
+    <clipPath id="badge">
+      <path d="M-193 -126 Q-100 -144 0 -215 Q96 -146 193 -126 V-14 C193 112 107 194 0 244 C-111 194 -193 112 -193 -14Z" />
+    </clipPath>
+    <linearGradient id="shine" x2="1" y2="0">
+      <stop stop-color="#fff" stop-opacity="0" />
+      <stop offset=".52" stop-color="#bdfbff" stop-opacity=".42" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="b" x1=".03" x2=".98" y1="0" y2=".75">
+      <stop stop-color="#071b89" />
+      <stop offset=".54" stop-color="#1131ef" />
+      <stop offset="1" stop-color="#112cd4" />
+    </linearGradient>
+    <radialGradient id="p" cx="1.03" cy="1.05" r=".41">
+      <stop stop-color="#f4778e" />
+      <stop offset=".38" stop-color="#a465cf" stop-opacity=".5" />
+      <stop offset="1" stop-color="#543ded" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="q" cx="0" cy="1" r=".68">
+      <stop stop-color="#0476ff" />
+      <stop offset="1" stop-color="#1532f1" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="card" x2=".6" y2="1">
+      <stop stop-color="#fff" />
+      <stop offset="1" stop-color="#edf3ff" />
+    </linearGradient>
+    <linearGradient id="brand" x2=".84" y2="1">
+      <stop stop-color="#4898ff" />
+      <stop offset=".6" stop-color="#173cff" />
+      <stop offset="1" stop-color="#1024cf" />
+    </linearGradient>
+    <linearGradient id="trim" x2=".75" y2="1">
+      <stop stop-color="white" />
+      <stop offset="1" stop-color="#a8d0ff" />
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="230%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="35" stdDeviation="45" flood-color="#020e71" flood-opacity=".29" />
+    </filter>
+  </defs>
+  <style>
+svg:target * { animation: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Trace each ARCO right in order, then confirm with the shield. */
+  .right > rect, .initial, .label { animation: tile 6.4s ease-in-out var(--start) infinite; }
+  .initial { animation-name: letter; }
+  .label { animation-name: highlight; }
+  .check { animation: verify 6.4s ease-in-out infinite; }
+  .glint { animation: finish 6.4s ease-in-out infinite; }
+  @keyframes tile {
+    0%, 18.75%, 100% { fill: #e1eaff; }
+    4%, 14.75% { fill: #173cff; }
+  }
+  @keyframes letter {
+    0%, 2.15%, 16.60%, 100% { fill: #173cff; }
+    2.16%, 16.59% { fill: white; }
+  }
+  @keyframes highlight {
+    0%, 18.75%, 100% { fill: #19254a; }
+    4%, 14.75% { fill: #173cff; }
+  }
+  @keyframes verify {
+    0%, 68%, 86%, 100% { stroke-dashoffset: 0; }
+    74% { stroke-dashoffset: -335; }
+    74.01% { stroke-dashoffset: 335; }
+  }
+  @keyframes finish {
+    0%, 80% { transform: translateX(-435px); }
+    98%, 100% { transform: translateX(435px); }
+  }
+}
+</style>
+  <g clip-path="url(#frame)">
+    <rect width="1600" height="1200" fill="url(#b)" />
+    <rect width="1600" height="1200" fill="url(#q)" />
+    <rect width="1600" height="1200" fill="url(#p)" />
+    <g filter="url(#soft)">
+      <rect x="496" y="120" width="758" height="689" rx="72" fill="white" opacity=".22" />
+      <rect x="444" y="164" width="862" height="765" rx="72" fill="white" opacity=".4" />
+      <rect x="393" y="210" width="964" height="858" rx="70" fill="url(#card)" />
+    </g>
+    <text x="584" y="365" fill="#111e4b" font-weight="700" font-size="85">ARCO</text>
+    <rect x="995" y="309" width="266" height="18" rx="9" fill="#becff0" />
+    <rect x="1061" y="348" width="200" height="18" rx="9" fill="#d5def4" />
+    <g class="right" style="--start:0s" transform="translate(626 500)">
+      <rect x="-50" y="-50" width="100" height="100" rx="28" fill="#e1eaff" />
+      <text class="initial" x="0" y="20" text-anchor="middle" fill="#173cff" font-size="58" font-weight="700">A</text>
+      <text class="label" x="93" y="19" fill="#19254a" font-weight="550" font-size="54">查询</text>
+    </g>
+    <g class="right" style="--start:1.2s" transform="translate(626 645)">
+      <rect x="-50" y="-50" width="100" height="100" rx="28" fill="#e1eaff" />
+      <text class="initial" x="0" y="20" text-anchor="middle" fill="#173cff" font-size="58" font-weight="700">R</text>
+      <text class="label" x="93" y="19" fill="#19254a" font-weight="550" font-size="54">更正</text>
+    </g>
+    <g class="right" style="--start:2.4s" transform="translate(626 790)">
+      <rect x="-50" y="-50" width="100" height="100" rx="28" fill="#e1eaff" />
+      <text class="initial" x="0" y="20" text-anchor="middle" fill="#173cff" font-size="58" font-weight="700">C</text>
+      <text class="label" x="93" y="19" fill="#19254a" font-weight="550" font-size="54">删除</text>
+    </g>
+    <g class="right" style="--start:3.6s" transform="translate(626 935)">
+      <rect x="-50" y="-50" width="100" height="100" rx="28" fill="#e1eaff" />
+      <text class="initial" x="0" y="20" text-anchor="middle" fill="#173cff" font-size="58" font-weight="700">O</text>
+      <text class="label" x="93" y="19" fill="#19254a" font-weight="550" font-size="54">反对处理个人数据</text>
+    </g>
+    <g transform="translate(350 682)" filter="url(#soft)">
+      <path d="M-193 -126 Q-100 -144 0 -215 Q96 -146 193 -126 V-14 C193 112 107 194 0 244 C-111 194 -193 112 -193 -14Z" fill="url(#brand)" stroke="url(#trim)" stroke-width="19" stroke-linejoin="round" />
+      <g clip-path="url(#badge)">
+        <g transform="skewX(-18)">
+          <rect class="glint" x="-86" y="-230" width="172" height="490" transform="translate(-435 0)" fill="url(#shine)" />
+        </g>
+      </g>
+      <path class="check" stroke-dasharray="300 400" d="M-83 2L-21 63L94 -60" stroke="white" fill="none" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+</svg>

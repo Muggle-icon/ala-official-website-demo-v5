@@ -1,0 +1,224 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 1600 1200" width="1600" height="1200" font-family="Alibaba Sans,Arial,Alibaba PuHuiTi,PingFang SC,Microsoft YaHei,sans-serif">
+  <title>Permisos de la app</title>
+  <defs>
+    <clipPath id="frame">
+      <rect width="1600" height="1200" rx="96" />
+    </clipPath>
+    <linearGradient id="b" x1=".03" x2=".98" y1="0" y2=".75">
+      <stop stop-color="#071b89" />
+      <stop offset=".54" stop-color="#1131ef" />
+      <stop offset="1" stop-color="#112cd4" />
+    </linearGradient>
+    <radialGradient id="p" cx="1.03" cy="1.05" r=".41">
+      <stop stop-color="#f4778e" />
+      <stop offset=".38" stop-color="#a465cf" stop-opacity=".5" />
+      <stop offset="1" stop-color="#543ded" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="q" cx="0" cy="1" r=".68">
+      <stop stop-color="#0476ff" />
+      <stop offset="1" stop-color="#1532f1" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="card" x2=".6" y2="1">
+      <stop stop-color="#fff" />
+      <stop offset="1" stop-color="#edf3ff" />
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="230%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="35" stdDeviation="45" flood-color="#020e71" flood-opacity=".29" />
+    </filter>
+  </defs>
+  <style>
+svg:target * { animation: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Each icon has a 1.6 second slot. */
+  .permission > rect, .permission svg, .permission > text, .permission .detail {
+    animation: tile 6.4s ease-in-out var(--start) infinite;
+  }
+  .permission svg { animation-name: icon; }
+  .permission > text { animation-name: label; }
+  .camera .detail { animation-name: shutter; }
+  .device .detail { animation-name: scan; }
+  .location .detail { animation-name: locate; }
+  .bell .detail { animation-name: ring; transform-origin: 0 -38px; }
+  @keyframes tile {
+    0%, 25%, 100% { fill: #e3ecff; }
+    5%, 20% { fill: #173cff; }
+  }
+  @keyframes icon {
+    0%, 2.7%, 22.3%, 100% { stroke: #173cff; }
+    2.71%, 22.29% { stroke: white; }
+  }
+  @keyframes label {
+    0%, 25%, 100% { fill: #111d43; }
+    5%, 20% { fill: #173cff; }
+  }
+  @keyframes shutter {
+    0%, 7%, 16%, 100% { opacity: 0; }
+    10% { opacity: 1; }
+  }
+  @keyframes scan {
+    0%, 6% { opacity: 0; transform: translateY(-28px); }
+    8%, 16% { opacity: 1; }
+    18%, 100% { opacity: 0; transform: translateY(20px); }
+  }
+  @keyframes locate {
+    0%, 7% { opacity: 0; transform: scale(.8); }
+    9% { opacity: .9; }
+    20%, 100% { opacity: 0; transform: scale(2.35); }
+  }
+  @keyframes ring {
+    0%, 6%, 19%, 100% { transform: rotate(0); }
+    9% { transform: rotate(10deg); }
+    12% { transform: rotate(-9deg); }
+    15% { transform: rotate(5deg); }
+  }
+}
+</style>
+  <g clip-path="url(#frame)">
+    <rect width="1600" height="1200" fill="url(#b)" />
+    <rect width="1600" height="1200" fill="url(#q)" />
+    <rect width="1600" height="1200" fill="url(#p)" />
+    <g filter="url(#soft)">
+      <rect x="293" y="139" width="1014" height="527" rx="76" fill="white" opacity=".18" />
+      <rect x="243" y="178" width="1114" height="567" rx="76" fill="white" opacity=".36" />
+      <rect x="196" y="226" rx="74" width="1208" height="809" fill="url(#card)" />
+    </g>
+    <path d="M800 296V964 M263 631H1337" stroke="#d9e4fa" stroke-width="3" />
+    <g class="permission camera" style="--start:0.0s" transform="translate(506 420)">
+      <rect x="-94" y="-120" width="188" height="175" rx="54" fill="#e3ecff" />
+      <g transform="translate(0 -33)">
+        <svg width="106" height="106" x="-53" y="-53" viewBox="0 0 24 24" fill="none" stroke="#173CFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" />
+          <circle cx="12" cy="13" r="3" />
+          <!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+        </svg>
+        <circle class="detail" cy="4.4" r="10" fill="white" opacity="0" />
+      </g>
+      <text x="0" y="136" fill="#111d43" text-anchor="middle" font-weight="700" font-size="52">Cámara</text>
+    </g>
+    <g class="permission device" style="--start:1.6s" transform="translate(1094 420)">
+      <rect x="-94" y="-120" width="188" height="175" rx="54" fill="#e3ecff" />
+      <g transform="translate(0 -33)">
+        <svg width="106" height="106" x="-53" y="-53" viewBox="0 0 24 24" fill="none" stroke="#173CFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
+          <path d="M12 18h.01" />
+          <!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+The MIT License (MIT)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+        </svg>
+        <path class="detail" d="M-21 0h42" fill="none" stroke="#b5ffff" stroke-width="6" stroke-linecap="round" opacity="0" />
+      </g>
+      <text x="0" y="136" fill="#111d43" text-anchor="middle" font-weight="700" font-size="52">Dispositivo</text>
+    </g>
+    <g class="permission location" style="--start:3.2s" transform="translate(506 814)">
+      <rect x="-94" y="-120" width="188" height="175" rx="54" fill="#e3ecff" />
+      <g transform="translate(0 -33)">
+        <svg width="106" height="106" x="-53" y="-53" viewBox="0 0 24 24" fill="none" stroke="#173CFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+          <circle cx="12" cy="10" r="3" />
+          <!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+        </svg>
+        <g transform="translate(0 -9)">
+          <circle class="detail" r="15" fill="none" stroke="#bbfaff" stroke-width="3" opacity="0" />
+        </g>
+      </g>
+      <text x="0" y="136" fill="#111d43" text-anchor="middle" font-weight="700" font-size="52">Ubicación</text>
+    </g>
+    <g class="permission bell" style="--start:4.8s" transform="translate(1094 814)">
+      <rect x="-94" y="-120" width="188" height="175" rx="54" fill="#e3ecff" />
+      <g transform="translate(0 -33)">
+        <g class="detail">
+          <svg width="106" height="106" x="-53" y="-53" viewBox="0 0 24 24" fill="none" stroke="#173CFF" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+            <path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+            <!--
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
+          </svg>
+        </g>
+      </g>
+      <text x="0" y="136" fill="#111d43" text-anchor="middle" font-weight="700" font-size="52">Notificaciones</text>
+    </g>
+  </g>
+</svg>

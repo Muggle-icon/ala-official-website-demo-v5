@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="734 25.4 586 439.5" width="1600" height="1200" font-family="Roboto,Arial,'PingFang SC','Microsoft YaHei',sans-serif">
+  <title>登录提醒 · 新设备登录</title>
+  <defs>
+    <clipPath id="frame"><rect x="734" y="25.4" width="586" height="439.5" rx="35.16"/></clipPath>
+    <linearGradient id="background" x1=".55" y1=".35" x2="1.05" y2=".8">
+      <stop stop-color="#173cff"/><stop offset=".35" stop-color="#173cff"/><stop offset="1" stop-color="#824bb6"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#ffbf86" stop-opacity=".37"/>
+      <stop offset=".33" stop-color="#62c8ff" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#45adff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="signal" x2="1" y2="1"><stop stop-color="#ffd064"/><stop offset="1" stop-color="#ff5e65"/></linearGradient>
+    <radialGradient id="depth">
+      <stop stop-color="#001040" stop-opacity=".24"/><stop offset="1" stop-color="#0040b4" stop-opacity="0"/>
+    </radialGradient>
+    <path id="wave" pathLength="100" d="M725 379 Q746 379 772 371 C800 361 818 366 838 374 S893 386 922 361 S979 380 1003 362 C1042 346 1050 266 1100 255 C1144 253 1150 340 1198 358 S1276 330 1337 355"/>
+  </defs>
+  <style>
+    .ripple { transform-box:fill-box; transform-origin:center; }
+    .trace { opacity:0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .trace { animation: sweep 4.8s linear infinite; }
+      .ripple { animation: detect 1.85s ease-out infinite; }
+      .outer { animation-delay: -.92s; }
+      .notice { animation: alert .48s cubic-bezier(.17,.84,.34,1) both; }
+      .guide { animation: read 3s linear infinite; }
+    }
+    @keyframes sweep {
+      0% { stroke-dashoffset:10; opacity:0; }
+      6%,49% { opacity:.85; }
+      60%,100% { stroke-dashoffset:-100; opacity:0; }
+    }
+    @keyframes detect {
+      0% { transform:scale(.31); opacity:.92; }
+      72% { opacity:.35; }
+      100% { transform:scale(1.11); opacity:0; }
+    }
+    @keyframes alert {
+      0% { transform:translateY(9px); opacity:0; }
+      100% { transform:translateY(0); opacity:1; }
+    }
+    @keyframes read { to { stroke-dashoffset:-20; } }
+    svg:target * { animation:none !important; }
+  </style>
+  <g clip-path="url(#frame)">
+    <rect x="734" y="25.4" width="586" height="439.5" fill="url(#background)"/>
+    <g stroke-linecap="round" fill="none">
+      <path d="M772 225H1280M772 271H1280M772 317H1280M772 363H1280M772 409H1280" stroke="#b1d0ff" stroke-dasharray="2 6" opacity=".35"/>
+      <path d="M725 379 Q746 379 772 371 C800 361 818 366 838 374 S893 386 922 361 S979 380 1003 362 C1042 346 1050 266 1100 255 C1144 253 1150 340 1198 358 S1276 330 1337 355 L1337 465H725Z" fill="url(#area)"/>
+      <use href="#wave" stroke="#97d4ff" stroke-width="11" opacity=".15"/>
+      <use href="#wave" stroke="#f2fcff" stroke-width="4"/>
+      <use class="trace" href="#wave" stroke="#7efaff" stroke-width="4" stroke-dasharray="8 108"/>
+      <path class="guide" d="M1100 256V438" stroke="#fff" stroke-width="1.4" stroke-dasharray="4 6" opacity=".65"/>
+    </g>
+    <g fill="#2b51ef" stroke="#fff" stroke-width="2.5">
+      <circle cx="838" cy="374" r="4.7"/><circle cx="922" cy="361" r="4.7"/>
+      <circle cx="1003" cy="362" r="4.7"/><circle cx="1198" cy="358" r="4.7"/>
+    </g>
+    <g fill="#ffb341">
+      <circle class="ripple outer" cx="1100" cy="255" r="35" opacity=".27"/>
+      <circle class="ripple" cx="1100" cy="255" r="35" transform="scale(.63)" opacity=".6"/>
+    </g>
+    <circle cx="1100" cy="255" r="10.5" fill="url(#signal)" stroke="white" stroke-width="3"/>
+    <g class="notice">
+      <ellipse cx="1094" cy="211" rx="155" ry="21" fill="url(#depth)"/>
+      <rect x="952" y="136" width="296" height="73" rx="18" fill="white"/>
+      <path d="M1088 208l9 10q3 3 6 0l9-10Z" fill="white"/>
+      <rect x="969" y="151" width="42" height="42" rx="12" fill="#edf2ff"/>
+      <rect x="983" y="161" width="14" height="20" rx="2" stroke="#173cff" stroke-width="2" fill="none"/>
+      <circle cx="990" cy="177" r="1" fill="#173cff"/>
+      <text x="1025" y="167" font-size="14" font-weight="500" fill="#5a6588">登录提醒</text>
+      <text x="1025" y="190" font-size="19" font-weight="700" letter-spacing="-.38" fill="#101118">新设备登录</text>
+    </g>
+  </g>
+</svg>

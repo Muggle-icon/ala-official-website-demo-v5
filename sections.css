@@ -39,7 +39,8 @@
 .slice-columns .slice-list { width: 44.5%; }
 .slice-photo { width: 50%; aspect-ratio: 4/3; background-size: 240% auto; }
 #privacidad { background: #f6f8ff; }
-#privacidad .slice-photo { background-image: url(assets/tecnologia-4.webp); background-position: 85.7143% 69.5833%; }
+#privacidad .slice-photo { display: block; height: auto; flex-shrink: 0; pointer-events: none; }
+#privacidad .slice-control[aria-expanded=true] { color: var(--accent); }
 :is(#privacidad,#vida) h2 { text-align: center; line-height: 1.17; margin-bottom: clamp(28px,4vw,48px); }
 #vida h2::after { display: none; }
 #vida .slice-photo { background-image: url(assets/nosotros-6.webp); background-position: 85.7143% 68.972%; }
@@ -164,6 +165,9 @@
   .slice-panel, #privacidad,#fraudes,#alertas,#vida { padding: var(--block-space) var(--gutter); }
 
   .slice-columns,#alertas { flex-direction: column; gap: 32px; }
+  #privacidad .slice-photo { margin: 0 auto var(--space); max-width: 560px; }
+  #privacidad .slice-control { scroll-margin-top: calc(var(--tab-h) + 8px); transition-property: color; }
+  #privacidad .slice-content { transition-property: opacity; }
   .slice-columns .slice-list,.slice-photo,#vida .slice-list,.slice-rules,#alertas h2,.slice-warnings { width: 100%; }
   .slice-channel { grid-template-columns: 1fr; padding-block: 28px; gap: 1em; }
   .slice-channel a { gap: 12px; min-height: 44px; }
