@@ -6,7 +6,7 @@ const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n)),sm=(a,b,t)=>{const u=clamp((t
 const gradient=(c,bounds,stops)=>{let g=c.createLinearGradient(...bounds);stops.forEach(([t,color])=>g.addColorStop(t,color));return g}
 const vert=(c,a,b,stops)=>gradient(c,[0,a,0,b],stops)
 
-const silver=[[0,'#d1d9e6'],[.055,'#fdfdff'],[.19,'#b8bece'],[.31,'#f9faff'],[.44,'#ced3df'],[.65,'#f9fbff'],[.776,'#bcc4d1'],[.938,'#f9faff'],[1,'#b2bbd1']]
+const silver=[[0,"#b2bdd1"],[0.18,"#fafcff"],[0.34,"#e8eef9"],[0.74,"#c7d2e4"],[0.96,"#e4eaf4"],[1,"#b2bed3"]]
 
 function bubble(c,tip,tex) {
  const outline=(d)=>{let x=122+d,r=130-d,b=476-d,y=101+d,z=1414-d,stop=560-1.27*d,half=77-d*.227
@@ -43,7 +43,6 @@ function amountRenderer(c,blit) {
   blit('MXN',6,-134)
   c.restore()
  }
- const gloss=[[0,'#b2bbcd'],[.065,'#e1e7f1'],[.16,'#f8fbff'],[.26,'#dbe1ef'],[.43,'#f6f9ff'],[.6,'#d6deea'],[.76,'#f3f6ff'],[.92,'#d7deed'],[1,'#bdc9dc']]
  function tile(x,y,w,h,r,fill){
   c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()
  }
@@ -54,9 +53,11 @@ function amountRenderer(c,blit) {
   plate(0,vert(c,592,1012,[[0,'#c0c7d5'],[.015,'#edf3fc'],[.08,'#919db5'],[.39,'#eef2f7'],[.71,'#9fadc5'],[.95,'#ffffff'],[1,'#a2b0c1']]))
   plate(5,gradient(c,[80,627,1485,862],silver))
   plate(10,vert(c,601,1002,[[0,'#949eb6'],[.018,'#fefeff'],[.22,'#c9d4e3'],[.96,'#fff'],[1,'#f8fcff']]))
-  plate(15,gradient(c,[103,602,1489,856],gloss))
-  plate(15,vert(c,603,1000,[[0,'#adbcd369'],[.06,'#e5ebf950'],[.36,'#f8fbff2b'],[.82,'#dfe7f59c'],[.97,'#edf2f9a1'],[1,'#f9fbff']]))
-  for(let j=0;j<80;j++){const y=636+4*j; c.fillStyle=j%2?'rgba(89,119,171,.023)':'rgba(255,255,255,.055)';c.fillRect(150,y,1300,1.2)}
+  c.save()
+  c.beginPath();c.roundRect(103,607,1394,390,95);c.clip()
+  blit('track',103,607,1394,390)
+  c.restore()
+  plate(15,vert(c,607,997,[[0,'#8a9ab639'],[.058,'#adc1d900'],[.91,'#f8fbff00'],[1,'#fbfdffbd']]))
   const cap=(x,y,w,h,color)=>tile(x,y,w,h,h/2,color)
   cap(288,711,1024,74,vert(c,711,785,[[0,'#a1b1cf'],[.55,'#c4d4e5'],[1,'#ffffff']]))
   cap(294,717,1012,61,vert(c,717,778,[[0,'#6586aa'],[.19,'#93bee1'],[.72,'#bbdafa'],[1,'#b6d3f7']]))
@@ -364,7 +365,7 @@ function warm(scene) {
     }).catch(()=>{});
   }
   if (sheetRects[kind]) {
-    const layers=[loadImage(dir+kind+'-layers.webp')];
+    const layers=[loadImage(dir+kind+'-layers.webp?v=softset-1')];
     if (kind==='monto') layers.push(loadImage(dir+'monto-labels.webp'));
     Promise.all(layers).then(([image,labels])=>interactive(scene,image,labels))
       .catch(()=>{scene.warmed=false;});
@@ -375,7 +376,7 @@ function playback(scene,enabled) {
   const {el,kind}=scene;
   if (enabled && !scene.requested) {
     scene.requested=true;
-    const url=dir+kind+'.webp'+(kind==='reloj'?'?v=relief-4':'');
+    const url=dir+kind+'.webp?v=softset-1';
     loadImage(url,'low').then(image=>{
       scene.image=image;
       image.className='benefit-playback';
