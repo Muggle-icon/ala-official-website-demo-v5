@@ -57,7 +57,7 @@
 }
 .plan-art button:enabled { cursor: pointer; }
 .plan-art button:focus-visible, .support-art:focus-visible,
-.amount-graphic[data-ready] input:focus-visible {
+[data-keyboard] .amount-graphic[data-ready] input:focus-visible {
   outline: 3px solid var(--ala);
   outline-offset: 3px;
 }
@@ -65,7 +65,7 @@
 /* The interactive rail stays on the original input's centre line. */
 .amount-graphic[data-ready] canvas { top: -17.28%; }
 .amount-graphic[data-ready] .drag-bubble { left: 8% !important; width: 84%; top: 8%; height: 44%; }
-.amount-graphic[data-ready]:has(input:focus-visible)::after {
+[data-keyboard] .amount-graphic[data-ready]:has(input:focus-visible)::after {
   content: '';
   position: absolute;
   inset: 52% 16% 12%;
