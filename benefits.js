@@ -289,7 +289,7 @@ function playback(scene,enabled) {
   const {el,kind}=scene;
   if (enabled && !scene.requested) {
     scene.requested=true;
-    const url=dir+kind+'.webp'+(kind==='reloj'?'?v=soft-loop-2':'');
+    const url=dir+kind+'.webp'+(kind==='reloj'?'?v=satin-3':'');
     loadImage(url,'low').then(image=>{
       scene.image=image;
       image.className='benefit-playback';
