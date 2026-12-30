@@ -3,7 +3,7 @@
   --row-height: clamp(282px,28vw,364px);
   overflow: clip;
   margin: 0 auto;
-  padding: var(--block-space) var(--gutter) 28px;
+  padding: var(--section-gap) var(--gutter) 0;
   color: var(--copy);
 }
 .reasons h2 { margin: 0 auto clamp(20px,2.5vw,36px); font-size: var(--section-title); text-align: center; line-height: 1.15; color: #1d1e22; }
@@ -17,6 +17,9 @@
   border-radius: 50%;
 }
 .benefit { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: var(--row-height); }
+@media(min-width:801px) {
+  .benefit + .benefit { margin-top: clamp(16px, 2vw, 32px); }
+}
 .reason-copy { padding-inline: 7%; }
 .reason-copy h3 { margin: 0; font-size: clamp(23px,2vw,28px); line-height: 1.2; letter-spacing: -.012em; text-wrap: balance; }
 .reason-copy p { margin: 10px 0 20px; font-size: clamp(16px,1.2vw,17px); line-height: 1.55; color: #5c606b; }
@@ -142,11 +145,11 @@
   .benefit-art, .amount-wrap { width: 85%; }
 }
 @media(max-width:800px) {
-  .reasons { padding: var(--block-space) 6% 40px; }
+  .reasons { padding-inline: 6%; }
   .reasons h2 { line-height: 1.12; max-width: 10em; margin-bottom: 34px; }
   .reasons h2 span { white-space: nowrap; }
   .benefit { display: flex; flex-direction: column; gap: 14px; max-width: 475px; margin: 0 auto; min-height: unset; }
-  .benefit + .benefit { margin-top: 54px; }
+  .benefit + .benefit { margin-top: var(--block-space); }
   .reason-copy { padding: 0; text-align: center; }
   .reason-copy h3 { font-size: clamp(22px,4.5vw,26px); letter-spacing: -.02em; }
   .reason-copy p { margin: 9px auto 16px; max-width: 27em; line-height: 1.5; color: #626473; }

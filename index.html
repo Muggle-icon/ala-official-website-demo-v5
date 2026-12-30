@@ -422,7 +422,18 @@ img { display: block; width: 100%; height: auto; }
   }
 }
 /* hero.css */
-:root { --heading-scale: 1.15; }
+/* Home only. White sections share one gap, colored bands have their own inset. */
+:root {
+  --heading-scale: 1.15;
+  --section-gap: clamp(96px, 9vw, 144px);
+  --block-space: clamp(72px, 7vw, 104px);
+}
+@media(max-width:800px) {
+  :root {
+    --section-gap: clamp(96px, 15vw, 112px);
+    --block-space: clamp(64px, 10vw, 76px);
+  }
+}
 
 /* Size both halves against the space left below the sticky navigation. */
 .cover-ala {
@@ -545,7 +556,7 @@ img { display: block; width: 100%; height: auto; }
   --row-height: clamp(282px,28vw,364px);
   overflow: clip;
   margin: 0 auto;
-  padding: var(--block-space) var(--gutter) 28px;
+  padding: var(--section-gap) var(--gutter) 0;
   color: var(--copy);
 }
 .reasons h2 { margin: 0 auto clamp(20px,2.5vw,36px); font-size: var(--section-title); text-align: center; line-height: 1.15; color: #1d1e22; }
@@ -559,6 +570,9 @@ img { display: block; width: 100%; height: auto; }
   border-radius: 50%;
 }
 .benefit { display: grid; grid-template-columns: 1fr 1fr; align-items: center; min-height: var(--row-height); }
+@media(min-width:801px) {
+  .benefit + .benefit { margin-top: clamp(16px, 2vw, 32px); }
+}
 .reason-copy { padding-inline: 7%; }
 .reason-copy h3 { margin: 0; font-size: clamp(23px,2vw,28px); line-height: 1.2; letter-spacing: -.012em; text-wrap: balance; }
 .reason-copy p { margin: 10px 0 20px; font-size: clamp(16px,1.2vw,17px); line-height: 1.55; color: #5c606b; }
@@ -684,11 +698,11 @@ img { display: block; width: 100%; height: auto; }
   .benefit-art, .amount-wrap { width: 85%; }
 }
 @media(max-width:800px) {
-  .reasons { padding: var(--block-space) 6% 40px; }
+  .reasons { padding-inline: 6%; }
   .reasons h2 { line-height: 1.12; max-width: 10em; margin-bottom: 34px; }
   .reasons h2 span { white-space: nowrap; }
   .benefit { display: flex; flex-direction: column; gap: 14px; max-width: 475px; margin: 0 auto; min-height: unset; }
-  .benefit + .benefit { margin-top: 54px; }
+  .benefit + .benefit { margin-top: var(--block-space); }
   .reason-copy { padding: 0; text-align: center; }
   .reason-copy h3 { font-size: clamp(22px,4.5vw,26px); letter-spacing: -.02em; }
   .reason-copy p { margin: 9px auto 16px; max-width: 27em; line-height: 1.5; color: #626473; }
@@ -721,9 +735,9 @@ img { display: block; width: 100%; height: auto; }
 }
 .ala-proof-title span {color:#1547fa; white-space:nowrap;}
 .ala-proof-title span:after {content:"";display:inline-block;width:.15em;height:.15em;margin-left:.08em;border-radius:100%;background:linear-gradient(135deg,#ffc100,#ff40a2);}
-#confianza .ala-proof-title {margin-top:clamp(36px,4.2cqw,58px); color:#1b1e29;}
+#confianza .ala-proof-title {position:relative;z-index:1;margin-top:calc(var(--block-space) - 2cqw);color:#1b1e29;}
 .ala-brand-strip {
-  display:flex; align-items:center; height:8cqw; overflow:hidden;
+  display:flex; align-items:center; height:8cqw; margin-top:clamp(12px,1.8cqw,24px); overflow:hidden;
   mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent);
 }
 .ala-logos {
@@ -747,17 +761,21 @@ img { display: block; width: 100%; height: auto; }
 .ala-stats :is(div,b,i) {transition:color .2s;}
 .ala-stats div:is(:hover,:focus-visible),.ala-stats div:is(:hover,:focus-visible) :is(b,i) {color:var(--ala);}
 .ala-stats div:focus-visible {outline:2px solid var(--ala);outline-offset:3px;border-radius:6px;}
-.ala-atlas {width:64.58cqw; margin:-2.4cqw auto 1.25cqw; aspect-ratio:1240/946; position:relative;}
+/* The pale north of the map sits behind the heading. Leave room above
+   the first speech bubble as the map narrows and the quote wraps. */
+.ala-atlas {
+  width:64.58cqw; aspect-ratio:1240/946; position:relative;
+  margin:clamp(-130px, 78px - 15cqw, -48px) auto 0;
+}
 .ala-atlas canvas {
   display:block; position:absolute; pointer-events:none;
   left:calc(-20 / 1240 * 100%); top:calc(-27 / 946 * 100%);
   width:calc(1280 / 1240 * 100%); height:calc(1000 / 946 * 100%);
 }
 .ala-place {position:absolute;left:var(--mx);top:var(--my);width:3.34cqw;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;}
-.ala-portrait {display:block;position:relative;width:100%;height:100%;}
-.ala-portrait::after {
-  content:"";position:absolute;inset:0;border-radius:50%;
-  background-image:var(--pending-art, url(./assets/index-2.webp));background-size:3000% auto;background-position:inherit;
+.ala-portrait {
+  display:block;position:relative;width:100%;height:100%;border-radius:50%;
+  background-image:var(--pending-art, url(./assets/index-2.webp));background-size:3000% auto;
 }
 .ala-place .ala-quote {
   position:absolute;left:145%;bottom:77%;width:18.4cqw;border-radius:1cqw 1cqw 1cqw .22cqw;
@@ -775,18 +793,26 @@ img { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion:no-preference) {
   #confianza .ala-place .ala-pending {opacity:0;pointer-events:none;}
   .ala-portrait:not(.ala-pending) {animation:ala-portrait-in .26s ease-out;}
-  .ala-portrait:not(.ala-pending)::before {
-    content:"";position:absolute;inset:-100%;
-    background:radial-gradient(circle closest-side,#ff8176a6 15%,#ff81764d 50%,transparent 100%);
-    opacity:0;animation:ala-glow 2.35s ease-out;
+  /* Draw on a double-sized circle for a fine stroke, with no permanent outline. */
+  .ala-portrait:not(.ala-pending)::before,
+  .ala-portrait:not(.ala-pending)::after {
+    content:"";position:absolute;inset:-50%;border-radius:50%;padding:1px;
+    background:linear-gradient(#ffad24,#ff418b);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+    opacity:0;animation:ala-ripple 2.8s linear;
   }
-  .ala-place:first-of-type .ala-portrait::before {animation-iteration-count:infinite;}
+  .ala-portrait:not(.ala-pending)::after {animation-delay:.62s;}
+  .ala-place:first-of-type .ala-portrait::before,
+  .ala-place:first-of-type .ala-portrait::after {animation-iteration-count:infinite;}
   .ala-quote:not(.ala-pending) {animation:ala-voice-in .4s .12s cubic-bezier(.2,.75,.3,1) backwards;}
   @keyframes ala-portrait-in {from {opacity:0;}}
-  @keyframes ala-glow {
-    0% {opacity:0;transform:scale(.4);}
-    18% {opacity:1;}
-    82%,100% {opacity:0;transform:scale(1);}
+  @keyframes ala-ripple {
+    0% {opacity:0;transform:scale(.51);}
+    8% {opacity:.76;transform:scale(.56);}
+    46% {opacity:.28;transform:scale(.81);}
+    68%,100% {opacity:0;transform:scale(.95);}
   }
   @keyframes ala-voice-in {
     0% {opacity:0;scale:.82;}
@@ -794,7 +820,7 @@ img { display: block; width: 100%; height: auto; }
     100% {scale:1;}
   }
 }
-#solicitud .ala-proof-title {margin:4cqw auto 4.5cqw;color:#000;}
+#solicitud .ala-proof-title {margin:var(--section-gap) auto 4.5cqw;color:#000;}
 .ala-how {display:grid;grid-template-columns:44.48cqw 38cqw;gap:3.8cqw;margin:0 6.93cqw var(--block-space);align-items:center;}
 #solicitud .ala-phone {
   position:relative; width:100%;aspect-ratio:854/900;background-image:var(--pending-art, url(./assets/index-5.webp));border-radius:5%;
@@ -842,22 +868,28 @@ img { display: block; width: 100%; height: auto; }
 @media(max-width:800px) {
   .ala-brand-strip {height:16cqw;}
   .ala-logos {zoom:1.85;}
-  #confianza .ala-proof-title,#solicitud .ala-proof-title {font-size:var(--section-title);margin:10cqw auto 7cqw;max-width:92%;}
+  #confianza .ala-proof-title,#solicitud .ala-proof-title {font-size:var(--section-title);margin:0 auto 7cqw;max-width:92%;}
+  #confianza .ala-proof-title {margin-top:calc(var(--block-space) - 4cqw);}
+  #solicitud .ala-proof-title {margin-top:var(--section-gap);}
   .ala-stats {width:94cqw;}
   .ala-stats div {font-size:clamp(10px,2.7cqw,13px);}
   .ala-stats div+div:before {height:6cqw;}
   .ala-stats b {font-size:clamp(18px,5.6cqw,32px);margin-bottom:1cqw;}
   .ala-stats i {width:min(13cqw,84px);height:min(2.4cqw,15px);}
-  .ala-atlas {width:84cqw;margin:6cqw auto clamp(98px,27cqw,148px);}
+  /* Keep the caption in normal flow so the following gap is measured
+     from its last line, including on narrow screens and in Chinese. */
+  .ala-atlas {display:grid;grid-template: auto auto / 100%;width:84cqw;aspect-ratio:auto;margin:-10cqw auto 0;}
+  .ala-atlas::before {content:"";grid-area:1/1/2/2;width:100%;aspect-ratio:1240/946;}
+  .ala-atlas canvas,.ala-portrait {grid-area:1/1/2/2;}
   .ala-place.ala-west .ala-quote {display:none;}
-  .ala-place {inset:0;width:100%;height:100%;transform:none;}
+  .ala-place {display:contents;}
   .ala-portrait {position:absolute;left:var(--mx);top:var(--my);width:8.5cqw;height:8.5cqw;translate:-50% -50%;}
   #confianza .ala-place .ala-quote {
-    left:50%;top:106%;right:auto;bottom:auto;translate:-50% 0;transform-origin:top center;
+    position:static;grid-area:2/1;margin:4cqw auto 0;transform-origin:top center;
     width:80cqw;max-width:80cqw;transform:none;border-radius:3cqw;padding:3cqw;
     font-size:clamp(13px,3.4cqw,16px);line-height:1.35;text-align:center;
   }
-  .ala-how {grid-template-columns:1fr;gap:7cqw;margin:0 6cqw 12cqw;}
+  .ala-how {grid-template-columns:1fr;gap:7cqw;margin:0 6cqw var(--block-space);}
   #solicitud .ala-phone {width:68cqw;margin:auto;}
   .ala-step-item {padding:0 0 6cqw 9cqw;}
   .ala-step-item:not(:last-child):before {top:3cqw;bottom:-3cqw;left:2.8cqw;}
@@ -879,11 +911,10 @@ img { display: block; width: 100%; height: auto; }
   --size: max(42px,64em);
 }
 #medios[data-active-card] *, #opiniones * { box-sizing: border-box; }
-#medios[data-active-card] { padding: var(--block-space) 0 64em; background: white; }
+#medios[data-active-card] { padding: var(--block-space) 0 calc(var(--section-gap) / 2); background: white; }
 #opiniones {
   color: white;
-  padding: 110em 0 57em;
-  margin-bottom: 38em;
+  padding: var(--block-space) 0;
   background: #173cff var(--pending-art, url(./assets/bg-reviews.webp?v=fca5a1012a)) center / 100% 100% no-repeat;
 }
 .ac-head {
@@ -1015,7 +1046,6 @@ img { display: block; width: 100%; height: auto; }
   .ac-copy h3 { font-size: max(16px,36em); }
 }
 @media (max-width: 740px) {
-  #medios[data-active-card], #opiniones { padding: 52px 0; }
   .ac-head { margin:0 5vw; }
   .ac-head h2 { font-size: calc(min(6.45vw,28px) * var(--heading-scale,1)); letter-spacing:-.025em; }
   html:lang(es) #opiniones .ac-head h2 { font-size:min(10.5vw - 14px,32px); text-wrap:balance; }
@@ -1079,7 +1109,7 @@ img { display: block; width: 100%; height: auto; }
 .topic-choices button:hover { background-color: #f1f4ff }
 .topic-choices button[aria-pressed=true] { background: var(--ala); color: white; border-color: var(--ala) }
 .topic-panel .topic-link { display:flex; margin:2.4em auto 0; }
-.topic-home-blog { padding-block: 2.5em var(--block-space) }
+.topic-home-blog { padding-block: calc(var(--section-gap) / 2) var(--block-space) }
 .topic-home-blog .topic-choices { gap: .75em }
 .topic-archive { padding-block: 1.5em 2.4em }
 .topic-cards { display: grid; gap: 1.3em; grid-template-columns: repeat(3,minmax(0,1fr)) }
@@ -1107,7 +1137,7 @@ img { display: block; width: 100%; height: auto; }
 
 .topic-home-faq {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1em;
-  padding-block: 3em var(--block-space);
+  padding-block: var(--block-space);
 }
 .topic-aside { padding-top: 2.75em; max-width: 35em }
 .topic-aside .topic-link { margin: 1.6em 0 3em }
@@ -1186,7 +1216,8 @@ a.chat-start:focus-visible { outline:2px solid #097716; outline-offset:3px; }
   .topic-answer p { font-size: 1em }
 }
 @media (max-width: 800px) {
-  .topic-panel { font-size: 16px; padding: 3em 5% }
+  .topic-panel { font-size: 16px; padding-inline: 5% }
+  .topic-help, .topic-archive { padding-block: 3em }
   .topic-panel h2 { font-size: var(--section-title); line-height: 1.1 }
   .topic-home-faq { grid-template-columns: 1fr; min-height: auto; gap: 1.5em }
   .topic-aside { padding-top: 0 }
@@ -1357,7 +1388,7 @@ a.chat-start:focus-visible { outline:2px solid #097716; outline-offset:3px; }
   .registry-intro { line-height:1.36; }
 }
 @media(max-width:860px) {
-  .registry-main { width:min(90%,580px); padding-block:52px; }
+  .registry-main { width:min(90%,580px); padding-block:var(--block-space); }
   .registry-intro { grid-template-columns:1fr; gap:30px; font-size:16px; }
   .registry-intro h2 { font-size:min(11.3cqw,50px); }
   .registry-intro h2 + p { margin:20px 0; }
@@ -1405,7 +1436,7 @@ a.chat-start:focus-visible { outline:2px solid #097716; outline-offset:3px; }
   .install { font-size:15px; }
 }
 @media(max-width:800px) {
-  .install { font-size:16px; padding-top:4.2em; }
+  .install { font-size:16px; }
   .install h2 { font-size:var(--section-title); line-height:1.08; }
   .install p { font-size:1em; max-width:26em; margin:1.4em auto 1.8em; }
   .install-stores { gap:12px; }

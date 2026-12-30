@@ -93,7 +93,7 @@
   .registry-intro { line-height:1.36; }
 }
 @media(max-width:860px) {
-  .registry-main { width:min(90%,580px); padding-block:52px; }
+  .registry-main { width:min(90%,580px); padding-block:var(--block-space); }
   .registry-intro { grid-template-columns:1fr; gap:30px; font-size:16px; }
   .registry-intro h2 { font-size:min(11.3cqw,50px); }
   .registry-intro h2 + p { margin:20px 0; }
@@ -141,7 +141,7 @@
   .install { font-size:15px; }
 }
 @media(max-width:800px) {
-  .install { font-size:16px; padding-top:4.2em; }
+  .install { font-size:16px; }
   .install h2 { font-size:var(--section-title); line-height:1.08; }
   .install p { font-size:1em; max-width:26em; margin:1.4em auto 1.8em; }
   .install-stores { gap:12px; }

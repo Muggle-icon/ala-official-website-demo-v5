@@ -1,4 +1,15 @@
-:root { --heading-scale: 1.15; }
+/* Home only. White sections share one gap, colored bands have their own inset. */
+:root {
+  --heading-scale: 1.15;
+  --section-gap: clamp(96px, 9vw, 144px);
+  --block-space: clamp(72px, 7vw, 104px);
+}
+@media(max-width:800px) {
+  :root {
+    --section-gap: clamp(96px, 15vw, 112px);
+    --block-space: clamp(64px, 10vw, 76px);
+  }
+}
 
 /* Size both halves against the space left below the sticky navigation. */
 .cover-ala {

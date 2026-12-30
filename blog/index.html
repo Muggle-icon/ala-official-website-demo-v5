@@ -456,7 +456,7 @@ img { display: block; width: 100%; height: auto; }
 .topic-choices button:hover { background-color: #f1f4ff }
 .topic-choices button[aria-pressed=true] { background: var(--ala); color: white; border-color: var(--ala) }
 .topic-panel .topic-link { display:flex; margin:2.4em auto 0; }
-.topic-home-blog { padding-block: 2.5em var(--block-space) }
+.topic-home-blog { padding-block: calc(var(--section-gap) / 2) var(--block-space) }
 .topic-home-blog .topic-choices { gap: .75em }
 .topic-archive { padding-block: 1.5em 2.4em }
 .topic-cards { display: grid; gap: 1.3em; grid-template-columns: repeat(3,minmax(0,1fr)) }
@@ -484,7 +484,7 @@ img { display: block; width: 100%; height: auto; }
 
 .topic-home-faq {
   display: grid; grid-template-columns: 1fr 1fr; gap: 1em;
-  padding-block: 3em var(--block-space);
+  padding-block: var(--block-space);
 }
 .topic-aside { padding-top: 2.75em; max-width: 35em }
 .topic-aside .topic-link { margin: 1.6em 0 3em }
@@ -563,7 +563,8 @@ a.chat-start:focus-visible { outline:2px solid #097716; outline-offset:3px; }
   .topic-answer p { font-size: 1em }
 }
 @media (max-width: 800px) {
-  .topic-panel { font-size: 16px; padding: 3em 5% }
+  .topic-panel { font-size: 16px; padding-inline: 5% }
+  .topic-help, .topic-archive { padding-block: 3em }
   .topic-panel h2 { font-size: var(--section-title); line-height: 1.1 }
   .topic-home-faq { grid-template-columns: 1fr; min-height: auto; gap: 1.5em }
   .topic-aside { padding-top: 0 }
