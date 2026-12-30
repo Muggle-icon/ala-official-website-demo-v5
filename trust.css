@@ -38,11 +38,10 @@
 .ala-stats :is(div,b,i) {transition:color .2s;}
 .ala-stats div:is(:hover,:focus-visible),.ala-stats div:is(:hover,:focus-visible) :is(b,i) {color:var(--ala);}
 .ala-stats div:focus-visible {outline:2px solid var(--ala);outline-offset:3px;border-radius:6px;}
-/* The pale north of the map sits behind the heading. Leave room above
-   the first speech bubble as the map narrows and the quote wraps. */
+/* Keep the northernmost dots clear of the rating, including the canvas bleed. */
 .ala-atlas {
   width:64.58cqw; aspect-ratio:1240/946; position:relative;
-  margin:clamp(-130px, 78px - 15cqw, -48px) auto 0;
+  margin:clamp(20px,2cqw,28px) auto 0;
 }
 .ala-atlas canvas {
   display:block; position:absolute; pointer-events:none;
@@ -53,6 +52,22 @@
 .ala-portrait {
   display:block;position:relative;width:100%;height:100%;border-radius:50%;
   background-image:url(assets/index-2.webp);background-size:3000% auto;
+  pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+/* Expand the hit area on small screens without resizing the sprite. */
+.ala-portrait::before {
+  content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:max(100%,44px);height:max(100%,44px);border-radius:50%;
+}
+.ala-wave {
+  position:absolute;inset:-50%;border-radius:50%;padding:1px;opacity:0;pointer-events:none;
+  background:linear-gradient(#ffad24,#ff418b);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+@media(prefers-reduced-motion:reduce) {
+  .ala-portrait:active .ala-wave:first-child {opacity:.7;transform:scale(.59);}
 }
 .ala-place .ala-quote {
   position:absolute;left:145%;bottom:77%;width:18.4cqw;border-radius:1cqw 1cqw 1cqw .22cqw;
@@ -70,27 +85,8 @@
 @media (prefers-reduced-motion:no-preference) {
   #confianza .ala-place .ala-pending {opacity:0;pointer-events:none;}
   .ala-portrait:not(.ala-pending) {animation:ala-portrait-in .26s ease-out;}
-  /* Draw on a double-sized circle for a fine stroke, with no permanent outline. */
-  .ala-portrait:not(.ala-pending)::before,
-  .ala-portrait:not(.ala-pending)::after {
-    content:"";position:absolute;inset:-50%;border-radius:50%;padding:1px;
-    background:linear-gradient(#ffad24,#ff418b);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;
-    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-    opacity:0;animation:ala-ripple 2.8s linear;
-  }
-  .ala-portrait:not(.ala-pending)::after {animation-delay:.62s;}
-  .ala-place:first-of-type .ala-portrait::before,
-  .ala-place:first-of-type .ala-portrait::after {animation-iteration-count:infinite;}
   .ala-quote:not(.ala-pending) {animation:ala-voice-in .4s .12s cubic-bezier(.2,.75,.3,1) backwards;}
   @keyframes ala-portrait-in {from {opacity:0;}}
-  @keyframes ala-ripple {
-    0% {opacity:0;transform:scale(.51);}
-    8% {opacity:.76;transform:scale(.56);}
-    46% {opacity:.28;transform:scale(.81);}
-    68%,100% {opacity:0;transform:scale(.95);}
-  }
   @keyframes ala-voice-in {
     0% {opacity:0;scale:.82;}
     70% {opacity:1;scale:1.018;}
@@ -155,7 +151,7 @@
   .ala-stats i {width:min(13cqw,84px);height:min(2.4cqw,15px);}
   /* Keep the caption in normal flow so the following gap is measured
      from its last line, including on narrow screens and in Chinese. */
-  .ala-atlas {display:grid;grid-template: auto auto / 100%;width:84cqw;aspect-ratio:auto;margin:-10cqw auto 0;}
+  .ala-atlas {display:grid;grid-template: auto auto / 100%;width:84cqw;aspect-ratio:auto;}
   .ala-atlas::before {content:"";grid-area:1/1/2/2;width:100%;aspect-ratio:1240/946;}
   .ala-atlas canvas,.ala-portrait {grid-area:1/1/2/2;}
   .ala-place.ala-west .ala-quote {display:none;}

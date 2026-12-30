@@ -761,11 +761,10 @@ img { display: block; width: 100%; height: auto; }
 .ala-stats :is(div,b,i) {transition:color .2s;}
 .ala-stats div:is(:hover,:focus-visible),.ala-stats div:is(:hover,:focus-visible) :is(b,i) {color:var(--ala);}
 .ala-stats div:focus-visible {outline:2px solid var(--ala);outline-offset:3px;border-radius:6px;}
-/* The pale north of the map sits behind the heading. Leave room above
-   the first speech bubble as the map narrows and the quote wraps. */
+/* Keep the northernmost dots clear of the rating, including the canvas bleed. */
 .ala-atlas {
   width:64.58cqw; aspect-ratio:1240/946; position:relative;
-  margin:clamp(-130px, 78px - 15cqw, -48px) auto 0;
+  margin:clamp(20px,2cqw,28px) auto 0;
 }
 .ala-atlas canvas {
   display:block; position:absolute; pointer-events:none;
@@ -776,6 +775,22 @@ img { display: block; width: 100%; height: auto; }
 .ala-portrait {
   display:block;position:relative;width:100%;height:100%;border-radius:50%;
   background-image:var(--pending-art, url(./assets/index-2.webp));background-size:3000% auto;
+  pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+/* Expand the hit area on small screens without resizing the sprite. */
+.ala-portrait::before {
+  content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:max(100%,44px);height:max(100%,44px);border-radius:50%;
+}
+.ala-wave {
+  position:absolute;inset:-50%;border-radius:50%;padding:1px;opacity:0;pointer-events:none;
+  background:linear-gradient(#ffad24,#ff418b);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+@media(prefers-reduced-motion:reduce) {
+  .ala-portrait:active .ala-wave:first-child {opacity:.7;transform:scale(.59);}
 }
 .ala-place .ala-quote {
   position:absolute;left:145%;bottom:77%;width:18.4cqw;border-radius:1cqw 1cqw 1cqw .22cqw;
@@ -793,27 +808,8 @@ img { display: block; width: 100%; height: auto; }
 @media (prefers-reduced-motion:no-preference) {
   #confianza .ala-place .ala-pending {opacity:0;pointer-events:none;}
   .ala-portrait:not(.ala-pending) {animation:ala-portrait-in .26s ease-out;}
-  /* Draw on a double-sized circle for a fine stroke, with no permanent outline. */
-  .ala-portrait:not(.ala-pending)::before,
-  .ala-portrait:not(.ala-pending)::after {
-    content:"";position:absolute;inset:-50%;border-radius:50%;padding:1px;
-    background:linear-gradient(#ffad24,#ff418b);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-    -webkit-mask-composite:xor;
-    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
-    opacity:0;animation:ala-ripple 2.8s linear;
-  }
-  .ala-portrait:not(.ala-pending)::after {animation-delay:.62s;}
-  .ala-place:first-of-type .ala-portrait::before,
-  .ala-place:first-of-type .ala-portrait::after {animation-iteration-count:infinite;}
   .ala-quote:not(.ala-pending) {animation:ala-voice-in .4s .12s cubic-bezier(.2,.75,.3,1) backwards;}
   @keyframes ala-portrait-in {from {opacity:0;}}
-  @keyframes ala-ripple {
-    0% {opacity:0;transform:scale(.51);}
-    8% {opacity:.76;transform:scale(.56);}
-    46% {opacity:.28;transform:scale(.81);}
-    68%,100% {opacity:0;transform:scale(.95);}
-  }
   @keyframes ala-voice-in {
     0% {opacity:0;scale:.82;}
     70% {opacity:1;scale:1.018;}
@@ -878,7 +874,7 @@ img { display: block; width: 100%; height: auto; }
   .ala-stats i {width:min(13cqw,84px);height:min(2.4cqw,15px);}
   /* Keep the caption in normal flow so the following gap is measured
      from its last line, including on narrow screens and in Chinese. */
-  .ala-atlas {display:grid;grid-template: auto auto / 100%;width:84cqw;aspect-ratio:auto;margin:-10cqw auto 0;}
+  .ala-atlas {display:grid;grid-template: auto auto / 100%;width:84cqw;aspect-ratio:auto;}
   .ala-atlas::before {content:"";grid-area:1/1/2/2;width:100%;aspect-ratio:1240/946;}
   .ala-atlas canvas,.ala-portrait {grid-area:1/1/2/2;}
   .ala-place.ala-west .ala-quote {display:none;}
@@ -3265,11 +3261,51 @@ resume();
       ${voices.map(([x,y,text],i)=>`
         <div class="ala-place${i>=3?' ala-west':''}"
           style="--mx:${100*(x-341)/1240}%;--my:${100*(y-609)/946}%">
-          <span class="ala-portrait" aria-hidden="true" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%"></span>
+          <button type="button" class="ala-portrait" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%">
+            <span class="ala-wave"></span><span class="ala-wave"></span>
+          </button>
           ${text ? `<span class="ala-quote">${text}</span>` : ''}
         </div>`).join('')}
     </div>`;
   drawMexico(trust.querySelector('.ala-atlas canvas'));
+  const portraits = [...trust.querySelectorAll('.ala-portrait')];
+  function labelPortraits() {
+    const zh = document.documentElement.lang.startsWith('zh');
+    portraits.forEach((button, i) => {
+      button.setAttribute('aria-label', zh ? `播放头像 ${i+1} 的波纹效果` : `Animar las ondas del avatar ${i+1}`);
+    });
+  }
+  labelPortraits();
+  document.addEventListener('ala:language', labelPortraits);
+
+  // Keep the quote itself static. Only visible quotes get repeating rings.
+  const compact = matchMedia('(max-width: 800px)');
+  const ripple = [
+    {opacity:0, transform:'scale(.51)'},
+    {opacity:.76, transform:'scale(.56)', offset:.08},
+    {opacity:.28, transform:'scale(.81)', offset:.46},
+    {opacity:0, transform:'scale(.95)', offset:.68},
+    {opacity:0, transform:'scale(.95)'}
+  ];
+  function playRings(button, clicked = false) {
+    const repeat = !!button.nextElementSibling?.getClientRects().length;
+    for (const [i, ring] of [...button.children].entries()) {
+      // A second tap restarts the pair instead of stacking extra outlines.
+      for (const animation of ring.getAnimations()) animation.cancel();
+      if (reduce.matches || (!repeat && !clicked)) continue;
+      ring.animate(ripple, {duration:2800, delay:i*620, iterations:repeat ? Infinity : 1});
+    }
+  }
+  for (const button of portraits) {
+    button.addEventListener('click', () => playRings(button, true));
+  }
+  function syncRings() {
+    for (const button of portraits) {
+      if (!button.classList.contains('ala-pending')) playRings(button);
+    }
+  }
+  compact.addEventListener('change', syncRings);
+  reduce.addEventListener('change', syncRings);
   if ('IntersectionObserver' in window) {
     const logos = trust.querySelector('.ala-brand-strip');
     const ticker = new IntersectionObserver(([entry]) => {
@@ -3287,7 +3323,10 @@ resume();
         if (!isIntersecting) continue;
         arrivals.unobserve(target);
         const start = Math.max(now, next);
-        setTimeout(() => target.classList.remove('ala-pending'), start - now);
+        setTimeout(() => {
+          target.classList.remove('ala-pending');
+          if (target.matches('.ala-portrait')) playRings(target);
+        }, start - now);
         next = start + 160;
       }
     });
@@ -3295,6 +3334,8 @@ resume();
       target.classList.add('ala-pending');
       arrivals.observe(target);
     }
+  } else {
+    syncRings();
   }
   const stats = trust.querySelector('.ala-stats');
   const [rating, downloads, satisfaction] = stats.querySelectorAll('b');

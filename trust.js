@@ -73,11 +73,51 @@
       ${voices.map(([x,y,text],i)=>`
         <div class="ala-place${i>=3?' ala-west':''}"
           style="--mx:${100*(x-341)/1240}%;--my:${100*(y-609)/946}%">
-          <span class="ala-portrait" aria-hidden="true" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%"></span>
+          <button type="button" class="ala-portrait" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%">
+            <span class="ala-wave"></span><span class="ala-wave"></span>
+          </button>
           ${text ? `<span class="ala-quote">${text}</span>` : ''}
         </div>`).join('')}
     </div>`;
   drawMexico(trust.querySelector('.ala-atlas canvas'));
+  const portraits = [...trust.querySelectorAll('.ala-portrait')];
+  function labelPortraits() {
+    const zh = document.documentElement.lang.startsWith('zh');
+    portraits.forEach((button, i) => {
+      button.setAttribute('aria-label', zh ? `播放头像 ${i+1} 的波纹效果` : `Animar las ondas del avatar ${i+1}`);
+    });
+  }
+  labelPortraits();
+  document.addEventListener('ala:language', labelPortraits);
+
+  // Keep the quote itself static. Only visible quotes get repeating rings.
+  const compact = matchMedia('(max-width: 800px)');
+  const ripple = [
+    {opacity:0, transform:'scale(.51)'},
+    {opacity:.76, transform:'scale(.56)', offset:.08},
+    {opacity:.28, transform:'scale(.81)', offset:.46},
+    {opacity:0, transform:'scale(.95)', offset:.68},
+    {opacity:0, transform:'scale(.95)'}
+  ];
+  function playRings(button, clicked = false) {
+    const repeat = !!button.nextElementSibling?.getClientRects().length;
+    for (const [i, ring] of [...button.children].entries()) {
+      // A second tap restarts the pair instead of stacking extra outlines.
+      for (const animation of ring.getAnimations()) animation.cancel();
+      if (reduce.matches || (!repeat && !clicked)) continue;
+      ring.animate(ripple, {duration:2800, delay:i*620, iterations:repeat ? Infinity : 1});
+    }
+  }
+  for (const button of portraits) {
+    button.addEventListener('click', () => playRings(button, true));
+  }
+  function syncRings() {
+    for (const button of portraits) {
+      if (!button.classList.contains('ala-pending')) playRings(button);
+    }
+  }
+  compact.addEventListener('change', syncRings);
+  reduce.addEventListener('change', syncRings);
   if ('IntersectionObserver' in window) {
     const logos = trust.querySelector('.ala-brand-strip');
     const ticker = new IntersectionObserver(([entry]) => {
@@ -95,7 +135,10 @@
         if (!isIntersecting) continue;
         arrivals.unobserve(target);
         const start = Math.max(now, next);
-        setTimeout(() => target.classList.remove('ala-pending'), start - now);
+        setTimeout(() => {
+          target.classList.remove('ala-pending');
+          if (target.matches('.ala-portrait')) playRings(target);
+        }, start - now);
         next = start + 160;
       }
     });
@@ -103,6 +146,8 @@
       target.classList.add('ala-pending');
       arrivals.observe(target);
     }
+  } else {
+    syncRings();
   }
   const stats = trust.querySelector('.ala-stats');
   const [rating, downloads, satisfaction] = stats.querySelectorAll('b');
