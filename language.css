@@ -71,7 +71,7 @@ html:lang(es) #cifras dt { text-wrap:balance; }
 html:lang(zh) .ala-place .ala-quote { text-wrap:balance; line-height:1.45; }
 
 /* Captions on the Spanish mockups follow the site language. */
-.ala-phone-start, .registry-caption, .ac-caption { display:none; }
+.ala-phone-start, .registry-caption { display:none; }
 html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
   display:flex; flex-direction:column; align-items:center; text-align:center;
   position:absolute; inset:36% 0 0; padding-top:3.3cqw; background:white; color:#15191e;
@@ -87,14 +87,3 @@ html:lang(zh) .registry-caption {
   display:block; position:absolute; left:5%; top:64%; width:44%; font-size:3cqw; line-height:1.9;
   color:#444f61; background:linear-gradient(100deg,#edf2f9,#dfe5f0);
 }
-html:lang(zh) .ac-stars {
-  display:flex; position:relative; flex-direction:column; align-items:center;
-  padding-top:152em; background:none; mask-image:none; color:white;
-}
-html:lang(zh) .ac-stars::before {
-  content:""; position:absolute; inset:0;
-  background:url(assets/index-9.webp) -1498em -80em / 1920em auto;
-  mask-image:linear-gradient(black 57%, transparent 66%);
-}
-html:lang(zh) .ac-stars .ac-caption { display:block; position:relative; font-size:19em; line-height:1.55; }
-html:lang(zh) .ac-stars .ac-caption:last-child { text-decoration:underline; font-size:17em; }

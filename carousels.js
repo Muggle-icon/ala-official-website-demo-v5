@@ -21,13 +21,7 @@
   const more = media.querySelector('a')?.getAttribute('href') || './noticias/'
   media.innerHTML = `<div class="ac-head"><h2>ALA en <span>los medios</span></h2>${controls('medios','Noticia')}</div>
     ${rail('medios')}<a class="ac-more cta-pill" aria-label="Ver más noticias" href="${more}">Ver más <span class="cta-icon" aria-hidden="true"></span></a>`
-  reviews.innerHTML = `<div class="ac-head">
-    <div><h2>Nuestros usuarios</h2><div class="ac-source">Reseñas resumidas de Google Play</div></div>
-    <a href="#descarga" aria-label="Google Play y App Store" class="ac-stars">
-      <span class="ac-caption" aria-hidden="true">158M opiniones</span>
-      <span class="ac-caption" aria-hidden="true">Google Play · App Store</span>
-    </a>
-    </div>${rail('opiniones')}${controls('opiniones','Opinión')}`
+  reviews.insertAdjacentHTML('beforeend', rail('opiniones') + controls('opiniones','Opinión'))
 
   function carousel(root, slides, name) {
     const win = root.querySelector('.ac-viewport')

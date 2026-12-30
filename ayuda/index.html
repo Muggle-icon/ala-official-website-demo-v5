@@ -907,7 +907,7 @@ html:lang(es) #cifras dt { text-wrap:balance; }
 html:lang(zh) .ala-place .ala-quote { text-wrap:balance; line-height:1.45; }
 
 /* Captions on the Spanish mockups follow the site language. */
-.ala-phone-start, .registry-caption, .ac-caption { display:none; }
+.ala-phone-start, .registry-caption { display:none; }
 html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
   display:flex; flex-direction:column; align-items:center; text-align:center;
   position:absolute; inset:36% 0 0; padding-top:3.3cqw; background:white; color:#15191e;
@@ -923,17 +923,6 @@ html:lang(zh) .registry-caption {
   display:block; position:absolute; left:5%; top:64%; width:44%; font-size:3cqw; line-height:1.9;
   color:#444f61; background:linear-gradient(100deg,#edf2f9,#dfe5f0);
 }
-html:lang(zh) .ac-stars {
-  display:flex; position:relative; flex-direction:column; align-items:center;
-  padding-top:152em; background:none; mask-image:none; color:white;
-}
-html:lang(zh) .ac-stars::before {
-  content:""; position:absolute; inset:0;
-  background:var(--pending-art, url(../assets/index-9.webp)) -1498em -80em / 1920em auto;
-  mask-image:linear-gradient(black 57%, transparent 66%);
-}
-html:lang(zh) .ac-stars .ac-caption { display:block; position:relative; font-size:19em; line-height:1.55; }
-html:lang(zh) .ac-stars .ac-caption:last-child { text-decoration:underline; font-size:17em; }
 /* ayuda/help.css */
 /* The help artwork and the main column share a 1920 / 1600 design grid. */
 :root {
@@ -1210,8 +1199,8 @@ const ALA_ZH = Object.freeze({
   "Tecnología para ampliar el acceso al crédito": "用科技让更多人获得信贷服务",
   "Leer más": "阅读更多",
   "Nuestros usuarios": "用户评价",
-  "Reseñas resumidas de Google Play": "评价摘自 Google Play，内容经精简",
-  "Google Play y App Store": "Google Play 和 App Store",
+  "Reseñas de Google Play": "评价摘自 Google Play",
+  "calificaciones": "次评分",
   "Ama de casa": "家庭主妇",
   "Primera vez": "首次借款",
   "Hace 3 semanas": "3 周前",
@@ -1678,7 +1667,6 @@ const ALA_ZH = Object.freeze({
   "Nuestros": "我们的",
   "Recuerda los tres «no» para prevenir fraudes": "牢记防骗「三不」原则",
   "Leer artículo": "阅读文章",
-  "158M opiniones": "158M 条评价",
   "ALA Préstamos": "ALA 借款",
   "Somos una SOFOM legítima": "合法设立的多用途金融公司（SOFOM）",
   "Ver ahora": "立即查看",

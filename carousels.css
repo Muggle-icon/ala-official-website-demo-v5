@@ -1,13 +1,13 @@
-:is(#medios,#opiniones)[data-active-card] {
+#medios[data-active-card], #opiniones {
   overflow: hidden;
   font-family: Roboto,sans-serif;
   font-size: min(calc(100vw / 1920), .725px);
   position: relative;
   --size: max(42px,64em);
 }
-:is(#medios,#opiniones)[data-active-card] * { box-sizing: border-box; }
+#medios[data-active-card] *, #opiniones * { box-sizing: border-box; }
 #medios[data-active-card] { padding: var(--block-space) 0 64em; background: white; }
-#opiniones[data-active-card] {
+#opiniones {
   color: white;
   padding: 110em 0 57em;
   margin-bottom: 38em;
@@ -84,15 +84,32 @@
 .ac-story[data-card="3"] .ac-cover { background: url(assets/noticias-3.webp) 26.667% 24.624% / auto 487.5%; }
 .ac-story[data-card="3"] .ac-cover { background-position-y: 59.677%; }
 #medios .ac-more { display:flex; margin:auto; font-size:max(14px,20em); }
-#opiniones .ac-head { align-items: start; }
+#opiniones:not([data-active-card]) { background-size:100% auto; background-position:top; }
+#opiniones .ac-head { align-items: start; gap:12px; }
 #opiniones .ac-viewport { margin: 74em 0 79em; --gap: 32em; }
 #opiniones .ac-strip { left: 50%; transform: translateX(-50%); padding-left: var(--gap); }
 .ac-source { display: flex; align-items: center; gap: 1em; font-size: max(12px,20em); margin: 1em 0 0 .5em; }
-.ac-source::before { width: 1.1em; height: 1.2em; content:''; background: url(assets/index-9.webp) -8.5em -12.35em / 96em auto; }
-.ac-stars { display:block; width: 290em; height: 238em;
-  margin: -30em -28em -32em 0;
-  background: url(assets/index-9.webp) -1498em -80em / 1920em auto;
-  mask-image: radial-gradient(ellipse 53% 54% at center,#000 74%,transparent 98%); }
+.ac-source::before { flex:none; width:1.1em; height:1.2em; content:''; background:url(assets/play-mark.png) center / contain no-repeat; }
+.ac-stars {
+  position:relative; flex:none; display:flex; flex-direction:column; align-items:center;
+  min-width:234em; padding-top:18em; white-space:nowrap;
+}
+/* Reuse only the laurels. Keep the rating and count readable independently of the artwork. */
+.ac-stars::before, .ac-stars::after {
+  content:''; position:absolute; top:0; width:55em; height:143em;
+  background:url(assets/index-9.webp) -1526em -110em / 1920em auto no-repeat;
+  mask-image:linear-gradient(black 70%,transparent);
+}
+.ac-stars::before { left:0; }
+.ac-stars::after { right:0; transform:scaleX(-1); }
+.ac-stars strong { font-size:48em; line-height:1; }
+.ac-star-row { display:flex; gap:7em; margin:18em 0; color:#ffbf19; }
+.ac-star-row i {
+  width:20em; height:20em; background:currentColor;
+  clip-path:polygon(50% 0,65% 32%,100% 37%,75% 62%,81% 98%,50% 81%,19% 98%,25% 62%,0 37%,35% 32%);
+}
+.ac-star-row i:last-child { background:linear-gradient(to right,currentColor 70%,#ffffffba 70%); }
+.ac-caption { font-size:max(11px,19em); line-height:1.4; }
 .ac-review { width: calc(420em + var(--gap)); }
 .ac-review > div {
   min-height: 520em;
@@ -125,9 +142,10 @@
   .ac-copy h3 { font-size: max(16px,36em); }
 }
 @media (max-width: 740px) {
-  #medios[data-active-card], #opiniones[data-active-card] { padding: 52px 0; }
+  #medios[data-active-card], #opiniones { padding: 52px 0; }
   .ac-head { margin:0 5vw; }
   .ac-head h2 { font-size: calc(min(6.45vw,28px) * var(--heading-scale,1)); letter-spacing:-.025em; }
+  html:lang(es) #opiniones .ac-head h2 { font-size:min(10.5vw - 14px,32px); text-wrap:balance; }
   .ac-controls { gap: 10px; }
   #medios .ac-viewport { margin: 24px 0 22px 5vw; --gap: 14px; }
   .ac-story { width: calc(83vw + var(--gap)); }
@@ -139,7 +157,7 @@
   .ac-story[data-card="1"] strong { font-size:.6px; }
   .ac-copy h3 { font-size: clamp(17px,4.3vw,21px); margin-top: 16px; }
   .ac-meta { padding-top: 20px; font-size:14px; line-height:1.5; }
-  .ac-stars { font-size:min(.36px,.086vw); }
+  .ac-stars { font-size:clamp(.4px,.112vw,.5px); }
   .ac-source { margin: 12px 0 0; gap: 6px; font-size: 11px; }
   #opiniones .ac-viewport { font-size: min(.19vw,.77px); margin: 34px 0 24px; }
 }
@@ -147,12 +165,9 @@
   .ac-controls button, .ac-more, .ac-more span { transition: none; }
 }
 
-.ac-stars { transition:transform .2s,filter .2s; }
 .ac-story a { transition:filter .22s; }
 .ac-story a:focus-visible .ac-meta span { color:#fff; }
 @media(hover:hover) and (pointer:fine) {
   .ac-meta span:hover { color:#fff; }
-  .ac-stars:hover { filter:brightness(1.08); }
 }
 .ac-story a:active { filter:brightness(.93); }
-.ac-stars:active { transform:scale(.97); }
