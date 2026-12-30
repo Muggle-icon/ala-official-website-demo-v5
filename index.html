@@ -803,12 +803,11 @@ img { display: block; width: 100%; height: auto; }
   pointer-events:auto;padding:.86cqw 1.35cqw;font-size:clamp(12px,1.04cqw,15px);font-weight:500;line-height:1.34;
   box-shadow:0 .09cqw #f76688;
 }
+.ala-place:not(:first-of-type) .ala-quote {bottom:94%;}
 .ala-place.ala-west .ala-quote {
-  left:auto;right:137%;bottom:56%;border-radius:1cqw 1cqw .22cqw 1cqw;
+  left:auto;right:137%;transform-origin:bottom right;border-radius:1cqw 1cqw .22cqw 1cqw;
   background:radial-gradient(ellipse 22% 82% at bottom right,#f86096,transparent),#183cff;
 }
-.ala-place:last-of-type .ala-quote {bottom:94%;}
-.ala-place.ala-west .ala-quote {transform-origin:bottom right;}
 @media (prefers-reduced-motion:no-preference) {
   #confianza .ala-place .ala-pending {opacity:0;pointer-events:none;}
   .ala-portrait:not(.ala-pending) {animation:ala-portrait-in .26s ease-out;}
@@ -879,7 +878,7 @@ img { display: block; width: 100%; height: auto; }
   .ala-atlas {display:grid;grid-template: auto auto / 100%;width:84cqw;aspect-ratio:auto;}
   .ala-atlas::before {content:"";grid-area:1/1/2/2;width:100%;aspect-ratio:1240/946;}
   .ala-atlas canvas,.ala-portrait {grid-area:1/1/2/2;}
-  .ala-place.ala-west .ala-quote {display:none;}
+  .ala-place:not(:first-of-type) .ala-quote {display:none;}
   .ala-place {display:contents;}
   .ala-portrait {position:absolute;left:var(--mx);top:var(--my);width:8.5cqw;height:8.5cqw;translate:-50% -50%;}
   #confianza .ala-place .ala-quote {
@@ -3341,12 +3340,13 @@ resume();
       window.addEventListener('resize', paint);
     }
   }
+  // x/y select a face in the sprite. A pin can move without changing that crop.
   const voices = [
-    [482, 956, 'Me gustó saber desde el principio cuánto iba a pagar en total.'],
-    [988, 977],
-    [752, 1195],
-    [1428, 1235, 'La tasa se me hizo un poco alta, pero sí me sacó del apuro.'],
-    [1174, 1427, 'El dinero me llegó justo a tiempo para pagar la renta.']
+    {x:482, y:956, text:'Me gustó saber desde el principio cuánto iba a pagar en total.'},
+    {x:988, y:977},
+    {x:752, y:1195, text:'El dinero me llegó justo a tiempo para pagar la renta.'},
+    {x:1428, y:1235, mapX:1465, mapY:1373, west:true, text:'La tasa se me hizo un poco alta, pero sí me sacó del apuro.'},
+    {x:1174, y:1427}
   ];
   const partners = '<div class="ala-logos"><span></span><b>YouTube</b></div>';
   trust.innerHTML = `
@@ -3362,9 +3362,9 @@ resume();
     </div>
     <div class="ala-atlas" role="group" aria-label="Voces de México">
       <canvas width="1280" height="1000" aria-hidden="true"></canvas>
-      ${voices.map(([x,y,text],i)=>`
-        <div class="ala-place${i>=3?' ala-west':''}"
-          style="--mx:${100*(x-341)/1240}%;--my:${100*(y-609)/946}%">
+      ${voices.map(({x,y,mapX=x,mapY=y,text,west})=>`
+        <div class="ala-place${west?' ala-west':''}"
+          style="--mx:${100*(mapX-341)/1240}%;--my:${100*(mapY-609)/946}%">
           <button type="button" class="ala-portrait" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%">
             <span class="ala-wave"></span><span class="ala-wave"></span>
           </button>

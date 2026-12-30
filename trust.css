@@ -81,12 +81,11 @@
   pointer-events:auto;padding:.86cqw 1.35cqw;font-size:clamp(12px,1.04cqw,15px);font-weight:500;line-height:1.34;
   box-shadow:0 .09cqw #f76688;
 }
+.ala-place:not(:first-of-type) .ala-quote {bottom:94%;}
 .ala-place.ala-west .ala-quote {
-  left:auto;right:137%;bottom:56%;border-radius:1cqw 1cqw .22cqw 1cqw;
+  left:auto;right:137%;transform-origin:bottom right;border-radius:1cqw 1cqw .22cqw 1cqw;
   background:radial-gradient(ellipse 22% 82% at bottom right,#f86096,transparent),#183cff;
 }
-.ala-place:last-of-type .ala-quote {bottom:94%;}
-.ala-place.ala-west .ala-quote {transform-origin:bottom right;}
 @media (prefers-reduced-motion:no-preference) {
   #confianza .ala-place .ala-pending {opacity:0;pointer-events:none;}
   .ala-portrait:not(.ala-pending) {animation:ala-portrait-in .26s ease-out;}
@@ -157,7 +156,7 @@
   .ala-atlas {display:grid;grid-template: auto auto / 100%;width:84cqw;aspect-ratio:auto;}
   .ala-atlas::before {content:"";grid-area:1/1/2/2;width:100%;aspect-ratio:1240/946;}
   .ala-atlas canvas,.ala-portrait {grid-area:1/1/2/2;}
-  .ala-place.ala-west .ala-quote {display:none;}
+  .ala-place:not(:first-of-type) .ala-quote {display:none;}
   .ala-place {display:contents;}
   .ala-portrait {position:absolute;left:var(--mx);top:var(--my);width:8.5cqw;height:8.5cqw;translate:-50% -50%;}
   #confianza .ala-place .ala-quote {

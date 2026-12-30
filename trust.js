@@ -49,12 +49,13 @@
       window.addEventListener('resize', paint);
     }
   }
+  // x/y select a face in the sprite. A pin can move without changing that crop.
   const voices = [
-    [482, 956, 'Me gustó saber desde el principio cuánto iba a pagar en total.'],
-    [988, 977],
-    [752, 1195],
-    [1428, 1235, 'La tasa se me hizo un poco alta, pero sí me sacó del apuro.'],
-    [1174, 1427, 'El dinero me llegó justo a tiempo para pagar la renta.']
+    {x:482, y:956, text:'Me gustó saber desde el principio cuánto iba a pagar en total.'},
+    {x:988, y:977},
+    {x:752, y:1195, text:'El dinero me llegó justo a tiempo para pagar la renta.'},
+    {x:1428, y:1235, mapX:1465, mapY:1373, west:true, text:'La tasa se me hizo un poco alta, pero sí me sacó del apuro.'},
+    {x:1174, y:1427}
   ];
   const partners = '<div class="ala-logos"><span></span><b>YouTube</b></div>';
   trust.innerHTML = `
@@ -70,9 +71,9 @@
     </div>
     <div class="ala-atlas" role="group" aria-label="Voces de México">
       <canvas width="1280" height="1000" aria-hidden="true"></canvas>
-      ${voices.map(([x,y,text],i)=>`
-        <div class="ala-place${i>=3?' ala-west':''}"
-          style="--mx:${100*(x-341)/1240}%;--my:${100*(y-609)/946}%">
+      ${voices.map(({x,y,mapX=x,mapY=y,text,west})=>`
+        <div class="ala-place${west?' ala-west':''}"
+          style="--mx:${100*(mapX-341)/1240}%;--my:${100*(mapY-609)/946}%">
           <button type="button" class="ala-portrait" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%">
             <span class="ala-wave"></span><span class="ala-wave"></span>
           </button>
