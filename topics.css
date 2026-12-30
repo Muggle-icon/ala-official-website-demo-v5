@@ -73,13 +73,16 @@
   background:url(assets/ayuda-3.webp) 50% 32.83% / 1200% auto no-repeat;
 }
 .topic-contact > span { color:#535966; line-height:1.5; font-size:.92em; }
-.topic-contact > a {
-  align-self:stretch; text-align:center; padding:.68em .3em; font-size:.88em; font-weight:500;
-  color:var(--ala); border:1px solid var(--ala); border-radius:99px;
-  transition:color .18s,background-color .18s,border-color .18s;
+.topic-contact > span:lang(zh) { word-break:keep-all; overflow-wrap:anywhere; }
+a.chat-start {
+  display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; border-radius:4em; font-weight:500; text-decoration:none;
+  background:#169716; color:white; transition:background-color .2s;
 }
-.topic-contact > a:focus-visible {
-  color:white; background-color:var(--ala); outline:2px solid var(--ala); outline-offset:3px;
+a.chat-start:is(:hover,:focus-visible,:active) { background-color:#097716; }
+a.chat-start:focus-visible { outline:2px solid #097716; outline-offset:3px; }
+.topic-contact > .chat-start {
+  align-self:stretch; padding:.68em .3em; min-height:2.8em; font-size:.88em;
 }
 .topic-list { display: grid; align-content: start; gap: 1.2em }
 .topic-entry {
@@ -106,10 +109,26 @@
 .topic-answer p a { text-decoration: underline }
 .topic-vote { display: flex; gap: 1em; align-items: center; flex-wrap: wrap; margin: 1.6em 0; padding-left: .2em }
 .topic-vote button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.222em;
   background: white; color: #1535b8; width: 6.66em; min-height: 2.66em;
   border-radius: .67em; font-size: .9em; transition: color .18s,background-color .18s;
 }
-.topic-vote button:hover, .topic-vote button[aria-pressed=true] { background-color: #1535b8; color: white }
+.topic-vote [data-vote=yes] {
+  --mark:url(assets/feedback/check.png);
+  --reverse-mark:url(assets/feedback/check-white.png);
+}
+.topic-vote [data-vote=no] {
+  --mark:url(assets/feedback/cross.png);
+  --reverse-mark:url(assets/feedback/cross-white.png);
+}
+.topic-vote button::before {
+  content:""; flex:none; width:1.333em; height:1.333em;
+  background:var(--mark) center / contain no-repeat;
+}
+.topic-vote button:is(:hover,:active,[aria-pressed=true]) {
+  --mark:var(--reverse-mark);
+  background-color:#1535b8; color:white;
+}
 .topic-vote span { color: #1535b8; font-size: .85em }
 @media (max-width: 1100px) {
   .topic-panel { font-size: 16px; padding-inline: 5% }
@@ -143,11 +162,11 @@
   .topic-panel *, .topic-panel *::after { animation: none !important; transition: none !important }
 }
 
-.topic-tools select,.topic-choices button,.topic-vote button {
+.topic-tools select,.topic-choices button {
   transition:color .21s,background-color .21s,transform .26s var(--ease-out);
 }
 .topic-text h3 { transition:color .2s; }
-.topic-choices button:active,.topic-tools select:active,.topic-vote button:active { transform:scale(.976); }
+.topic-choices button:active,.topic-tools select:active { transform:scale(.976); }
 .topic-answer a { text-underline-offset:.18em; transition:color .2s; }
 @media(hover:hover) and (pointer:fine) {
   .topic-home-blog .topic-post:hover h3 { color:var(--ala); }
@@ -156,10 +175,6 @@
   .topic-entry .topic-question:active { color:#1025ac; }
   .topic-answer a:hover { color:#0b27bf; }
   .topic-tools select:hover,.topic-choices button:not([aria-pressed=true]):hover { color:#0b2cdc; background-color:#eaf0ff; }
-  .topic-contact > a:hover { color:white; background-color:var(--ala); }
-}
-.topic-contact > a:active {
-  color:white; background-color:#0b27bf; border-color:#0b27bf; transition-duration:0s;
 }
 /* A single link covers the lead story, including the image and title. */
 .blog-feature {

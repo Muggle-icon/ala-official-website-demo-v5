@@ -28,12 +28,9 @@
 }
 #whatsapp p { color:#58595c; margin:max(12px,.5em) 0 1.833em; line-height:1.5; text-wrap:balance; }
 .chat-start {
-  display:inline-flex; align-items:center; justify-content:center;
-  box-sizing:border-box; min-height:3.2em; min-width:15.3em; padding-inline:2.4em; border-radius:4em;
-  font-size:max(15px,.83333em); font-weight:500; text-decoration:none;
-  background:#169716; color:white; transition:transform .24s,background-color .2s;
+  min-height:3.2em; min-width:15.3em; padding-inline:2.4em;
+  font-size:max(15px,.83333em); transition:transform .24s,background-color .2s;
 }
-.chat-start:hover { background-color:#097716; }
 .chat-start:active { transform:scale(.975); }
 
 .topic-help { padding-block:clamp(48px,5.52vw,106px) clamp(52px,6vw,116px); font-size:clamp(16px,1.042vw,20px); }
@@ -51,7 +48,7 @@
 .topic-help .topic-vote { padding:0; }
 .topic-vote [role=status]:empty { display:none; }
 .topic-help .topic-vote button { min-height:max(44px,2.667em); }
-.topic-help .topic-vote button:is(:hover,[aria-pressed=true]) { background:#1029b9; }
+.topic-help .topic-vote button:is(:hover,:active,[aria-pressed=true]) { background:#1029b9; }
 
 .channels { background:#f3f6fe; font-size:var(--help-text); min-height:min(50vw,960px); }
 .channels h2 { line-height:1; letter-spacing:normal; }

@@ -497,13 +497,16 @@ img { display: block; width: 100%; height: auto; }
   background:var(--pending-art, url(../assets/ayuda-3.webp)) 50% 32.83% / 1200% auto no-repeat;
 }
 .topic-contact > span { color:#535966; line-height:1.5; font-size:.92em; }
-.topic-contact > a {
-  align-self:stretch; text-align:center; padding:.68em .3em; font-size:.88em; font-weight:500;
-  color:var(--ala); border:1px solid var(--ala); border-radius:99px;
-  transition:color .18s,background-color .18s,border-color .18s;
+.topic-contact > span:lang(zh) { word-break:keep-all; overflow-wrap:anywhere; }
+a.chat-start {
+  display:inline-flex; align-items:center; justify-content:center;
+  box-sizing:border-box; border-radius:4em; font-weight:500; text-decoration:none;
+  background:#169716; color:white; transition:background-color .2s;
 }
-.topic-contact > a:focus-visible {
-  color:white; background-color:var(--ala); outline:2px solid var(--ala); outline-offset:3px;
+a.chat-start:is(:hover,:focus-visible,:active) { background-color:#097716; }
+a.chat-start:focus-visible { outline:2px solid #097716; outline-offset:3px; }
+.topic-contact > .chat-start {
+  align-self:stretch; padding:.68em .3em; min-height:2.8em; font-size:.88em;
 }
 .topic-list { display: grid; align-content: start; gap: 1.2em }
 .topic-entry {
@@ -530,10 +533,26 @@ img { display: block; width: 100%; height: auto; }
 .topic-answer p a { text-decoration: underline }
 .topic-vote { display: flex; gap: 1em; align-items: center; flex-wrap: wrap; margin: 1.6em 0; padding-left: .2em }
 .topic-vote button {
+  display:inline-flex; align-items:center; justify-content:center; gap:.222em;
   background: white; color: #1535b8; width: 6.66em; min-height: 2.66em;
   border-radius: .67em; font-size: .9em; transition: color .18s,background-color .18s;
 }
-.topic-vote button:hover, .topic-vote button[aria-pressed=true] { background-color: #1535b8; color: white }
+.topic-vote [data-vote=yes] {
+  --mark:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAMKADAAQAAAABAAAAMAAAAADbN2wMAAABPUlEQVRoBe2WMQ5BQRCGZwlRvk7pABSOQO0ImucEjoCTUGlFoeYICg6gVSmFgh1BkH3svLcTEf8mQp7Znf/71m4QYcAADMAADMAADMAADMAADMAADGQ3EFVnQ35JVjKSYs3aa/D42mO0W7c6Pv1yPkXaNS/hiQxtfHt+fQcc4Qe7Vav/EwBZwzOk+Cdkm8ZRbeZtKMlkiPC8dj6pges5h7fP+ZZolMpts9+OF/azeIQKz42lO9C9pz1RL81OhAwvBygcmnbSMi1E6PCcQ3wLRfVJRMfi3M6t30EMfbw5NMKnAuBJUgit8KkBJBCa4TMB+EBoh88M8A6CTlSx38dccxke5+RWKnkXH2LX4s4z8VioFJ5bBAHghRIhFMMHBXBCKIcPDvAEYWgq+VfJczFgAAZgAAZgAAZgAAb+zMAZy52GF6L3mWUAAAAASUVORK5CYII=);
+  --reverse-mark:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAMKADAAQAAAABAAAAMAAAAADbN2wMAAAA+0lEQVRoBe2TjQ2DIBCFTSfoiI7STW6kztBJ6AOLvSiGv8SD5JEglyrc9z7tsnDQAA3QAA3QAA3QAA3QAA3QAA30G3DOiZ/9Jxmc8IPHEkZxiIcB66klkD3wqm58VD126eGD8//lNTaxojOBR9MVs9uSJTx6h9EcArtlO2K/Np+lXmi+RLv33nIrqhtjm/SekSe9eAKNn5jNIbBXMPWoFnCBVv4zujeFwD7R5Kjvh48x0bwqBJ4XTD3s4GtDgFo0OWp7+NIQQ8PnQkwBnwmhv5xxPpsIfVxBm/pj+xDjw8cwiRDzwCdCzAcfQ3ClARqgARqgARqgARq4x8AXMbX0s9geXAAAAAAASUVORK5CYII=);
+}
+.topic-vote [data-vote=no] {
+  --mark:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAMKADAAQAAAABAAAAMAAAAADbN2wMAAABpklEQVRoBe1XMU7EMBB0Dh2iTEd7D6A4fhBKdBU1BeIlHD85GlpEgSjJD7gC+qOlcolAAjzGDrrEgL1eIyHWRWxHu+OZsWPHSkkRB8QBcUAcEAfEAXFAHPifDtTTizpXeS7GiEqgnl5P1Mvmbb1zNSdjIBcYwCKWipJnXTMDm9yJza/Uqb6bzW078mGFv6kTF75S4+ddvTzQkeldGGkG7ECVOutQDJGUmeiRB0xLIY/EDTwo5enxvN3aPsQMNi6/QR/vXT9YBcgv9P3sOBgc8ZIsANipIrjJg0OWgBQRJcizCIgRUYo8xsYaZisDomZ3suCfuw26WWu+T5ZVAMAHItZHZCUP6OxvYJ1f8MP2IezkAUw6BzyjpLpSD0nxkcHsM/DNEoo6JyJ5d2GsAgLkF2abuDSjNW5EdhFsAkLkccKmHnadtZENFgFfkfccSorIFvAT+dIisgTEki8pgiwglXwpEaSTeHChIfwe9AwgX2hIAuDmx5Xy9cY0W+r/vBNxpMajPb3cXwH3V0vOXdYTzb3UexypxQFxQBwQB8QBcUAcEAf+oAPv4HXm2AnsZ4oAAAAASUVORK5CYII=);
+  --reverse-mark:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAMKADAAQAAAABAAAAMAAAAADbN2wMAAABK0lEQVRoBe2XAQ6CMAxFjSfgCDsqN+FoxJPgL6FoZodsbFDjbzKnY23f/1tIvN0YdIAO0AE6QAfoAB2gA//pwDRN3VHlNWoUMaBxwBgx+qICSJLcpUYorVGUh6bd0hjTHH1uIWQJvMaIL4dPM4sBDd8BBGS3CCN3yGpea7MB8lWEkXMNvJpgACVFGHuvhc8R4RZ+jwj38FsifgZ+QwQ0rOHjzitsagZu/IoVBU3g7ymIBuuPBjXrl0y4Lycg0dfvWLGiAM6Yr4/BWPMpwgBd77zxzJcIA3CF1wM29vgQYYB9wLsVkQPvTkQJvBsRgI//0CSvjULHc2TAKDXjPU1/o2HAkMbZ8AqGXHntSo2ga6fONRqjxrnOn+oQm9EBOkAH6AAdoAN0gA5sOvAETQGdhOyk99AAAAAASUVORK5CYII=);
+}
+.topic-vote button::before {
+  content:""; flex:none; width:1.333em; height:1.333em;
+  background:var(--mark) center / contain no-repeat;
+}
+.topic-vote button:is(:hover,:active,[aria-pressed=true]) {
+  --mark:var(--reverse-mark);
+  background-color:#1535b8; color:white;
+}
 .topic-vote span { color: #1535b8; font-size: .85em }
 @media (max-width: 1100px) {
   .topic-panel { font-size: 16px; padding-inline: 5% }
@@ -567,11 +586,11 @@ img { display: block; width: 100%; height: auto; }
   .topic-panel *, .topic-panel *::after { animation: none !important; transition: none !important }
 }
 
-.topic-tools select,.topic-choices button,.topic-vote button {
+.topic-tools select,.topic-choices button {
   transition:color .21s,background-color .21s,transform .26s var(--ease-out);
 }
 .topic-text h3 { transition:color .2s; }
-.topic-choices button:active,.topic-tools select:active,.topic-vote button:active { transform:scale(.976); }
+.topic-choices button:active,.topic-tools select:active { transform:scale(.976); }
 .topic-answer a { text-underline-offset:.18em; transition:color .2s; }
 @media(hover:hover) and (pointer:fine) {
   .topic-home-blog .topic-post:hover h3 { color:var(--ala); }
@@ -580,10 +599,6 @@ img { display: block; width: 100%; height: auto; }
   .topic-entry .topic-question:active { color:#1025ac; }
   .topic-answer a:hover { color:#0b27bf; }
   .topic-tools select:hover,.topic-choices button:not([aria-pressed=true]):hover { color:#0b2cdc; background-color:#eaf0ff; }
-  .topic-contact > a:hover { color:white; background-color:var(--ala); }
-}
-.topic-contact > a:active {
-  color:white; background-color:#0b27bf; border-color:#0b27bf; transition-duration:0s;
 }
 /* A single link covers the lead story, including the image and title. */
 .blog-feature {
@@ -1360,8 +1375,8 @@ const ALA_ZH = Object.freeze({
   "Si tienes dudas sobre una invitación, contáctanos por el chat de la app o por nuestros canales oficiales antes de abrir enlaces o compartir datos.": "如果对邀请有疑问，请先通过 App 内的在线聊天或官方客服渠道核实，再决定是否打开链接或提供信息。",
   "Hablar por WhatsApp": "通过 WhatsApp 咨询",
   "¿Te fue útil esta respuesta?": "这条回答对你有帮助吗？",
-  "✓ útil": "✓ 有帮助",
-  "✕ inútil": "✕ 没帮助",
+  "útil": "有帮助",
+  "inútil": "没帮助",
   "¡Gracias!": "感谢反馈！",
   "Temas de ayuda": "帮助主题",
   "Pagos y saldo": "还款与余额",
@@ -1670,7 +1685,7 @@ const ALA_ZH = Object.freeze({
         <div class="topic-contact">
           <i aria-hidden="true"></i><strong>¿Te queda alguna duda?</strong>
           <span>Escríbenos y te ayudamos con tu solicitud o tus pagos.</span>
-          <a href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+          <a class="chat-start" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
         </div>
       </div><div class="topic-list"></div>`;
   }
@@ -1687,8 +1702,8 @@ const ALA_ZH = Object.freeze({
         <div class="topic-answer" id="topic-answer-${n}"><div>
           <p>${answer}${url ? ` <a href="${url}">${label}</a>` : ''}</p>
           <div class="topic-vote" role="group" aria-label="¿Te fue útil esta respuesta?">
-            <button type="button" aria-pressed="false">✓  útil</button>
-            <button type="button" aria-pressed="false">✕  inútil</button>
+            <button type="button" aria-pressed="false" data-vote="yes">útil</button>
+            <button type="button" aria-pressed="false" data-vote="no">inútil</button>
             <span role="status"></span>
           </div>
         </div></div>

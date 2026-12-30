@@ -18,7 +18,10 @@ function styles(file, base) {
   // Resolve against the CSS source, not the article's URL. Only defer bitmap
   // backgrounds, so gradients, masks, controls and geometry are always intact.
   return '/* ' + file + ' */\n' + read(file).replace(/url\(((?:\.\.\/)?assets\/[^)]+)\)/g, (_, url) => {
-    const path = 'url(' + base + join(dirname(file), url) + ')';
+    const asset = join(dirname(file), url);
+    // Bundle the four small FAQ icons so hovering never needs a network request.
+    if (asset.startsWith('assets/feedback/')) return 'url(data:image/png;base64,' + readFileSync(asset).toString('base64') + ')';
+    const path = 'url(' + base + asset + ')';
     return url.includes('.webp') ? 'var(--pending-art, ' + path + ')' : path;
   });
 }

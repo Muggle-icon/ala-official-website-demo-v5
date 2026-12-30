@@ -161,7 +161,7 @@
         <div class="topic-contact">
           <i aria-hidden="true"></i><strong>¿Te queda alguna duda?</strong>
           <span>Escríbenos y te ayudamos con tu solicitud o tus pagos.</span>
-          <a href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
+          <a class="chat-start" href="https://wa.me/5218121462467" target="_blank" rel="noopener noreferrer">Hablar por WhatsApp</a>
         </div>
       </div><div class="topic-list"></div>`;
   }
@@ -178,8 +178,8 @@
         <div class="topic-answer" id="topic-answer-${n}"><div>
           <p>${answer}${url ? ` <a href="${url}">${label}</a>` : ''}</p>
           <div class="topic-vote" role="group" aria-label="¿Te fue útil esta respuesta?">
-            <button type="button" aria-pressed="false">✓  útil</button>
-            <button type="button" aria-pressed="false">✕  inútil</button>
+            <button type="button" aria-pressed="false" data-vote="yes">útil</button>
+            <button type="button" aria-pressed="false" data-vote="no">inútil</button>
             <span role="status"></span>
           </div>
         </div></div>
