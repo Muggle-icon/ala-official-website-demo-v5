@@ -12,9 +12,9 @@
 }
 .ala-proof-title span {color:#1547fa; white-space:nowrap;}
 .ala-proof-title span:after {content:"";display:inline-block;width:.15em;height:.15em;margin-left:.08em;border-radius:100%;background:linear-gradient(135deg,#ffc100,#ff40a2);}
-#confianza .ala-proof-title {position:relative;z-index:1;margin-top:calc(var(--section-gap) - 2cqw);color:#1b1e29;}
+#confianza .ala-proof-title {position:relative;z-index:1;margin-top:var(--section-gap);color:#1b1e29;}
 .ala-brand-strip {
-  display:flex; align-items:center; height:8cqw; margin-top:clamp(12px,1.8cqw,24px); overflow:hidden;
+  display:flex; align-items:center; height:5.65cqw; margin-top:clamp(6px,.9cqw,12px); overflow:hidden;
   mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent);
 }
 .ala-logos {
@@ -38,10 +38,10 @@
 .ala-stats :is(div,b,i) {transition:color .2s;}
 .ala-stats div:is(:hover,:focus-visible),.ala-stats div:is(:hover,:focus-visible) :is(b,i) {color:var(--ala);}
 .ala-stats div:focus-visible {outline:2px solid var(--ala);outline-offset:3px;border-radius:6px;}
-/* Keep the northernmost dots clear of the rating, including the canvas bleed. */
+/* Leave white space between the stars and the first visible row of dots. */
 .ala-atlas {
   width:64.58cqw; aspect-ratio:1240/946; position:relative;
-  margin:clamp(20px,2cqw,28px) auto 0;
+  margin:clamp(9px,.9cqw,13px) auto 0;
 }
 .ala-atlas canvas {
   display:block; position:absolute; pointer-events:none;
@@ -49,6 +49,11 @@
   width:calc(1280 / 1240 * 100%); height:calc(1000 / 946 * 100%);
 }
 .ala-place {position:absolute;left:var(--mx);top:var(--my);width:3.34cqw;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;}
+/* Bring the northern pair and first quote closer to the stats, keeping the first pin on Baja. */
+@media (width > 800px) {
+  .ala-place:nth-of-type(-n+2) {top:calc(var(--my) - min(87px, 8.3cqw - 27px));}
+  .ala-place:first-of-type {left:calc(var(--mx) - 2.5cqw);}
+}
 .ala-portrait {
   display:block;position:relative;width:100%;height:100%;border-radius:50%;
   background-image:url(assets/index-2.webp);background-size:3000% auto;
@@ -139,11 +144,9 @@
 #solicitud .ala-phone:active {transform:scale(.986);}
 #solicitud .ala-step-item button:active b {transform:scale(.92);}
 @media(max-width:800px) {
-  .ala-brand-strip {height:16cqw;}
+  .ala-brand-strip {height:11.2cqw;}
   .ala-logos {zoom:1.85;}
-  #confianza .ala-proof-title,#solicitud .ala-proof-title {font-size:var(--section-title);margin:0 auto 7cqw;max-width:92%;}
-  #confianza .ala-proof-title {margin-top:calc(var(--section-gap) - 4cqw);}
-  #solicitud .ala-proof-title {margin-top:var(--section-gap);}
+  #confianza .ala-proof-title,#solicitud .ala-proof-title {font-size:var(--section-title);margin:var(--section-gap) auto 7cqw;max-width:92%;}
   .ala-stats {width:94cqw;}
   .ala-stats div {font-size:clamp(10px,2.7cqw,13px);}
   .ala-stats div+div:before {height:6cqw;}
