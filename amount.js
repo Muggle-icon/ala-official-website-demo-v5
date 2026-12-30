@@ -36,6 +36,7 @@
   }
   function draw(n) {
     display = n;
+    if (root.paintAmount) { root.paintAmount(n); return; }
     const p = fraction(n);
     const x = start + span * p, box = 131 + 118 * p;
     handle.setAttribute('transform','translate(' + x + ' 465)');
@@ -82,7 +83,9 @@
   });
   const coord = e => {
     const rect = root.getBoundingClientRect();
-    return 1260 * (e.clientX - rect.left) / rect.width;
+    const p = (e.clientX - rect.left) / rect.width;
+    if (root.paintAmount) return start + span * ((p*1600-800)/.96875+441)/882;
+    return 1260 * p;
   };
   const choose = (x,animate) => update(min + (x-start)/span*(max-min),animate);
   // Keep the contact point fixed when dragging the knob or the value bubble.
@@ -153,9 +156,10 @@
   }
   window.addEventListener('blur',reset);
   window.addEventListener('pagehide',reset);
-  window.addEventListener('pageshow',()=>render(false));
+  window.addEventListener('pageshow',()=>{ if (!root.paintAmount || root.hasAttribute('data-used')) render(false); });
   render(false);
 
+  if (!('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (entry.isIntersecting) {
@@ -167,52 +171,6 @@
   document.querySelectorAll('.benefit').forEach(el=>observer.observe(el));
 })();
 
-(() => {
-  const enabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
-  const axis = n => Math.max(-1, Math.min(1, 2 * n - 1));
-  let active, frame, x, y;
-
-  function tilt() {
-    frame = 0;
-    const rect = active.getBoundingClientRect();
-    const yaw = 5 * axis((x - rect.left) / rect.width);
-    const pitch = -3 * axis((y - rect.top) / rect.height);
-    active.style.setProperty('--yaw', yaw.toFixed(2) + 'deg');
-    active.style.setProperty('--pitch', pitch.toFixed(2) + 'deg');
-    active.toggleAttribute('data-tilting', true);
-  }
-
-  function reset() {
-    if (!active) return;
-    cancelAnimationFrame(frame);
-    frame = 0;
-    active.removeAttribute('data-tilting');
-    active.style.removeProperty('--yaw');
-    active.style.removeProperty('--pitch');
-    active = null;
-  }
-
-  function follow(event) {
-    if (!enabled.matches || !event.isPrimary || event.pointerType === 'touch' || event.buttons) return;
-    if (active !== event.currentTarget) reset();
-    active = event.currentTarget;
-    x = event.clientX;
-    y = event.clientY;
-    if (!frame) frame = requestAnimationFrame(tilt);
-  }
-
-  for (const area of document.querySelectorAll('#beneficios .benefit-art, #beneficios .amount-graphic')) {
-    area.addEventListener('pointerenter', follow);
-    area.addEventListener('pointermove', follow);
-    area.addEventListener('pointerleave', reset);
-    area.addEventListener('pointercancel', reset);
-    area.addEventListener('pointerdown', reset);
-  }
-  enabled.addEventListener('change', reset);
-  window.addEventListener('blur', reset);
-  window.addEventListener('resize', reset);
-  window.addEventListener('pagehide', reset);
-})();
 
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
