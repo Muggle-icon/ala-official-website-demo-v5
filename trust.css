@@ -12,7 +12,7 @@
 }
 .ala-proof-title span {color:#1547fa; white-space:nowrap;}
 .ala-proof-title span:after {content:"";display:inline-block;width:.15em;height:.15em;margin-left:.08em;border-radius:100%;background:linear-gradient(135deg,#ffc100,#ff40a2);}
-#confianza .ala-proof-title {position:relative;z-index:1;margin-top:calc(var(--block-space) - 2cqw);color:#1b1e29;}
+#confianza .ala-proof-title {position:relative;z-index:1;margin-top:calc(var(--section-gap) - 2cqw);color:#1b1e29;}
 .ala-brand-strip {
   display:flex; align-items:center; height:8cqw; margin-top:clamp(12px,1.8cqw,24px); overflow:hidden;
   mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent);
@@ -146,7 +146,7 @@
   .ala-brand-strip {height:16cqw;}
   .ala-logos {zoom:1.85;}
   #confianza .ala-proof-title,#solicitud .ala-proof-title {font-size:var(--section-title);margin:0 auto 7cqw;max-width:92%;}
-  #confianza .ala-proof-title {margin-top:calc(var(--block-space) - 4cqw);}
+  #confianza .ala-proof-title {margin-top:calc(var(--section-gap) - 4cqw);}
   #solicitud .ala-proof-title {margin-top:var(--section-gap);}
   .ala-stats {width:94cqw;}
   .ala-stats div {font-size:clamp(10px,2.7cqw,13px);}
