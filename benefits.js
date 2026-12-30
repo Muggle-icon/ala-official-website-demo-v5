@@ -29,34 +29,100 @@ function bubble(c,tip,tex) {
  c.restore()
 }
 
-function amountRenderer(c,blit){
- const PI=Math.PI;return function paint(seconds,manual){
- const t=((seconds%5)+5)%5,lo=100,hi=50000
- const v=manual!=null ? manual : 5000-4900*smooth(.51,1.14,t)+49900*smooth(1.68,3.22,t)-45000*smooth(4.52,4.994,t)
- let money=clamp(Math.round(v/100)*100,lo,hi),position=(v-lo)/(hi-lo),x=327+882*position
- const press=manual!=null?0:sm(.367,.515,t)*(1-sm(3.247,3.44,t))
- c.clearRect(0,0,1600,1200);c.save();c.translate(800,600);c.scale(.96875,.96875);c.translate(-768,-506)
- blit('track',0,512)
- c.save();c.beginPath();c.rect(258,614.5,x-258,67);c.clip()
- c.fillStyle=vert(c,614.5,682,[[0,'#001471'],[.08,'#0025c6'],[.18,'#0033e4'],[.65,'#0448ff'],[1,'#0543ff']]);c.fillRect(257,614,x-255,69);c.restore()
- c.save();c.translate(x,647);let bump=1-.05*press+.039*Math.sin(PI*sm(3.27,3.54,t));c.scale(bump,bump);blit('knob',-170,-170);c.restore()
- bubble(c,x,blit)
- const many=manual!=null?Number(money>=10000):sm(2.088,2.242,t)*sm(4.956,4.81,t),sep=1-sm(.87,1.029,t)+sm(1.805,1.952,t)
- let amt='$'+money.toLocaleString('en-US'),len=0
- const advance=a=>a===','?46:133
- for(let a of amt)len+=advance(a)
- let scale=1-many*.097;const transitionWidth=manual!=null?len:4*133+179*sep+133*many
- c.save();c.translate(768,289);if(t>3.22&&t<3.68)scale*=1+.02*Math.sin(PI*sm(3.22,3.68,t));c.scale(scale,scale);c.translate((transitionWidth-33-301)/2-len,0)
- for(let a of amt){let step=advance(a);blit(a,step/2-91.5,-134);c.translate(step,0)}
- blit('MXN',33+150-177,-134);c.restore()
- if(manual!=null){c.restore();return money}
- const far=1-sm(.024,.392,t)+sm(3.395,3.846,t)
- let dx=far*131,dy=far*109
- c.save();c.translate(x+dx,684+dy+press*4);c.rotate(-.09*far);c.scale(1-.097*press,1-.097*press);c.shadowBlur=7+6*far;c.shadowColor='rgba(4,11,45,.4)';c.shadowOffsetY=7+far*6;c.shadowOffsetX=2;blit('cursor',-40,-24);c.restore();c.restore()
-
-return money;
+// Label artwork is shared with the approved five-second amount animation.
+const amountLabels={"ask":[0,0,1560,144],"max":[0,144,1560,144],"need":[0,288,1560,144],"selected":[0,432,1560,144],"left":[0,576,456,132],"right":[0,720,645,132]};
+function amountRenderer(c,blit) {
+ const charWidth=a=>a===','?46:133
+ const num=n=>'$'+n.toLocaleString('en-US')
+ function amount(n,x,y,scale){
+  const amt=num(n)
+  let len=0
+  for(const d of amt)len+=charWidth(d)
+  c.save();c.translate(x,y);c.scale(scale,scale);c.translate(-(len+334)/2,0)
+  for(const d of amt){const step=charWidth(d);blit(d,step/2-91.5,-134);c.translate(step,0)}
+  blit('MXN',6,-134)
+  c.restore()
+ }
+ const gloss=[[0,'#b2bbcd'],[.065,'#e1e7f1'],[.16,'#f8fbff'],[.26,'#dbe1ef'],[.43,'#f6f9ff'],[.6,'#d6deea'],[.76,'#f3f6ff'],[.92,'#d7deed'],[1,'#bdc9dc']]
+ function tile(x,y,w,h,r,fill){
+  c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()
+ }
+ function rail(x,pressure,chosen){
+  const plate=(d,g)=>tile(88+d,592+d,1424-d*2,420-d*2,110-d,g)
+  const accent=gradient(c,[92,990,1508,990],[[0,'#ffb400'],[.25,'#ff7026'],[.47,'#ff3949'],[.77,'#ff009b'],[1,'#df00cb']])
+  tile(88,629,1424,397,110,accent)
+  plate(0,vert(c,592,1012,[[0,'#c0c7d5'],[.015,'#edf3fc'],[.08,'#919db5'],[.39,'#eef2f7'],[.71,'#9fadc5'],[.95,'#ffffff'],[1,'#a2b0c1']]))
+  plate(5,gradient(c,[80,627,1485,862],silver))
+  plate(10,vert(c,601,1002,[[0,'#949eb6'],[.018,'#fefeff'],[.22,'#c9d4e3'],[.96,'#fff'],[1,'#f8fcff']]))
+  plate(15,gradient(c,[103,602,1489,856],gloss))
+  plate(15,vert(c,603,1000,[[0,'#adbcd369'],[.06,'#e5ebf950'],[.36,'#f8fbff2b'],[.82,'#dfe7f59c'],[.97,'#edf2f9a1'],[1,'#f9fbff']]))
+  for(let j=0;j<80;j++){const y=636+4*j; c.fillStyle=j%2?'rgba(89,119,171,.023)':'rgba(255,255,255,.055)';c.fillRect(150,y,1300,1.2)}
+  const cap=(x,y,w,h,color)=>tile(x,y,w,h,h/2,color)
+  cap(288,711,1024,74,vert(c,711,785,[[0,'#a1b1cf'],[.55,'#c4d4e5'],[1,'#ffffff']]))
+  cap(294,717,1012,61,vert(c,717,778,[[0,'#6586aa'],[.19,'#93bee1'],[.72,'#bbdafa'],[1,'#b6d3f7']]))
+  c.save();c.beginPath();c.rect(294,717,x-294,62);c.clip()
+  cap(294,717,1012,61,vert(c,718,777,[[0,'#052491'],[.16,'#093bd1'],[.65,'#174bff'],[1,'#095aff']]))
+  c.restore()
+  c.lineWidth=22;c.lineCap='round';c.strokeStyle='#08192f'
+  c.beginPath();c.moveTo(168,747);c.lineTo(227,747);c.moveTo(1366,747);c.lineTo(1436,747);c.moveTo(1401,712);c.lineTo(1401,782);c.stroke()
+  for(let i=0;i<=30;i++){
+    const tx=378+i*844/30,h=i%5?11:22
+    c.save();c.globalAlpha=.8036
+    cap(tx-2.5,871,5,h,tx<=x?'#5d81f0':'#97a7bf')
+    c.restore()
+  }
+  blit('left',226,901,304,88)
+  blit('right',1007,901,430,88)
+  c.save();c.translate(x,747)
+  const k=.968-.06*pressure+.046*chosen;c.scale(k,k)
+  blit('knob',-170,-170)
+  c.restore()
+ }
+ return function draw(seconds,input=null,active=false){
+  const t=seconds%5,manual=input!=null
+  const a=smooth(.44,1.461,t),b=smooth(2.3,3.36,t)
+  const v=manual?input:5000+45000*(a-b)
+  const n=clamp(Math.round(v/100)*100,100,50000)
+  const x=378+(v-100)/49900*844
+  const press=manual?+active:sm(.218,.42,t)-sm(3.36,3.55,t)
+  const end=manual?0:sm(3.36,3.55,t)-sm(3.55,3.82,t)
+  const top=manual?0:sm(1.34,1.59,t)-sm(2.17,2.42,t)
+  const picked=manual?0:sm(3.20,3.46,t)-sm(4.63,4.94,t)
+  c.clearRect(0,0,1600,1200)
+  rail(x,press,end)
+  c.save();c.translate(32,24);c.scale(1,1.101)
+  bubble(c,x-32,blit)
+  c.restore()
+  const show=(key,alpha,dy)=>{
+   const opacity=sm(.5,1,alpha)
+   if(opacity<=0)return
+   c.save();c.globalAlpha=opacity;blit(key,280,183+dy,1040,96);c.restore()
+  }
+  if(manual) show(active?'ask':'selected',1,0)
+  else {
+    show('ask',1-top-picked,-16*(top+picked))
+    show('max',top,18*(1-top))
+    show('need',picked,18*(1-picked))
+  }
+  const big=manual?Number(n>=10000):sm(.54,.69,t)-sm(3.02,3.19,t)
+  amount(n,800,386,(.935-.075*big)*(1+.028*end))
+  if(!manual){
+   const approach=sm(.016,.304,t),leave=sm(3.38,3.734,t)
+   const alpha=approach-leave
+   if(alpha>0){
+    c.save();c.globalAlpha=alpha
+    c.translate(x+31+100*(1-approach)+31*leave,771+62*(1-approach)+52*leave+6*press)
+    c.rotate(-.065+.025*a)
+    const k=.689-.045*press;c.scale(k,k)
+    c.shadowBlur=11;c.shadowColor='rgba(12,27,68,.22)';c.shadowOffsetY=7
+    blit('cursor',-40,-24)
+    c.restore()
+   }
+  }
+  return n
  }
 }
+
 // Same drawing routine for transparent WebP and the user-controlled canvas.
 function calendarRenderer(c,blit){
  const clamp=x=>Math.max(0,Math.min(1,x))
@@ -241,22 +307,40 @@ function amount(el,drawFrame,scene) {
   scene.manual=el.hasAttribute('data-used') || el.contains(document.activeElement);
   el.paintAmount=n=>{
     scene.manual=true;
-    displayed=drawFrame(0,n);
+    displayed=drawFrame(0,n,el.hasAttribute('data-moving'));
   };
   scene.paint=t=>{displayed=drawFrame(t);};
   if(scene.manual) el.paintAmount(input.valueAsNumber);
+  document.addEventListener('ala:language',()=>{
+    if (scene.manual) el.paintAmount(input.valueAsNumber);
+    else scene.paint(scene.time/1000);
+  });
 }
-function interactive(scene,image) {
+function interactive(scene,image,labels) {
   const {kind,el}=scene;
   const canvas=document.createElement('canvas');
-  canvas.width=960;
-  canvas.height=720;
+  const scale=kind==='monto' ? .7 : .6;
+  canvas.width=1600*scale;
+  canvas.height=1200*scale;
   canvas.setAttribute('aria-hidden','true');
   const c=canvas.getContext('2d');
   if (!c) return;
-  c.scale(.6,.6);
+  if (kind==='monto' && !c.roundRect) return;
+  c.scale(scale,scale);
   c.imageSmoothingQuality='high';
   function blit(name,x,y,w,h) {
+    if (labels && amountLabels[name]) {
+      if (el.amountLabelsZh[name] && document.documentElement.lang.startsWith('zh')) {
+        c.save();
+        c.fillStyle='#f9fcff';
+        c.font='600 60px system-ui, sans-serif';
+        c.textAlign='center';
+        c.textBaseline='middle';
+        c.fillText(el.amountLabelsZh[name],x+w/2,y+h/2);
+        c.restore();
+      } else c.drawImage(labels,...amountLabels[name],x,y,w,h);
+      return;
+    }
     const r=sheetRects[kind][name];
     c.drawImage(image,...r,x,y,w??r[2],h??r[3]);
   }
@@ -280,7 +364,9 @@ function warm(scene) {
     }).catch(()=>{});
   }
   if (sheetRects[kind]) {
-    loadImage(dir+kind+'-layers.webp').then(image=>interactive(scene,image))
+    const layers=[loadImage(dir+kind+'-layers.webp')];
+    if (kind==='monto') layers.push(loadImage(dir+'monto-labels.webp'));
+    Promise.all(layers).then(([image,labels])=>interactive(scene,image,labels))
       .catch(()=>{scene.warmed=false;});
   }
 }
@@ -319,7 +405,7 @@ function tick(now) {
     const t=scene.time/1000;
     scene.last=now;
     const hold=scene.kind==='pago' ? t>4.05 :
-      (t>1.18 && t<1.66) || (t>3.89 && t<4.5);
+      (t>1.59 && t<2.17) || (t>3.82 && t<4.63);
     if (!hold || !scene.hold) scene.paint(t);
     scene.hold=hold;
   }

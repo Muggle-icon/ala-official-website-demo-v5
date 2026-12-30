@@ -615,13 +615,12 @@ img { display: block; width: 100%; height: auto; }
   outline-offset: 3px;
 }
 .support-art { border-radius: 5%; }
-/* The interactive rail stays on the original input's centre line. */
-.amount-graphic[data-ready] canvas { top: -17.28%; }
-.amount-graphic[data-ready] .drag-bubble { left: 8% !important; width: 84%; top: 8%; height: 44%; }
+/* SVG and canvas share the same visible interval, y = 120…1040. */
+.amount-graphic[data-ready] canvas { top: -13.04348%; }
 [data-keyboard] .amount-graphic[data-ready]:has(input:focus-visible)::after {
   content: '';
   position: absolute;
-  inset: 52% 16% 12%;
+  inset: 53% 17% 16%;
   pointer-events: none;
   border: 2px solid var(--ala);
   border-radius: 50cqw;
@@ -651,23 +650,23 @@ img { display: block; width: 100%; height: auto; }
 }
 /* Keep the hit areas centered on the rail even at the smallest artwork size. */
 .amount-graphic :is(button,input) {
-  top: 69.8%; transform: translateY(-50%); min-height: 44px;
+  top: 68.1522%; transform: translateY(-50%); min-height: 44px;
 }
 .amount-graphic button {
   cursor: pointer;
   width: max(12%,44px); height: 26%;
   border-radius: 50%;
 }
-.amount-graphic .down { right: 81.7%; }
-.amount-graphic .up { left: 80.12%; }
+.amount-graphic .down { right: 81.5%; }
+.amount-graphic .up { left: 81.5%; }
 .amount-graphic input {
-  left: 18.3%; width: 61.82%; height: 28%;
+  left: 18.5%; width: 63%; height: 28%;
   opacity: 0;
   cursor: grab;
 }
 .amount-graphic .drag-bubble {
   cursor: grab;
-  top: 10.8%; width: 70%; height: 40.3%;
+  left: 9.6%; top: 1.65%; width: 80.8%; height: 50%;
   border-radius: 8cqw;
 }
 .amount-graphic[data-moving] :is(input,.drag-bubble) { cursor: grabbing; }
@@ -1806,7 +1805,7 @@ html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
       </div>
       <div class="amount-wrap">
         <div class="amount-graphic" data-benefit="monto" role="group" aria-labelledby="amount-label">
-          <svg viewBox="0 0 1260 666" aria-hidden="true" focusable="false">
+          <svg viewBox="0 120 1600 920" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="silver" x2="1" y2=".2">
                 <stop stop-color="#c1c8d8"/><stop offset=".1" stop-color="#f6f8ff"/><stop offset=".27" stop-color="#c7cede"/><stop offset=".51" stop-color="#fafaff"/><stop offset=".68" stop-color="#e2e7f1"/><stop offset=".82" stop-color="#cbd2e0"/><stop offset=".94" stop-color="#f9f9fe"/><stop offset="1" stop-color="#b9c1d3"/>
@@ -1851,23 +1850,30 @@ html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
                 <feDropShadow dx="2" dy="4" stdDeviation="1" flood-color="#a1a6bb" flood-opacity="1"/>
                 <feDropShadow dx="5" dy="9" stdDeviation="6" flood-color="#020522" flood-opacity=".46"/>
               </filter>
-              <clipPath id="groove"><rect x="224" y="441" width="792" height="49" rx="24.5"/></clipPath>
+              <clipPath id="groove"><rect x="294" y="717" width="1012" height="61" rx="30.5"/></clipPath>
+              <pattern id="ticks" width="140.6667" height="24" x="378" patternUnits="userSpaceOnUse">
+                <path d="M28.13 3v8m28.14-8v8M84.4 3v8m28.13-8v8" stroke="#97a7bf" stroke-width="5" stroke-linecap="round"/>
+              </pattern>
             </defs>
             <g id="base">
-              <rect x="91" y="390" width="1076" height="174" rx="87" fill="url(#accent)"/>
-              <rect x="91" y="379" width="1076" height="172" rx="86" fill="url(#silver)" stroke="url(#edge)" stroke-width="4"/>
-              <rect x="94" y="381" width="1070" height="166" rx="83" fill="url(#silver-y)"/>
-              <rect x="96" y="384" width="1066" height="160" rx="80" stroke="white" stroke-opacity=".65" stroke-width="2" fill="url(#brush)"/>
-              <rect x="220" y="437" width="800" height="57" rx="28.5" fill="white"/>
-              <rect x="220" y="437" width="800" height="56" rx="28" fill="url(#silver-y)"/>
-              <rect x="223" y="440" width="794" height="51" rx="25.5" fill="url(#channel)"/>
-              <rect id="fill" x="224" y="441" width="132" height="49" fill="url(#progress)" clip-path="url(#groove)"/>
-              <g stroke="#041631" stroke-width="18" stroke-linecap="round">
-                <path class="less-icon" d="M145 464H193"/>
-                <path class="more-icon" d="M1054 464H1117M1085.5 432V496"/>
+              <rect x="88" y="629" width="1424" height="397" rx="110" fill="url(#accent)"/>
+              <rect x="88" y="592" width="1424" height="420" rx="110" fill="url(#silver)" stroke="url(#edge)" stroke-width="4"/>
+              <rect x="99" y="603" width="1402" height="398" rx="99" fill="url(#silver-y)" stroke="#fff" stroke-width="3"/>
+              <rect x="100" y="604" width="1400" height="396" rx="98" fill="url(#brush)"/>
+              <rect x="288" y="711" width="1024" height="74" rx="37" fill="url(#silver-y)"/>
+              <rect x="294" y="717" width="1012" height="61" rx="30.5" fill="url(#channel)"/>
+              <rect id="fill" x="294" y="717" width="167" height="61" fill="url(#progress)" clip-path="url(#groove)"/>
+              <g stroke="#08192f" stroke-width="22" stroke-linecap="round">
+                <path class="less-icon" d="M168 747H227"/>
+                <path class="more-icon" d="M1366 747H1436M1401 712V782"/>
+              </g>
+              <rect x="378" y="871" width="844" height="24" fill="url(#ticks)"/>
+              <path d="M378 873v18M518.67 873v18M659.33 873v18M800 873v18M940.67 873v18M1081.33 873v18M1222 873v18" stroke="#97a7bf" stroke-width="5" stroke-linecap="round"/>
+              <g fill="#344660" font-size="56" font-weight="600" text-anchor="middle">
+                <text x="378" y="967">$100</text><text x="1222" y="967">$50,000</text>
               </g>
             </g>
-            <g id="knob" transform="translate(356 465)">
+            <g id="knob" transform="translate(461 747) scale(1.32)">
               <g class="knob-face">
                 <circle r="82" fill="url(#silver)" stroke="url(#edge)" stroke-width="3" filter="url(#float)"/>
                 <circle r="78" fill="url(#silver-y)" stroke="#fff" stroke-opacity=".58" stroke-width="2"/>
@@ -1882,9 +1888,10 @@ html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
               <path class="rim" fill="url(#brush)"/>
               <path class="inner" fill="url(#enamel)" stroke="url(#lip)" stroke-width="5" stroke-linejoin="round"/>
               <path class="inner" fill="url(#diagonal)"/>
-              <text id="amount-type" x="0" y="259" text-anchor="middle" fill="url(#lit-type)" filter="url(#relief)" font-family="Roboto, Arial, sans-serif" font-weight="850" font-size="150" style="font-variant-numeric:tabular-nums"><tspan id="amount-digits">$5,000</tspan><tspan dy="-20" dx="24" font-size="90" font-weight="850">MXN</tspan></text>
+              <text id="amount-caption" x="800" y="253" font-size="63" font-weight="600" fill="#f9fcff" text-anchor="middle">¿Cuánto necesitas?</text>
+              <text id="amount-type" x="800" y="453" text-anchor="middle" fill="url(#lit-type)" filter="url(#relief)" font-family="Roboto, Arial, sans-serif" font-weight="850" font-size="150" style="font-variant-numeric:tabular-nums"><tspan id="amount-digits">$5,000</tspan><tspan dy="-20" dx="24" font-size="90" font-weight="850">MXN</tspan></text>
             </g>
-            <g id="hint" transform="translate(356 465)">
+            <g id="hint" transform="translate(461 747)">
               <g class="hint-pointer" filter="url(#float)" stroke-linejoin="round">
                 <path d="M0 40L11 155L35 135L63 181L92 164L65 119L96 112Z" fill="#8d94a3" stroke="#848c9f" stroke-width="7"/>
                 <path d="M1 34L11 145L35 125L63 172L92 155L64 109L94 104Z" fill="url(#pointer-color)" stroke="#f6f7ff" stroke-width="7"/>
@@ -2630,16 +2637,24 @@ const ALA_ZH = Object.freeze({
   const label = bubble.querySelector('#amount-type');
   const number = new Intl.NumberFormat('en-US');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const caption = root.querySelector('#amount-caption');
+  root.amountLabelsZh = {"ask":"你需要多少钱？","max":"最高可借","need":"我只需要","selected":"已选金额"};
+  function setCaption() {
+    const key = root.hasAttribute('data-used') && !root.hasAttribute('data-moving') ? 'selected' : 'ask';
+    caption.textContent = document.documentElement.lang.startsWith('zh') ? root.amountLabelsZh[key] :
+      (key === 'selected' ? 'Monto elegido' : '¿Cuánto necesitas?');
+  }
+  document.addEventListener('ala:language', setCaption);
   const min = +input.min, max = +input.max, step = +input.step;
   // Coordinates in the SVG. Leave room at either end for the silver rim.
-  const start = 292, end = 948, span = end - start;
+  const start = 378, end = 1222, span = end - start;
   const clamp = n => Math.min(max, Math.max(min, min + step * Math.round((n - min) / step)));
   const fraction = n => (n - min) / (max - min);
   let display = input.valueAsNumber;
   let frame, drag, repeat, press;
   function outline(tip, inset) {
-    const x = inset, y = 74 + inset, b = 341 - inset, w = 880 - inset;
-    const r = 88 - inset, t = 402 - inset * 1.28, dx = 48 - inset * .16;
+    const x = 154 + inset, y = 135 + inset, b = 548 - inset, w = 1446 - inset;
+    const r = 134 - inset, t = 640 - inset * 1.4, dx = 63 - inset * .25;
     return 'M' + x + ',' + (y+r) + ' Q' + x + ',' + y + ' ' + (x+r) + ',' + y +
       ' H' + (w-r) + ' Q' + w + ',' + y + ' ' + w + ',' + (y+r) +
       ' V' + (b-r) + ' Q' + w + ',' + b + ' ' + (w-r) + ',' + b +
@@ -2651,20 +2666,18 @@ const ALA_ZH = Object.freeze({
     display = n;
     if (root.paintAmount) { root.paintAmount(n); return; }
     const p = fraction(n);
-    const x = start + span * p, box = 131 + 118 * p;
-    handle.setAttribute('transform','translate(' + x + ' 465)');
-    hint.setAttribute('transform','translate(' + x + ' 465)');
-    fill.setAttribute('width',x-224);
-    bubble.setAttribute('transform','translate(' + box + ' 0)');
-    grab.style.left = (box / 1260 * 100) + '%';
-    outer.setAttribute('d',outline(x-box,0));
-    const framePath = outline(x-box,4), facePath = outline(x-box,16);
+    const x = start + span * p;
+    handle.setAttribute('transform','translate(' + x + ' 747) scale(1.32)');
+    hint.setAttribute('transform','translate(' + x + ' 747)');
+    fill.setAttribute('width',x-294);
+    outer.setAttribute('d',outline(x,0));
+    const framePath = outline(x,6), facePath = outline(x,24);
     rim.forEach(el => el.setAttribute('d',framePath));
     inner.forEach(el => el.setAttribute('d',facePath));
+    setCaption();
     const num = clamp(n);
     amount.textContent = '$' + number.format(num);
-    label.setAttribute('x','440');
-    label.setAttribute('font-size',num>=10000?'135':'150');
+    label.setAttribute('font-size',num>=10000?'185':'202');
   }
   function render(animate) {
     cancelAnimationFrame(frame);
@@ -2697,8 +2710,7 @@ const ALA_ZH = Object.freeze({
   const coord = e => {
     const rect = root.getBoundingClientRect();
     const p = (e.clientX - rect.left) / rect.width;
-    if (root.paintAmount) return start + span * ((p*1600-800)/.96875+441)/882;
-    return 1260 * p;
+    return 1600 * p;
   };
   const choose = (x,animate) => update(min + (x-start)/span*(max-min),animate);
   // Keep the contact point fixed when dragging the knob or the value bubble.
@@ -2707,11 +2719,11 @@ const ALA_ZH = Object.freeze({
     e.preventDefault();
     root.dataset.used = '';
     const x = coord(e), center = start + span*fraction(input.valueAsNumber);
-    const onHandle = e.currentTarget === grab || Math.abs(x-center) < 83;
+    const onHandle = e.currentTarget === grab || Math.abs(x-center) < 111;
     input.focus({preventScroll:true});
     e.currentTarget.setPointerCapture(e.pointerId);
     drag = {id:e.pointerId, offset:onHandle ? x-center : 0, x, initial:input.valueAsNumber, onHandle, moved:false};
-    if (onHandle) root.dataset.moving='';
+    if (onHandle) { root.dataset.moving=''; draw(display); }
     else if (e.pointerType !== 'touch') choose(x,true);
   }
   function slide(e) {
@@ -2727,6 +2739,7 @@ const ALA_ZH = Object.freeze({
     const last = drag;
     drag=null;
     delete root.dataset.moving;
+    if (last.moved || last.onHandle) draw(input.valueAsNumber);
     if (e.type==='pointerup' && !last.moved && !last.onHandle && e.pointerType==='touch') choose(coord(e),true);
     if (last.initial !== input.valueAsNumber) input.dispatchEvent(new Event('change',{bubbles:true}));
   }
@@ -2764,8 +2777,10 @@ const ALA_ZH = Object.freeze({
   }
   function reset() {
     stop();
+    if (!drag) return;
     drag = null;
     delete root.dataset.moving;
+    draw(input.valueAsNumber);
   }
   window.addEventListener('blur',reset);
   window.addEventListener('pagehide',reset);
@@ -2846,34 +2861,100 @@ function bubble(c,tip,tex) {
  c.restore()
 }
 
-function amountRenderer(c,blit){
- const PI=Math.PI;return function paint(seconds,manual){
- const t=((seconds%5)+5)%5,lo=100,hi=50000
- const v=manual!=null ? manual : 5000-4900*smooth(.51,1.14,t)+49900*smooth(1.68,3.22,t)-45000*smooth(4.52,4.994,t)
- let money=clamp(Math.round(v/100)*100,lo,hi),position=(v-lo)/(hi-lo),x=327+882*position
- const press=manual!=null?0:sm(.367,.515,t)*(1-sm(3.247,3.44,t))
- c.clearRect(0,0,1600,1200);c.save();c.translate(800,600);c.scale(.96875,.96875);c.translate(-768,-506)
- blit('track',0,512)
- c.save();c.beginPath();c.rect(258,614.5,x-258,67);c.clip()
- c.fillStyle=vert(c,614.5,682,[[0,'#001471'],[.08,'#0025c6'],[.18,'#0033e4'],[.65,'#0448ff'],[1,'#0543ff']]);c.fillRect(257,614,x-255,69);c.restore()
- c.save();c.translate(x,647);let bump=1-.05*press+.039*Math.sin(PI*sm(3.27,3.54,t));c.scale(bump,bump);blit('knob',-170,-170);c.restore()
- bubble(c,x,blit)
- const many=manual!=null?Number(money>=10000):sm(2.088,2.242,t)*sm(4.956,4.81,t),sep=1-sm(.87,1.029,t)+sm(1.805,1.952,t)
- let amt='$'+money.toLocaleString('en-US'),len=0
- const advance=a=>a===','?46:133
- for(let a of amt)len+=advance(a)
- let scale=1-many*.097;const transitionWidth=manual!=null?len:4*133+179*sep+133*many
- c.save();c.translate(768,289);if(t>3.22&&t<3.68)scale*=1+.02*Math.sin(PI*sm(3.22,3.68,t));c.scale(scale,scale);c.translate((transitionWidth-33-301)/2-len,0)
- for(let a of amt){let step=advance(a);blit(a,step/2-91.5,-134);c.translate(step,0)}
- blit('MXN',33+150-177,-134);c.restore()
- if(manual!=null){c.restore();return money}
- const far=1-sm(.024,.392,t)+sm(3.395,3.846,t)
- let dx=far*131,dy=far*109
- c.save();c.translate(x+dx,684+dy+press*4);c.rotate(-.09*far);c.scale(1-.097*press,1-.097*press);c.shadowBlur=7+6*far;c.shadowColor='rgba(4,11,45,.4)';c.shadowOffsetY=7+far*6;c.shadowOffsetX=2;blit('cursor',-40,-24);c.restore();c.restore()
-
-return money;
+// Label artwork is shared with the approved five-second amount animation.
+const amountLabels={"ask":[0,0,1560,144],"max":[0,144,1560,144],"need":[0,288,1560,144],"selected":[0,432,1560,144],"left":[0,576,456,132],"right":[0,720,645,132]};
+function amountRenderer(c,blit) {
+ const charWidth=a=>a===','?46:133
+ const num=n=>'$'+n.toLocaleString('en-US')
+ function amount(n,x,y,scale){
+  const amt=num(n)
+  let len=0
+  for(const d of amt)len+=charWidth(d)
+  c.save();c.translate(x,y);c.scale(scale,scale);c.translate(-(len+334)/2,0)
+  for(const d of amt){const step=charWidth(d);blit(d,step/2-91.5,-134);c.translate(step,0)}
+  blit('MXN',6,-134)
+  c.restore()
+ }
+ const gloss=[[0,'#b2bbcd'],[.065,'#e1e7f1'],[.16,'#f8fbff'],[.26,'#dbe1ef'],[.43,'#f6f9ff'],[.6,'#d6deea'],[.76,'#f3f6ff'],[.92,'#d7deed'],[1,'#bdc9dc']]
+ function tile(x,y,w,h,r,fill){
+  c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()
+ }
+ function rail(x,pressure,chosen){
+  const plate=(d,g)=>tile(88+d,592+d,1424-d*2,420-d*2,110-d,g)
+  const accent=gradient(c,[92,990,1508,990],[[0,'#ffb400'],[.25,'#ff7026'],[.47,'#ff3949'],[.77,'#ff009b'],[1,'#df00cb']])
+  tile(88,629,1424,397,110,accent)
+  plate(0,vert(c,592,1012,[[0,'#c0c7d5'],[.015,'#edf3fc'],[.08,'#919db5'],[.39,'#eef2f7'],[.71,'#9fadc5'],[.95,'#ffffff'],[1,'#a2b0c1']]))
+  plate(5,gradient(c,[80,627,1485,862],silver))
+  plate(10,vert(c,601,1002,[[0,'#949eb6'],[.018,'#fefeff'],[.22,'#c9d4e3'],[.96,'#fff'],[1,'#f8fcff']]))
+  plate(15,gradient(c,[103,602,1489,856],gloss))
+  plate(15,vert(c,603,1000,[[0,'#adbcd369'],[.06,'#e5ebf950'],[.36,'#f8fbff2b'],[.82,'#dfe7f59c'],[.97,'#edf2f9a1'],[1,'#f9fbff']]))
+  for(let j=0;j<80;j++){const y=636+4*j; c.fillStyle=j%2?'rgba(89,119,171,.023)':'rgba(255,255,255,.055)';c.fillRect(150,y,1300,1.2)}
+  const cap=(x,y,w,h,color)=>tile(x,y,w,h,h/2,color)
+  cap(288,711,1024,74,vert(c,711,785,[[0,'#a1b1cf'],[.55,'#c4d4e5'],[1,'#ffffff']]))
+  cap(294,717,1012,61,vert(c,717,778,[[0,'#6586aa'],[.19,'#93bee1'],[.72,'#bbdafa'],[1,'#b6d3f7']]))
+  c.save();c.beginPath();c.rect(294,717,x-294,62);c.clip()
+  cap(294,717,1012,61,vert(c,718,777,[[0,'#052491'],[.16,'#093bd1'],[.65,'#174bff'],[1,'#095aff']]))
+  c.restore()
+  c.lineWidth=22;c.lineCap='round';c.strokeStyle='#08192f'
+  c.beginPath();c.moveTo(168,747);c.lineTo(227,747);c.moveTo(1366,747);c.lineTo(1436,747);c.moveTo(1401,712);c.lineTo(1401,782);c.stroke()
+  for(let i=0;i<=30;i++){
+    const tx=378+i*844/30,h=i%5?11:22
+    c.save();c.globalAlpha=.8036
+    cap(tx-2.5,871,5,h,tx<=x?'#5d81f0':'#97a7bf')
+    c.restore()
+  }
+  blit('left',226,901,304,88)
+  blit('right',1007,901,430,88)
+  c.save();c.translate(x,747)
+  const k=.968-.06*pressure+.046*chosen;c.scale(k,k)
+  blit('knob',-170,-170)
+  c.restore()
+ }
+ return function draw(seconds,input=null,active=false){
+  const t=seconds%5,manual=input!=null
+  const a=smooth(.44,1.461,t),b=smooth(2.3,3.36,t)
+  const v=manual?input:5000+45000*(a-b)
+  const n=clamp(Math.round(v/100)*100,100,50000)
+  const x=378+(v-100)/49900*844
+  const press=manual?+active:sm(.218,.42,t)-sm(3.36,3.55,t)
+  const end=manual?0:sm(3.36,3.55,t)-sm(3.55,3.82,t)
+  const top=manual?0:sm(1.34,1.59,t)-sm(2.17,2.42,t)
+  const picked=manual?0:sm(3.20,3.46,t)-sm(4.63,4.94,t)
+  c.clearRect(0,0,1600,1200)
+  rail(x,press,end)
+  c.save();c.translate(32,24);c.scale(1,1.101)
+  bubble(c,x-32,blit)
+  c.restore()
+  const show=(key,alpha,dy)=>{
+   const opacity=sm(.5,1,alpha)
+   if(opacity<=0)return
+   c.save();c.globalAlpha=opacity;blit(key,280,183+dy,1040,96);c.restore()
+  }
+  if(manual) show(active?'ask':'selected',1,0)
+  else {
+    show('ask',1-top-picked,-16*(top+picked))
+    show('max',top,18*(1-top))
+    show('need',picked,18*(1-picked))
+  }
+  const big=manual?Number(n>=10000):sm(.54,.69,t)-sm(3.02,3.19,t)
+  amount(n,800,386,(.935-.075*big)*(1+.028*end))
+  if(!manual){
+   const approach=sm(.016,.304,t),leave=sm(3.38,3.734,t)
+   const alpha=approach-leave
+   if(alpha>0){
+    c.save();c.globalAlpha=alpha
+    c.translate(x+31+100*(1-approach)+31*leave,771+62*(1-approach)+52*leave+6*press)
+    c.rotate(-.065+.025*a)
+    const k=.689-.045*press;c.scale(k,k)
+    c.shadowBlur=11;c.shadowColor='rgba(12,27,68,.22)';c.shadowOffsetY=7
+    blit('cursor',-40,-24)
+    c.restore()
+   }
+  }
+  return n
  }
 }
+
 // Same drawing routine for transparent WebP and the user-controlled canvas.
 function calendarRenderer(c,blit){
  const clamp=x=>Math.max(0,Math.min(1,x))
@@ -3058,22 +3139,40 @@ function amount(el,drawFrame,scene) {
   scene.manual=el.hasAttribute('data-used') || el.contains(document.activeElement);
   el.paintAmount=n=>{
     scene.manual=true;
-    displayed=drawFrame(0,n);
+    displayed=drawFrame(0,n,el.hasAttribute('data-moving'));
   };
   scene.paint=t=>{displayed=drawFrame(t);};
   if(scene.manual) el.paintAmount(input.valueAsNumber);
+  document.addEventListener('ala:language',()=>{
+    if (scene.manual) el.paintAmount(input.valueAsNumber);
+    else scene.paint(scene.time/1000);
+  });
 }
-function interactive(scene,image) {
+function interactive(scene,image,labels) {
   const {kind,el}=scene;
   const canvas=document.createElement('canvas');
-  canvas.width=960;
-  canvas.height=720;
+  const scale=kind==='monto' ? .7 : .6;
+  canvas.width=1600*scale;
+  canvas.height=1200*scale;
   canvas.setAttribute('aria-hidden','true');
   const c=canvas.getContext('2d');
   if (!c) return;
-  c.scale(.6,.6);
+  if (kind==='monto' && !c.roundRect) return;
+  c.scale(scale,scale);
   c.imageSmoothingQuality='high';
   function blit(name,x,y,w,h) {
+    if (labels && amountLabels[name]) {
+      if (el.amountLabelsZh[name] && document.documentElement.lang.startsWith('zh')) {
+        c.save();
+        c.fillStyle='#f9fcff';
+        c.font='600 60px system-ui, sans-serif';
+        c.textAlign='center';
+        c.textBaseline='middle';
+        c.fillText(el.amountLabelsZh[name],x+w/2,y+h/2);
+        c.restore();
+      } else c.drawImage(labels,...amountLabels[name],x,y,w,h);
+      return;
+    }
     const r=sheetRects[kind][name];
     c.drawImage(image,...r,x,y,w??r[2],h??r[3]);
   }
@@ -3097,7 +3196,9 @@ function warm(scene) {
     }).catch(()=>{});
   }
   if (sheetRects[kind]) {
-    loadImage(dir+kind+'-layers.webp').then(image=>interactive(scene,image))
+    const layers=[loadImage(dir+kind+'-layers.webp')];
+    if (kind==='monto') layers.push(loadImage(dir+'monto-labels.webp'));
+    Promise.all(layers).then(([image,labels])=>interactive(scene,image,labels))
       .catch(()=>{scene.warmed=false;});
   }
 }
@@ -3136,7 +3237,7 @@ function tick(now) {
     const t=scene.time/1000;
     scene.last=now;
     const hold=scene.kind==='pago' ? t>4.05 :
-      (t>1.18 && t<1.66) || (t>3.89 && t<4.5);
+      (t>1.59 && t<2.17) || (t>3.82 && t<4.63);
     if (!hold || !scene.hold) scene.paint(t);
     scene.hold=hold;
   }

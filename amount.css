@@ -62,13 +62,12 @@
   outline-offset: 3px;
 }
 .support-art { border-radius: 5%; }
-/* The interactive rail stays on the original input's centre line. */
-.amount-graphic[data-ready] canvas { top: -17.28%; }
-.amount-graphic[data-ready] .drag-bubble { left: 8% !important; width: 84%; top: 8%; height: 44%; }
+/* SVG and canvas share the same visible interval, y = 120…1040. */
+.amount-graphic[data-ready] canvas { top: -13.04348%; }
 [data-keyboard] .amount-graphic[data-ready]:has(input:focus-visible)::after {
   content: '';
   position: absolute;
-  inset: 52% 16% 12%;
+  inset: 53% 17% 16%;
   pointer-events: none;
   border: 2px solid var(--ala);
   border-radius: 50cqw;
@@ -98,23 +97,23 @@
 }
 /* Keep the hit areas centered on the rail even at the smallest artwork size. */
 .amount-graphic :is(button,input) {
-  top: 69.8%; transform: translateY(-50%); min-height: 44px;
+  top: 68.1522%; transform: translateY(-50%); min-height: 44px;
 }
 .amount-graphic button {
   cursor: pointer;
   width: max(12%,44px); height: 26%;
   border-radius: 50%;
 }
-.amount-graphic .down { right: 81.7%; }
-.amount-graphic .up { left: 80.12%; }
+.amount-graphic .down { right: 81.5%; }
+.amount-graphic .up { left: 81.5%; }
 .amount-graphic input {
-  left: 18.3%; width: 61.82%; height: 28%;
+  left: 18.5%; width: 63%; height: 28%;
   opacity: 0;
   cursor: grab;
 }
 .amount-graphic .drag-bubble {
   cursor: grab;
-  top: 10.8%; width: 70%; height: 40.3%;
+  left: 9.6%; top: 1.65%; width: 80.8%; height: 50%;
   border-radius: 8cqw;
 }
 .amount-graphic[data-moving] :is(input,.drag-bubble) { cursor: grabbing; }

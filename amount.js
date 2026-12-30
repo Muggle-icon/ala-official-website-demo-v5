@@ -17,16 +17,24 @@
   const label = bubble.querySelector('#amount-type');
   const number = new Intl.NumberFormat('en-US');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const caption = root.querySelector('#amount-caption');
+  root.amountLabelsZh = {"ask":"你需要多少钱？","max":"最高可借","need":"我只需要","selected":"已选金额"};
+  function setCaption() {
+    const key = root.hasAttribute('data-used') && !root.hasAttribute('data-moving') ? 'selected' : 'ask';
+    caption.textContent = document.documentElement.lang.startsWith('zh') ? root.amountLabelsZh[key] :
+      (key === 'selected' ? 'Monto elegido' : '¿Cuánto necesitas?');
+  }
+  document.addEventListener('ala:language', setCaption);
   const min = +input.min, max = +input.max, step = +input.step;
   // Coordinates in the SVG. Leave room at either end for the silver rim.
-  const start = 292, end = 948, span = end - start;
+  const start = 378, end = 1222, span = end - start;
   const clamp = n => Math.min(max, Math.max(min, min + step * Math.round((n - min) / step)));
   const fraction = n => (n - min) / (max - min);
   let display = input.valueAsNumber;
   let frame, drag, repeat, press;
   function outline(tip, inset) {
-    const x = inset, y = 74 + inset, b = 341 - inset, w = 880 - inset;
-    const r = 88 - inset, t = 402 - inset * 1.28, dx = 48 - inset * .16;
+    const x = 154 + inset, y = 135 + inset, b = 548 - inset, w = 1446 - inset;
+    const r = 134 - inset, t = 640 - inset * 1.4, dx = 63 - inset * .25;
     return 'M' + x + ',' + (y+r) + ' Q' + x + ',' + y + ' ' + (x+r) + ',' + y +
       ' H' + (w-r) + ' Q' + w + ',' + y + ' ' + w + ',' + (y+r) +
       ' V' + (b-r) + ' Q' + w + ',' + b + ' ' + (w-r) + ',' + b +
@@ -38,20 +46,18 @@
     display = n;
     if (root.paintAmount) { root.paintAmount(n); return; }
     const p = fraction(n);
-    const x = start + span * p, box = 131 + 118 * p;
-    handle.setAttribute('transform','translate(' + x + ' 465)');
-    hint.setAttribute('transform','translate(' + x + ' 465)');
-    fill.setAttribute('width',x-224);
-    bubble.setAttribute('transform','translate(' + box + ' 0)');
-    grab.style.left = (box / 1260 * 100) + '%';
-    outer.setAttribute('d',outline(x-box,0));
-    const framePath = outline(x-box,4), facePath = outline(x-box,16);
+    const x = start + span * p;
+    handle.setAttribute('transform','translate(' + x + ' 747) scale(1.32)');
+    hint.setAttribute('transform','translate(' + x + ' 747)');
+    fill.setAttribute('width',x-294);
+    outer.setAttribute('d',outline(x,0));
+    const framePath = outline(x,6), facePath = outline(x,24);
     rim.forEach(el => el.setAttribute('d',framePath));
     inner.forEach(el => el.setAttribute('d',facePath));
+    setCaption();
     const num = clamp(n);
     amount.textContent = '$' + number.format(num);
-    label.setAttribute('x','440');
-    label.setAttribute('font-size',num>=10000?'135':'150');
+    label.setAttribute('font-size',num>=10000?'185':'202');
   }
   function render(animate) {
     cancelAnimationFrame(frame);
@@ -84,8 +90,7 @@
   const coord = e => {
     const rect = root.getBoundingClientRect();
     const p = (e.clientX - rect.left) / rect.width;
-    if (root.paintAmount) return start + span * ((p*1600-800)/.96875+441)/882;
-    return 1260 * p;
+    return 1600 * p;
   };
   const choose = (x,animate) => update(min + (x-start)/span*(max-min),animate);
   // Keep the contact point fixed when dragging the knob or the value bubble.
@@ -94,11 +99,11 @@
     e.preventDefault();
     root.dataset.used = '';
     const x = coord(e), center = start + span*fraction(input.valueAsNumber);
-    const onHandle = e.currentTarget === grab || Math.abs(x-center) < 83;
+    const onHandle = e.currentTarget === grab || Math.abs(x-center) < 111;
     input.focus({preventScroll:true});
     e.currentTarget.setPointerCapture(e.pointerId);
     drag = {id:e.pointerId, offset:onHandle ? x-center : 0, x, initial:input.valueAsNumber, onHandle, moved:false};
-    if (onHandle) root.dataset.moving='';
+    if (onHandle) { root.dataset.moving=''; draw(display); }
     else if (e.pointerType !== 'touch') choose(x,true);
   }
   function slide(e) {
@@ -114,6 +119,7 @@
     const last = drag;
     drag=null;
     delete root.dataset.moving;
+    if (last.moved || last.onHandle) draw(input.valueAsNumber);
     if (e.type==='pointerup' && !last.moved && !last.onHandle && e.pointerType==='touch') choose(coord(e),true);
     if (last.initial !== input.valueAsNumber) input.dispatchEvent(new Event('change',{bubbles:true}));
   }
@@ -151,8 +157,10 @@
   }
   function reset() {
     stop();
+    if (!drag) return;
     drag = null;
     delete root.dataset.moving;
+    draw(input.valueAsNumber);
   }
   window.addEventListener('blur',reset);
   window.addEventListener('pagehide',reset);
