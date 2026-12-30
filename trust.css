@@ -44,21 +44,17 @@
   left:calc(-20 / 1240 * 100%); top:calc(-27 / 946 * 100%);
   width:calc(1280 / 1240 * 100%); height:calc(1000 / 946 * 100%);
 }
-.ala-place {position:absolute;left:var(--mx);top:var(--my);width:3.34cqw;aspect-ratio:1;transform:translate(-50%,-50%);}
-.ala-place button {
-  display:block;position:relative;width:100%;height:100%;border-radius:100%;
-  background-image:url(assets/index-2.webp); background-size:3000% auto;
-  transition:filter .18s;
-  box-shadow:0 0 0 .1cqw white;
+.ala-place {position:absolute;left:var(--mx);top:var(--my);width:3.34cqw;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;}
+.ala-portrait {display:block;position:relative;width:100%;height:100%;}
+.ala-portrait::after {
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background-image:url(assets/index-2.webp);background-size:3000% auto;background-position:inherit;
 }
-.ala-place:focus-within {z-index:2;}
-.ala-place button:before {content:"";position:absolute;inset:-.5cqw;}
-.ala-place.ala-chosen button {box-shadow:0 0 0 2px white,0 0 0 3px #ff897e;}
 .ala-place .ala-quote {
   position:absolute;left:145%;bottom:77%;width:18.4cqw;border-radius:1cqw 1cqw 1cqw .22cqw;
   transform-origin:bottom left;
   color:white;background:radial-gradient(ellipse 22% 82% at bottom left,#f86096,transparent),#183cff;
-  cursor:default;padding:.86cqw 1.35cqw;font-size:clamp(12px,1.04cqw,15px);font-weight:500;line-height:1.34;
+  pointer-events:auto;padding:.86cqw 1.35cqw;font-size:clamp(12px,1.04cqw,15px);font-weight:500;line-height:1.34;
   box-shadow:0 .09cqw #f76688;
 }
 .ala-place.ala-west .ala-quote {
@@ -66,26 +62,22 @@
   background:radial-gradient(ellipse 22% 82% at bottom right,#f86096,transparent),#183cff;
 }
 .ala-place:last-of-type .ala-quote {bottom:94%;}
-.ala-place.ala-extra .ala-quote {bottom:65%;left:130%;width:max-content;max-width:18cqw;}
-.ala-place.ala-extra:nth-of-type(3) .ala-quote {bottom:30%;left:auto;right:135%;border-radius:1cqw 1cqw .22cqw 1cqw;}
-.ala-place.ala-west .ala-quote,.ala-place.ala-extra:nth-of-type(3) .ala-quote {transform-origin:bottom right;}
-.ala-place.ala-extra:not(.ala-chosen) .ala-quote {display:none;}
+.ala-place.ala-west .ala-quote {transform-origin:bottom right;}
 @media (prefers-reduced-motion:no-preference) {
-  #confianza .ala-place.ala-pending :is(button,.ala-quote),
-  #confianza .ala-place .ala-quote.ala-pending {opacity:0;pointer-events:none;animation:none;}
-  .ala-place:not(.ala-pending) button {animation:ala-portrait-in .26s ease-out;}
-  .ala-place:not(.ala-pending) button::after {
-    content:"";position:absolute;inset:-3px;border-radius:50%;border:1.5px solid #ff8176;
-    opacity:0;pointer-events:none;animation:ala-outline 2.35s ease-out;
+  #confianza .ala-place .ala-pending {opacity:0;pointer-events:none;}
+  .ala-portrait:not(.ala-pending) {animation:ala-portrait-in .26s ease-out;}
+  .ala-portrait:not(.ala-pending)::before {
+    content:"";position:absolute;inset:-100%;
+    background:radial-gradient(circle closest-side,#ff8176a6 15%,#ff81764d 50%,transparent 100%);
+    opacity:0;animation:ala-glow 2.35s ease-out;
   }
-  .ala-place.ala-chosen button::after {animation-iteration-count:infinite;}
-  .ala-place:not(.ala-pending) .ala-quote {animation:ala-voice-in .4s .12s cubic-bezier(.2,.75,.3,1) backwards;}
-  .ala-place:is(.ala-extra,:focus-within) .ala-quote {animation-delay:0s;}
+  .ala-place:first-of-type .ala-portrait::before {animation-iteration-count:infinite;}
+  .ala-quote:not(.ala-pending) {animation:ala-voice-in .4s .12s cubic-bezier(.2,.75,.3,1) backwards;}
   @keyframes ala-portrait-in {from {opacity:0;}}
-  @keyframes ala-outline {
-    0% {opacity:0;transform:scale(1);}
-    12% {opacity:.7;}
-    82%,100% {opacity:0;transform:scale(1.7);}
+  @keyframes ala-glow {
+    0% {opacity:0;transform:scale(.4);}
+    18% {opacity:1;}
+    82%,100% {opacity:0;transform:scale(1);}
   }
   @keyframes ala-voice-in {
     0% {opacity:0;scale:.82;}
@@ -128,7 +120,6 @@
   transition:color .2s,text-decoration-color .2s;
 }
 @media (hover:hover) and (pointer:fine) {
-  .ala-place button:hover {filter:brightness(1.1);}
   #solicitud .ala-phone:hover {filter:brightness(.97);}
   #solicitud .ala-step-item:has(button:hover,p:hover) button {color:var(--ala);}
   .ala-step-item:has(button:hover,p:hover) p {color:#242e50;}
@@ -136,9 +127,6 @@
     background-color:#dee6ff;color:var(--ala);
   }
   .ala-step-links a:last-child:hover {color:#0a228d;text-decoration:underline;}
-}
-@media (min-width:801px) {
-  .ala-place.ala-extra:has(button:focus-visible) .ala-quote {display:block;}
 }
 #solicitud .ala-phone:active {transform:scale(.986);}
 #solicitud .ala-step-item button:active b {transform:scale(.92);}
@@ -152,12 +140,11 @@
   .ala-stats b {font-size:clamp(18px,5.6cqw,32px);margin-bottom:1cqw;}
   .ala-stats i {width:min(13cqw,84px);height:min(2.4cqw,15px);}
   .ala-atlas {width:84cqw;margin:6cqw auto clamp(98px,27cqw,148px);}
-  .ala-place button:before {inset:-2cqw;}
-  .ala-place:not(.ala-chosen) .ala-quote {display:none;}
-  .ala-place {inset:0;width:100%;height:100%;transform:none;pointer-events:none;}
-  .ala-place button {position:absolute;left:var(--mx);top:var(--my);width:8.5cqw;height:8.5cqw;translate:-50% -50%;pointer-events:auto;}
+  .ala-place.ala-west .ala-quote {display:none;}
+  .ala-place {inset:0;width:100%;height:100%;transform:none;}
+  .ala-portrait {position:absolute;left:var(--mx);top:var(--my);width:8.5cqw;height:8.5cqw;translate:-50% -50%;}
   #confianza .ala-place .ala-quote {
-    left:50%;top:106%;right:auto;bottom:auto;translate:-50% 0;transform-origin:top center;pointer-events:auto;
+    left:50%;top:106%;right:auto;bottom:auto;translate:-50% 0;transform-origin:top center;
     width:80cqw;max-width:80cqw;transform:none;border-radius:3cqw;padding:3cqw;
     font-size:clamp(13px,3.4cqw,16px);line-height:1.35;text-align:center;
   }

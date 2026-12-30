@@ -19,8 +19,8 @@ function styles(file, base) {
   // backgrounds, so gradients, masks, controls and geometry are always intact.
   return '/* ' + file + ' */\n' + read(file).replace(/url\(((?:\.\.\/)?assets\/[^)]+)\)/g, (_, url) => {
     const asset = join(dirname(file), url);
-    // Bundle the four small FAQ icons so hovering never needs a network request.
-    if (asset.startsWith('assets/feedback/')) return 'url(data:image/png;base64,' + readFileSync(asset).toString('base64') + ')';
+    // Keep the small FAQ and registration icons available on the first paint.
+    if (/^assets\/(feedback|registry)\//.test(asset)) return 'url(data:image/png;base64,' + readFileSync(asset).toString('base64') + ')';
     const path = 'url(' + base + asset + ')';
     return url.includes('.webp') ? 'var(--pending-art, ' + path + ')' : path;
   });

@@ -51,8 +51,8 @@
   }
   const voices = [
     [482, 956, 'Me gustó saber desde el principio cuánto iba a pagar en total.'],
-    [988, 977, '¿Cuánto puedo pedir?'],
-    [752, 1195, '¿Puedo elegir el plazo?'],
+    [988, 977],
+    [752, 1195],
     [1428, 1235, 'La tasa se me hizo un poco alta, pero sí me sacó del apuro.'],
     [1174, 1427, 'El dinero me llegó justo a tiempo para pagar la renta.']
   ];
@@ -71,10 +71,10 @@
     <div class="ala-atlas" role="group" aria-label="Voces de México">
       <canvas width="1280" height="1000" aria-hidden="true"></canvas>
       ${voices.map(([x,y,text],i)=>`
-        <div class="ala-place ${i>=3?'ala-west':''} ${i===1||i===2?'ala-extra':''} ${i===0?'ala-chosen':''}"
+        <div class="ala-place${i>=3?' ala-west':''}"
           style="--mx:${100*(x-341)/1240}%;--my:${100*(y-609)/946}%">
-          <button type="button" aria-label="${text}" aria-controls="voz-${i}" aria-pressed="${i===0}" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%"></button>
-          <span class="ala-quote" id="voz-${i}">${text}</span>
+          <span class="ala-portrait" aria-hidden="true" style="background-position:${(x-32)/1856*100}% ${(y-32)/1586*100}%"></span>
+          ${text ? `<span class="ala-quote">${text}</span>` : ''}
         </div>`).join('')}
     </div>`;
   drawMexico(trust.querySelector('.ala-atlas canvas'));
@@ -85,44 +85,25 @@
     });
     ticker.observe(logos);
   }
-  const places = [...trust.querySelectorAll('.ala-place')];
-  // Watch the actual pins, since the map can be taller than the viewport.
-  // Stagger simultaneous arrivals, including direct visits to #confianza.
+  // A restored scroll position can expose the mobile quote before its portrait.
+  // Observe the visible pieces independently and stagger simultaneous arrivals.
   if (!reduce.matches && 'IntersectionObserver' in window) {
-    const nodes = places.map(place => place.querySelector('button'));
-    // On phones, the active quote is below the whole map, not beside its pin.
-    if (matchMedia('(max-width:800px)').matches) nodes.push(places[0].querySelector('.ala-quote'));
-    const itemFor = target => target.matches('button') ? target.parentElement : target;
     let next = 0;
     const arrivals = new IntersectionObserver(entries => {
       const now = performance.now();
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;
         arrivals.unobserve(target);
-        const item = itemFor(target);
         const start = Math.max(now, next);
-        setTimeout(() => item.classList.remove('ala-pending'), start - now);
-        next = start + (item.classList.contains('ala-west') ? 330 : 160);
+        setTimeout(() => target.classList.remove('ala-pending'), start - now);
+        next = start + 160;
       }
     });
-    for (const target of nodes) {
-      const item = itemFor(target);
-      item.classList.add('ala-pending');
+    for (const target of trust.querySelectorAll('.ala-portrait, .ala-quote')) {
+      target.classList.add('ala-pending');
       arrivals.observe(target);
-      item.addEventListener('focusin', () => item.classList.remove('ala-pending'), {once:true});
     }
   }
-  places.forEach(place => {
-    const button = place.querySelector('button');
-    button.addEventListener('click', () => {
-      place.querySelector('.ala-quote').classList.remove('ala-pending');
-      places.forEach(p => {
-        const active = p === place;
-        p.classList.toggle('ala-chosen', active);
-        p.querySelector('button').setAttribute('aria-pressed', String(active));
-      });
-    });
-  });
   const stats = trust.querySelector('.ala-stats');
   const [rating, downloads, satisfaction] = stats.querySelectorAll('b');
   if (!reduce.matches && 'IntersectionObserver' in window) {

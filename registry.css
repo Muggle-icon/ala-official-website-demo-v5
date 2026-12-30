@@ -1,69 +1,117 @@
-/* The certificate and logos use the original registration artwork. */
-.registry { color:white; font-size:16px; }
-.registry-main {
-  display:flow-root;
-  background:#173cff url(assets/bg-registry.webp?v=086a3c390a) center / 100% 100% no-repeat;
-  padding-top:var(--block-space);
+.registry {
+  color:white;
+  background:linear-gradient(#173cff 29%,transparent 68%),
+    #173cff url(assets/bg-registry.webp?v=086a3c390a) center / 100% 100% no-repeat;
 }
 .registry *, .install * { box-sizing:border-box; }
 .registry :is(h2,h3,p), .install h2 { margin:0; }
-.registry a { color:inherit; text-decoration:none; }
 .registry :is(a,button):focus-visible,.install a:focus-visible { outline:3px solid #ffbd40; outline-offset:4px; }
-.registry-intro,.registry-list { margin:0 auto; width:min(83.3333%,var(--page-width)); display:grid; }
-.registry-intro { grid-template-columns:1.25fr 1fr; gap:8.5%; align-items:center; }
-.registry-intro h2 { font-size:var(--section-title); line-height:1.15; text-wrap:balance; }
+.registry-main {
+  container-type:inline-size;
+  width:min(83.33333%,1600px); margin-inline:auto;
+  padding-block:min(8.54vw,164px) min(8.33333vw,160px);
+}
+.registry-intro {
+  display:grid; grid-template-columns:51% 40.4%; gap:8.4%; align-items:center;
+  font-size:max(15px,1.25cqw); line-height:1.2;
+}
+.registry-intro h2 { font-size:6cqw; line-height:1.18; text-wrap:balance; }
 .registry h2 span { white-space:nowrap; }
-.registry-intro p { color:#dbe3ff; line-height:1.55; margin:1em 0 1.6em; }
-.registry .inline-arrow { width:1.05em; height:1.05em; rotate:-45deg; }
-.registry-intro a,.install-stores a {
-  display:inline-flex; align-items:center; justify-content:center; gap:.32em;
-  color:var(--ala); background:white; font-weight:500; min-height:3.2em; padding:.5em 1.25em;
-  border-radius:6em; transition:background-color .22s, transform .26s var(--ease-out);
+.registry-intro h2 + p { color:#ffffffb3; margin:2cqw 0 3cqw; }
+@media(min-width:1241px) {
+  .registry-intro > :first-child { align-self:start; }
 }
+.registry a {
+  display:inline-flex; align-items:center; gap:.4em; width:fit-content;
+  color:inherit; text-underline-offset:.08em; text-decoration-thickness:1px; transition:color .2s;
+}
+.registry a::after {
+  content:''; flex:none; width:1.2em; height:1.2em; background:currentColor;
+  mask:url(assets/registry/arrow.png) center / contain no-repeat;
+}
+.registry-intro a:hover { color:#d6e5ff; }
+
+/* Keep the logo and city from the original artwork, with live, selectable details. */
 .registry-license {
-  position:relative; width:100%; aspect-ratio:646/389; border-radius:8% / 13.4%;
+  position:relative; isolation:isolate; container-type:inline-size;
+  aspect-ratio:646/389; border-radius:8% / 13.4%; color:#1e1f22;
+}
+.registry-license::before, .registry-license::after {
+  content:''; position:absolute; inset:0; z-index:-2; border-radius:inherit;
+}
+.registry-license::before {
+  background:linear-gradient(105deg,#ffba16,#ff4583 68%,#e225d0);
+  transform:translateY(1%); clip-path:inset(82% 0 0);
+}
+.registry-license::after {
+  background:linear-gradient(5deg,#f9fbff70,transparent 60%,#aab9d420),
+    linear-gradient(100deg,#d7dfeb,#f7f9ff 22%,#d5ddeb 49%,#f4f7ff 75%,#dce4f3);
+  box-shadow:inset 0 0 0 1px #c7d5eb,inset 0 0 0 3px #ffffffa6;
+}
+.registry-company::before {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none; border-radius:8% / 13.4%;
   background:url(assets/index-6.webp) 87.91% 12.7% / 297.214% auto no-repeat;
+  clip-path:inset(0 0 1.2% round 8% / 13.4%);
+  mask-image:radial-gradient(ellipse 39% 21% at 7% 7%,black 75%,transparent),
+    linear-gradient(145deg,transparent 61%,black 66%);
 }
+.registry-company { font-size:3.715cqw; padding:16.7% 5.57% 0; }
+.registry-company strong { display:block; margin-bottom:.16em; font-size:6.19cqw; }
+.registry-license .registry-code {
+  position:absolute; top:57.2%; left:5.57%; right:5.57%;
+  padding-top:4.95%; border-top:1px solid #1e1f2226; color:#54575c; font-size:max(11px,3.1cqw);
+}
+.registry-code strong { display:block; color:var(--ala); font-size:7.43cqw; margin-top:.15em; }
 .registry-license button[data-copy] {
-  position:absolute; top:7%; right:4%; width:25%; height:14%;
-  font-size:.8em; color:var(--ala); gap:.2em; justify-content:center;
-  padding:0; border-radius:8em; background:linear-gradient(100deg,#e5eaf4,#f1f4fc);
-  transition:background-color .24s,color .24s;
-}
-.registry-list { grid-template-columns:repeat(5, 1fr); gap:1.2em; margin-block:4em; }
-.registry .registry-card {
-  display:flex; flex-direction:column; padding:1.4em 1.2em; border-radius:1.2em;
-  color:#1c1f2a; background:linear-gradient(white,#f0f4ff); min-height:14.4em;
-  transition:transform .32s var(--ease-out);
-}
-.registry-card i {
-  width:6.45em; height:3.6em; background:url(assets/index-6.webp) -9.15em -34.75em / 96em auto no-repeat;
-  margin-bottom:1.05em; mix-blend-mode:multiply;
-}
-.registry-card:nth-child(2) i { background-position-x:-25.44em; }
-.registry-card:nth-child(3) i { background-position-x:-41.97em; }
-.registry-card:nth-child(4) i { background-position-x:-58.21em; }
-.registry-card:nth-child(5) i { background-position-x:-74.43em; }
-.registry-card h3 { font-size:1em; line-height:1.2; }
-.registry-card p { color:#545761; line-height:1.33; font-size:14px; margin:.9em 0 1.25em; }
-.registry :is(.registry-card,.registry-help a) > span {
-  display:flex; align-items:center; gap:.32em; font-size:14px; color:var(--ala); margin-top:auto;
-  width:fit-content; max-width:100%; transition:color .2s;
+  position:absolute; top:8.2%; right:5.57%; padding:0; height:11%; min-height:30px;
+  color:var(--ala); font-size:max(12px,2.48cqw); gap:.32em;
 }
 .registry-help {
-  display:grid; grid-template-columns:1fr 1fr;
-  background:#f6f7f9; color:#1e1f22; padding:3em var(--gutter);
+  position:relative; display:grid; grid-template-columns:1fr 1fr; column-gap:13.04%;
+  margin-top:8.5%; padding:3% 4%; border-radius:2cqw;
+  font-size:max(15px,1.25cqw); line-height:1.16; color:#1e1f22; background:#f6f7f9;
 }
-.registry-help a { position:relative; padding-left:3.6em; padding-right:6em; transition:color .2s; }
-.registry-help a+a { border-left:1px solid #dfe2ea; padding:0 0 0 11.6em; }
-.registry-help a::before {
-  content:""; position:absolute; width:2.4em; height:2.4em; left:0; top:0; border-radius:50%;
-  background:url(assets/index-6.webp) -8em -57.51em / 96em auto;
+.registry-help::before {
+  content:''; position:absolute; left:50%; top:22%; bottom:22%; border-left:1px solid #1e1f2226;
 }
-.registry-help a+a::before { left:8em; background-position-x:-56em; }
+.registry-help article { position:relative; padding-left:4.5cqw; display:flex; flex-direction:column; }
+.registry-help article::before {
+  content:''; position:absolute; top:0; left:0; width:3cqw; height:3cqw;
+  background:url(assets/registry/fingerprint.png) center / contain no-repeat;
+}
+.registry-help article + article::before { background-image:url(assets/registry/contact.png); }
 .registry-help h3 { font-size:1.2em; }
-.registry-help a p { font-size:1em; color:#53545b; margin:.7em 0 1.25em; }
-.registry .registry-help a > span { font-size:.91em; }
+.registry-help p { margin:.6em 0 1.25em; color:#5b5c5f; }
+.registry-help a { margin-top:auto; color:var(--ala); }
+.registry-help a:hover,.registry-license button[data-copy]:hover { color:#0b218f; }
+.registry:lang(zh) :is(h2 + p,.registry-help p) { line-height:1.55; text-wrap:pretty; }
+@media(max-width:1240px) {
+  .registry-main { width:88%; }
+  .registry-help { column-gap:8%; line-height:1.4; }
+  .registry-help article { padding-left:calc(32px + 1cqw); }
+  .registry-help article::before { width:32px; height:32px; }
+  .registry-intro { line-height:1.36; }
+}
+@media(max-width:860px) {
+  .registry-main { width:min(90%,580px); padding-block:52px; }
+  .registry-intro { grid-template-columns:1fr; gap:30px; font-size:16px; }
+  .registry-intro h2 { font-size:min(11.3cqw,50px); }
+  .registry-intro h2 + p { margin:20px 0; }
+  .registry-license { width:100%; }
+  .registry-license button[data-copy] { top:6%; }
+  .registry-help { grid-template-columns:1fr; gap:24px; padding:24px 5%; margin-top:36px; border-radius:22px; }
+  .registry-help::before { display:none; }
+  .registry-help article { padding-left:44px; }
+  .registry-help h3 { min-height:32px; display:flex; align-items:center; line-height:1.25; }
+  .registry-help article + article { border-top:1px solid #1e1f2226; padding-top:24px; }
+  .registry-help article + article::before { top:24px; }
+  .registry-help p { margin:.7em 0 1em; }
+}
+@media(max-width:480px) {
+  .registry-help article { padding-left:0; }
+  .registry-help h3 { padding-left:44px; }
+}
+
 .install {
   text-align:center; padding:var(--block-space) 5% 0; overflow:hidden; font-size:16px; color:white;
   background:#173cff url(assets/bg-install.webp?v=00b878cdd9) center / 100% 100% no-repeat;
@@ -71,7 +119,11 @@
 .install h2 { font-size:var(--section-title); line-height:1.2; }
 .install p { font-size:16px; color:#e2ebff; margin:.76em 0 1.88em; }
 .install-stores { display:flex; gap:1.2em; justify-content:center; }
-.install-stores a { color:#1e1f22; width:10em; gap:.6em; padding:0; text-decoration:none; }
+.install-stores a {
+  display:inline-flex; align-items:center; justify-content:center; gap:.6em;
+  color:#1e1f22; background:white; font-weight:500; width:10em; min-height:3.2em; text-decoration:none;
+  border-radius:6em; transition:background-color .22s, transform .26s var(--ease-out);
+}
 .install-stores img { width:1.12em; height:1.2em; object-fit:contain; }
 .install-stores a+a img { filter:brightness(0); }
 .install-phone {
@@ -82,47 +134,17 @@
     73.9% 27.6%,76.14% 29.6%,78.2% 32%,79.6% 34.7%,81% 37.6%,82% 40.9%,82.8% 44.4%,83.4% 50%,83.4% 100%);
 }
 @media(hover:hover) and (pointer:fine) {
-  .registry-intro a:hover,.install-stores a:hover { background-color:#e7efff; }
-  .registry-license button[data-copy]:hover { background-color:#173cff; background-image:none; color:white; }
-  .registry-card:hover h3,.registry-help a:hover h3 { color:var(--ala); }
-  .registry :is(.registry-card,.registry-help a) > span:hover { color:#0b27bf; }
+  .install-stores a:hover { background-color:#e7efff; }
 }
-.registry-intro a:active,.install-stores a:active,.registry .registry-card:active { transform:scale(.98); }
+.install-stores a:active { transform:scale(.98); }
 @media(max-width:1240px) {
-  .registry,.install { font-size:15px; }
-  .registry-intro h2,.install h2 { font-size:var(--section-title); }
-  .registry-intro,.registry-list { width:88%; }
-  .registry-license button[data-copy] { font-size:1vw; width:29%; }
-  .registry-list { gap:.9em; margin-block:5em; }
-  .registry-card p, .registry .registry-card > span { font-size:13px; }
-  .registry-help { padding-inline:6%; }
-  .registry-help a+a { padding-left:6.6em; }
-  .registry-help a+a::before { left:3em; }
-}
-@media(max-width:1080px) {
-  .registry-list { grid-template-columns:repeat(3,1fr); }
-  .registry-license button[data-copy] { font-size:1.15vw; width:33%; }
+  .install { font-size:15px; }
 }
 @media(max-width:800px) {
-  .registry,.install { font-size:16px; }
-  .registry-main,.install { padding-top:4.2em; }
-  .registry-intro { grid-template-columns:1fr; gap:2.6em; }
-  .registry-intro h2,.install h2 { font-size:var(--section-title); line-height:1.08; }
-  .registry-intro p { margin:1.18em 0 1.6em; line-height:1.4; }
-  .registry-license { max-width:505px; margin-inline:auto; }
-  .registry-license button[data-copy] { font-size:clamp(10.5px,2.6vw,14px); width:33%; min-height:31px; }
-  .registry-list { grid-template-columns:1fr 1fr; margin-block:2em 3.5em; gap:.85em; }
-  .registry-card p,.registry .registry-card > span { font-size:14px; }
-  .registry-help { grid-template-columns:1fr; padding-block:2.8em; gap:2em; }
-  .registry-help a,.registry-help a+a { padding:0 0 0 3em; border:0; }
-  .registry-help a+a::before { left:0; }
+  .install { font-size:16px; padding-top:4.2em; }
+  .install h2 { font-size:var(--section-title); line-height:1.08; }
   .install p { font-size:1em; max-width:26em; margin:1.4em auto 1.8em; }
   .install-stores { gap:12px; }
   .install-stores a { font-size:14px; width:min(10em,40vw); }
   .install-phone { margin-top:2.2em; font-size:min(3.5vw,16px); position:relative; left:50%; transform:translateX(-50%); }
-}
-@media(max-width:590px) {
-  .registry-list { grid-template-columns:1fr; }
-  .registry .registry-card { min-height:0; }
-  .registry-card i { font-size:13px; }
 }

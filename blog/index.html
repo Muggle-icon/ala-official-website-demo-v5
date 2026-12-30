@@ -801,9 +801,9 @@ html:lang(zh) {
 }
 
 html:lang(zh) :is(h1,h2,h3,.ed-copy strong) { text-wrap:balance; }
-html:lang(zh) :is(.topic-text p,.registry-card p,.ed-extract,.ed-article p) { text-wrap:pretty; }
-html:lang(zh) :is(.topic-text h3,.ed-related h3,.registry-card h3) { line-height:1.45; }
-html:lang(zh) :is(.topic-text p,.registry-card p) { line-height:1.65; }
+html:lang(zh) :is(.topic-text p,.ed-extract,.ed-article p) { text-wrap:pretty; }
+html:lang(zh) :is(.topic-text h3,.ed-related h3) { line-height:1.45; }
+html:lang(zh) .topic-text p { line-height:1.65; }
 /* The longer Spanish metric labels can wrap across multiple lines. */
 html:lang(es) #cifras dt { text-wrap:balance; }
 @media(min-width:861px) { html:lang(es) #cifras dt { padding-inline:12px; } }
@@ -815,7 +815,7 @@ html:lang(es) #cifras dt { text-wrap:balance; }
 html:lang(zh) .ala-place .ala-quote { text-wrap:balance; line-height:1.45; }
 
 /* Captions on the Spanish mockups follow the site language. */
-.ala-phone-start, .registry-caption { display:none; }
+.ala-phone-start { display:none; }
 html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
   display:flex; flex-direction:column; align-items:center; text-align:center;
   position:absolute; inset:36% 0 0; padding-top:3.3cqw; background:white; color:#15191e;
@@ -825,11 +825,6 @@ html:lang(zh) .ala-mobile-frame:has(.ala-phone-card[hidden]) .ala-phone-start {
 .ala-phone-start b {
   width:68%; margin-top:4.3cqw; text-align:center; color:white; background:var(--ala);
   font-size:2.55cqw; line-height:2.5; border-radius:5cqw;
-}
-html:lang(zh) .registry-license { container-type:inline-size; }
-html:lang(zh) .registry-caption {
-  display:block; position:absolute; left:5%; top:64%; width:44%; font-size:3cqw; line-height:1.9;
-  color:#444f61; background:linear-gradient(100deg,#edf2f9,#dfe5f0);
 }
 </style>
 <!-- end V5 styles -->
